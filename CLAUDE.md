@@ -18,6 +18,8 @@ Unity 6.7 (6000.7.0f1), URP 2D, Netcode for GameObjects 3.x, Unity Multiplayer S
 - `Assets/Scripts/Net/MatchNetwork.cs`: the host runs the only `Match` and sends each client a `NetSnapshot` + the events it may see.
 - `Assets/Scripts/Client/GameClient.cs`: the local player's side. It shows snapshots, sends requests, turns events into feedback.
   `PlayerUI`, `HandManager`, the drop zones and pickers are views it drives; none of them changes the game.
+  `BoardFeedback` (LitMotion tweens on the panels) and `GameAudio` (day/night music, one SFX list per `EventType`)
+  are its feedback views: new event → add a case in `GameClient.Handle` and, if it has a sound, an entry in `GameAudio`.
 - Card art: `Assets/DESIGN/ScriptableObjects/Cards` + `CardDatabase.asset`. A `CardDataSO` is art + `Kind` (a `CardKind`);
   the rules for that kind are in `Match`. IDs: `1xxx` face-up, `2xxx` face-down. Never renumber them (analytics).
 - FX pipeline: `GameClient` raises `FXEventType` → `GameEvents.RaiseLocalFX` → `FXEventManager` plays the matching
