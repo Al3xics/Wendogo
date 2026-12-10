@@ -20,6 +20,10 @@ Unity 6.7 (6000.7.0f1), URP 2D, Netcode for GameObjects 3.x, Unity Multiplayer S
   `PlayerUI`, `HandManager`, the drop zones and pickers are views it drives; none of them changes the game.
   `BoardFeedback` (LitMotion tweens on the panels) and `GameAudio` (day/night music, one SFX list per `EventType`)
   are its feedback views: new event → add a case in `GameClient.Handle` and, if it has a sound, an entry in `GameAudio`.
+- Audio mix: `Assets/Resources/Audio/WendigoMixer.mixer` (Master > Music, SFX, Voice, each with an exposed `*Volume`).
+  Every AudioSource must set its Output to one of these groups (code-created ones: `GameAudioSettings.Group(channel)`).
+  `GameAudioSettings` stores the player's 0-1 volumes (PlayerPrefs) and applies them as dB; the `AudioSettings` prefab
+  (gear button + sliders) is in both build scenes. Vivox voice chat is outside this mix.
 - Card art: `Assets/DESIGN/ScriptableObjects/Cards` + `CardDatabase.asset`. A `CardDataSO` is art + `Kind` (a `CardKind`);
   the rules for that kind are in `Match`. IDs: `1xxx` face-up, `2xxx` face-down. Never renumber them (analytics).
 - FX pipeline: `GameClient` raises `FXEventType` → `GameEvents.RaiseLocalFX` → `FXEventManager` plays the matching

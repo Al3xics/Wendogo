@@ -56,6 +56,7 @@ namespace Wendogo
             {
                 if (_cards.ContainsKey(uids[i])) continue;
                 var go = Instantiate(_cardPrefab, _spawnPoint.position, _spawnPoint.rotation, _handTransform);
+                go.transform.localScale = Vector3.zero;
                 _cardsHandler.ApplyCardData(go, Data((CardKind)kinds[i]));
                 go.GetComponent<CardObjectData>().Uid = uids[i];
                 _cards[uids[i]] = go;
@@ -98,7 +99,11 @@ namespace Wendogo
             LMotion.Create(go.transform.localScale, Vector3.one * _cardScale, 0.2f).WithEase(Ease.OutBack).BindToLocalScale(go.transform);
         }
 
-        private float _cardScale = -1;
+        /// <summary>
+        /// Local scale that gives a hand card the prefab's world size. The game canvas is Screen Space Camera
+        /// with a small scale, so the prefab's own scale (1) under the hand would make the cards tiny.
+        /// </summary>
+        private float _cardScale => _cardPrefab.transform.localScale.x / Mathf.Max(0.0001f, _handTransform.lossyScale.x);
 
         private void Vanish(GameObject go)
         {
@@ -120,10 +125,12 @@ namespace Wendogo
             }
         }
 
+        /// <summary>Puts every hand card back in its place (after a card preview, for instance).</summary>
+        public void Relayout() => UpdateCardPositions();
+
         private void UpdateCardPositions()
         {
             if (_order.Count == 0) return;
-            if (_cardScale < 0) _cardScale = _cardPrefab.transform.localScale.x;
             float cardSpacing = 1f / _maxHandSize;
             float first = 0.5f - (_order.Count - 1) * cardSpacing / 2;
             Spline spline = _splineContainer.Spline;
@@ -131,6 +138,7 @@ namespace Wendogo
             {
                 var card = _cards[_order[i]];
                 if (card == null || _pending.Contains(_order[i])) continue;
+                if (card.TryGetComponent<CardClickHandler>(out var click) && click.IsPreviewing) continue;
                 float p = first + i * cardSpacing;
                 Vector3 pos = spline.EvaluatePosition(p);
                 Vector3 forward = spline.EvaluateTangent(p);
@@ -144,8 +152,18 @@ namespace Wendogo
         }
 
         /// <summary>Shows the player's face-down cards on the board slots.</summary>
-        public void SyncPassives(byte[] kinds)
+        public void SyncPassives(byte[] kinds, byte[] turnsLeft)
         {
+            // Each slot's label shows the turns left of a timed card, and nothing on an empty slot.
+            for (int i = 0; i < passiveSlots.Count; i++)
+            {
+                var label = SlotLabel(passiveSlots[i]);
+                if (label == null) continue;
+                int turns = i < kinds.Length && turnsLeft != null && i < turnsLeft.Length ? turnsLeft[i] : 0;
+                label.gameObject.SetActive(turns > 0);
+                if (turns > 0) label.text = turns == 1 ? "1 tour restant" : $"{turns} tours restants";
+            }
+
             var wanted = kinds.Select(k => (CardKind)k).ToList();
             var shown = _passives.Select(p => p.GetComponent<CardObjectData>().Card?.Kind ?? CardKind.None).ToList();
             if (wanted.SequenceEqual(shown)) return;
@@ -159,13 +177,21 @@ namespace Wendogo
                 _cardsHandler.ApplyCardData(go, Data(wanted[i]));
                 go.GetComponent<CardDragHandler>().enabled = false;
                 var rt = (RectTransform)go.transform;
+                rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
                 rt.anchoredPosition = Vector2.zero;
                 rt.localRotation = Quaternion.Euler(0, 0, -90);
                 rt.localScale = Vector3.zero;
-                LMotion.Create(Vector3.zero, Vector3.one * 12f / 2.5f, 0.25f).WithEase(Ease.OutBack).BindToLocalScale(rt);
+                // Lying on its side, the card fills the slot (its height along the slot's width).
+                var slotRect = ((RectTransform)slot).rect;
+                var cardRect = rt.rect;
+                float fit = 0.92f * Mathf.Min(slotRect.width / cardRect.height, slotRect.height / cardRect.width);
+                LMotion.Create(Vector3.zero, Vector3.one * fit, 0.25f).WithEase(Ease.OutBack).BindToLocalScale(rt);
+                SlotLabel(slot)?.transform.SetAsLastSibling(); // turns left stay readable on the card
                 _passives.Add(go);
             }
         }
+
+        private static TMPro.TMP_Text SlotLabel(Transform slot) => slot.Find("Text (TMP)")?.GetComponent<TMPro.TMP_Text>();
 
         // Wendigo buttons on the board call these (persistent listeners in the scene).
         public void PlayAttackCard() => GameClient.Instance?.OnWendigoAttackButton();

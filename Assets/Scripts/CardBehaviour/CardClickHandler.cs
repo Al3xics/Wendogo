@@ -37,8 +37,18 @@ namespace Wendogo
 
         [Header("Long-Press Settings")]
         [SerializeField] private float _longPressSeconds = 1f;
-        [SerializeField] private Vector3 _previewScale = new Vector3(30, 30, 30);
-        [SerializeField] private float _previewTween = 0.1f;
+        [Tooltip("Height of the previewed card, as a share of the screen height.")]
+        [SerializeField, Range(0.2f, 0.9f)] private float _previewHeight = 0.55f;
+        [SerializeField] private float _previewTween = 0.12f;
+
+        // Where the card lives outside the preview (the hand or a face-down slot).
+        private Transform _homeParent;
+        private int _homeSibling;
+        private Canvas _previewCanvas; // added for the preview only: draws the card above the camp's character sprites
+        private const int PreviewSortingOrder = 2000;
+
+        /// <summary>True while the card is shown big; the hand layout leaves it alone meanwhile.</summary>
+        public bool IsPreviewing => _isPreviewing;
 
         private void Awake()
         {
@@ -117,20 +127,31 @@ namespace Wendogo
             {
                 await UniTask.WaitForSeconds(_longPressSeconds, cancellationToken: token);
 
-                // Activate preview
+                // Activate preview: the card leaves the hand for the top of the screen canvas, upright and
+                // centred, big enough to read, above every other card.
                 _isPreviewing = true;
+                var canvas = GetComponentInParent<Canvas>().rootCanvas;
+                var canvasRt = (RectTransform)canvas.transform;
+                var rt = (RectTransform)transform;
+                _homeParent = transform.parent;
+                _homeSibling = transform.GetSiblingIndex();
+                transform.SetParent(canvasRt, true);
+                transform.SetAsLastSibling();
+                transform.localRotation = Quaternion.identity;
+                if (!TryGetComponent(out _previewCanvas))
+                {
+                    _previewCanvas = gameObject.AddComponent<Canvas>();
+                    _previewCanvas.overrideSorting = true;
+                    _previewCanvas.sortingLayerID = canvas.sortingLayerID;
+                    _previewCanvas.sortingOrder = PreviewSortingOrder;
+                }
+                else _previewCanvas = null; // the card has a canvas of its own: leave it alone
 
-                transform.rotation = Quaternion.identity;
-
-                // Small vertical lift for feedback (tweak as needed)
-                var rt = transform as RectTransform;
-
-                // Move a little up in local space
-                _ = LMotion.Create(rt.localPosition, rt.localPosition + Vector3.up * 250, _previewTween)
-                       .BindToLocalPosition(transform);
-
-
-                _ = LMotion.Create(transform.localScale, _previewScale, _previewTween)
+                float scale = canvasRt.rect.height * _previewHeight / Mathf.Max(1f, rt.rect.height);
+                var centre = canvasRt.TransformPoint(canvasRt.rect.center);
+                _ = LMotion.Create(transform.position, centre, _previewTween).WithEase(Ease.OutQuad)
+                       .BindToPosition(transform);
+                _ = LMotion.Create(transform.localScale, Vector3.one * scale, _previewTween).WithEase(Ease.OutBack)
                        .BindToLocalScale(transform);
 
                 if (_cardObjectData != null && _cardImage != null && _cardObjectData.Card != null)
@@ -180,6 +201,8 @@ namespace Wendogo
                 label.fontSizeMax = 200;
                 label.margin = new Vector4(4, 4, 4, 4);
                 label.raycastTarget = false;
+                var font = FindAnyObjectByType<PlayerUI>()?.Font;
+                if (font != null) label.font = font;
                 _rulesTextLabel = label;
             }
             _rulesTextLabel.text = text;
@@ -189,7 +212,7 @@ namespace Wendogo
         private void CacheOriginalState()
         {
             _originalScale = transform.localScale;
-            _originalRotation = transform.rotation;
+            _originalRotation = transform.localRotation;
             _originalLocalPosition = transform.localPosition;
             if (_cardImage != null)
             {
@@ -199,9 +222,20 @@ namespace Wendogo
 
         private void ResetPreviewVisuals()
         {
-            // Restore transform & texture
+            // Back to the hand or slot, then restore transform & texture
+            if (_homeParent != null)
+            {
+                transform.SetParent(_homeParent, true);
+                transform.SetSiblingIndex(Mathf.Min(_homeSibling, _homeParent.childCount - 1));
+                _homeParent = null;
+            }
+            if (_previewCanvas != null)
+            {
+                Destroy(_previewCanvas);
+                _previewCanvas = null;
+            }
             transform.localScale = _originalScale;
-            transform.rotation = _originalRotation;
+            transform.localRotation = _originalRotation;
             transform.localPosition = _originalLocalPosition;
 
             if (_cardImage != null)
@@ -211,6 +245,7 @@ namespace Wendogo
             if (_rulesText != null) _rulesText.gameObject.SetActive(false);
 
             _isPreviewing = false;
+            FindAnyObjectByType<HandManager>()?.Relayout();
         }
 
         private void CancelPreviewToken()

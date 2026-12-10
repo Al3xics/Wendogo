@@ -40,6 +40,7 @@ namespace Wendogo
         public int[] HandUids = Array.Empty<int>();
         public byte[] HandKinds = Array.Empty<byte>();
         public byte[] FaceDown = Array.Empty<byte>();
+        public byte[] FaceDownTurns = Array.Empty<byte>(); // turns left for timed cards (Double Ration, Bonus Wood), else 0
 
         public bool IsMyTurn => Stage == Stage.Turn && CurrentSeat == Seat;
         public NetPlayer Me => Players[Seat];
@@ -54,6 +55,7 @@ namespace Wendogo
             s.SerializeValue(ref ActionDeck); s.SerializeValue(ref ResourceDeck); s.SerializeValue(ref Winner); s.SerializeValue(ref EndReason);
             s.SerializeValue(ref WendigoSeat);
             s.SerializeValue(ref Players); s.SerializeValue(ref HandUids); s.SerializeValue(ref HandKinds); s.SerializeValue(ref FaceDown);
+            s.SerializeValue(ref FaceDownTurns);
         }
     }
 

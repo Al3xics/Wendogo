@@ -93,6 +93,13 @@ namespace Wendogo
         public void SetActionPoints(string text) => paCount.text = text;
         public void SetTimer(int seconds) => timerCount.text = seconds.ToString();
 
+        /// <summary>Shows or hides the "Temps restant" row (the end-turn button takes its place on the player's turn).</summary>
+        public void ShowTimer(bool on)
+        {
+            var row = timerCount.transform.parent.gameObject;
+            if (row.activeSelf != on) row.SetActive(on);
+        }
+
         public void SetOther(int slot, string name, int seat, NetPlayer view, bool isKnownWendigo)
         {
             var ui = otherSlots[slot];

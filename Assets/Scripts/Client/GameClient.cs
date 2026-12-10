@@ -28,6 +28,7 @@ namespace Wendogo
         [SerializeField] private CardDropZone playZone;
         [SerializeField] private CardDropZone trashZone;
         [SerializeField] private Button endTurnButton;
+        private TMP_Text _endTurnLabel;
 
         [Header("Pickers")]
         [SerializeField] private GameObject targetCanvas;
@@ -54,6 +55,7 @@ namespace Wendogo
 
         private readonly Queue<(string text, float seconds)> _toasts = new();
         private string _prompt;
+        private TMP_Text _pickerPrompt; // the question shown on top of the open picker
         private float _toastUntil;
 
         private GameObject _revealPanel;
@@ -76,6 +78,7 @@ namespace Wendogo
             {
                 endTurnButton.onClick.AddListener(OnEndTurnButton);
                 endTurnButton.gameObject.SetActive(false);
+                _endTurnLabel = endTurnButton.GetComponentInChildren<TMP_Text>(true);
             }
         }
 
@@ -145,7 +148,12 @@ namespace Wendogo
             {
                 float elapsed = Time.realtimeSinceStartup - _snapshotTime;
                 float left = _s.Stage == Stage.Vote ? _s.VoteSecondsLeft : _s.TurnSecondsLeft;
-                board.SetTimer(Mathf.Max(0, Mathf.CeilToInt(left - elapsed)));
+                int seconds = Mathf.Max(0, Mathf.CeilToInt(left - elapsed));
+                board.SetTimer(seconds);
+                // On the player's turn the end-turn button stands in the timer row and carries the countdown.
+                if (_endTurnLabel != null && endTurnButton.gameObject.activeSelf) _endTurnLabel.text = $"Fin du tour  ·  {seconds}";
+                if (_pickerPrompt != null && _pickerPrompt.gameObject.activeInHierarchy)
+                    _pickerPrompt.text = _voting ? $"{_prompt}\n<size=70%>{seconds} s</size>" : _prompt;
                 if (FXEventManager.BlockingCount != _lastBlocking)
                 {
                     _lastBlocking = FXEventManager.BlockingCount;
@@ -207,7 +215,7 @@ namespace Wendogo
 
             board.SetRitual(_s.RitualFood, _s.RitualWood, RitualGoal, RitualGoal);
             hand.Sync(_s.HandUids, _s.HandKinds);
-            hand.SyncPassives(_s.FaceDown);
+            hand.SyncPassives(_s.FaceDown, _s.FaceDownTurns);
 
             if (_s.Role == Role.Wendigo && !_wendigoSkinApplied)
             {
@@ -251,8 +259,10 @@ namespace Wendogo
                 can && _s.CanDecoy && _s.ActionPoints > 0);
             if (endTurnButton != null)
             {
-                endTurnButton.gameObject.SetActive(_s.IsMyTurn && _s.Me.Alive);
+                bool mine = _s.IsMyTurn && _s.Me.Alive;
+                endTurnButton.gameObject.SetActive(mine);
                 endTurnButton.interactable = can;
+                board.ShowTimer(!mine);
             }
 
             bool needDraw = _s.IsMyTurn && _s.Me.Alive && _busy == 0 && _s.HandUids.Length < 5
@@ -445,6 +455,7 @@ namespace Wendogo
                     if (used) FillTargetButton(targetButtons[i], seats[i]);
                 }
                 targetCanvas.SetActive(true);
+                ShowPickerPrompt(targetCanvas);
                 return await tcs.Task;
             }
             finally
@@ -516,6 +527,7 @@ namespace Wendogo
             {
                 _prompt = prompt;
                 canvas.SetActive(true);
+                ShowPickerPrompt(canvas);
                 _resources.Open(maxFood, maxWood, minTotal, maxTotal);
                 return await tcs.Task;
             }
@@ -526,6 +538,40 @@ namespace Wendogo
                 if (canvas != null) canvas.SetActive(false);
                 EndPicker();
             }
+        }
+
+        /// <summary>
+        /// The pickers are overlay canvases drawn above the popup text, so each gets its own question label
+        /// (game font, outlined), created the first time. Call it once the picker is active: TextMeshPro
+        /// sets up its material in Awake, and the outline needs it.
+        /// </summary>
+        private void ShowPickerPrompt(GameObject canvas)
+        {
+            var root = canvas.GetComponentInParent<Canvas>(true).rootCanvas.transform;
+            var label = root.Find("PickerPrompt")?.GetComponent<TMP_Text>();
+            if (label == null)
+            {
+                var go = new GameObject("PickerPrompt", typeof(RectTransform));
+                go.transform.SetParent(root, false);
+                go.AddComponent<LayoutElement>().ignoreLayout = true;
+                label = go.AddComponent<TextMeshProUGUI>();
+                if (board != null && board.Font != null) label.font = board.Font;
+                label.outlineWidth = 0.25f;
+                label.outlineColor = new Color32(20, 12, 8, 255);
+                label.alignment = TextAlignmentOptions.Center;
+                label.enableAutoSizing = true;
+                label.fontSizeMin = 20;
+                label.fontSizeMax = 72;
+                label.color = Color.white;
+                label.raycastTarget = false;
+                var rt = (RectTransform)go.transform;
+                rt.anchorMin = new Vector2(0.05f, 0.86f);
+                rt.anchorMax = new Vector2(0.95f, 0.97f);
+                rt.offsetMin = rt.offsetMax = Vector2.zero;
+            }
+            label.transform.SetAsLastSibling();
+            label.text = _prompt;
+            _pickerPrompt = label;
         }
 
         /// <summary>Lets a click on a picker's backdrop cancel it.</summary>

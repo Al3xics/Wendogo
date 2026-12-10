@@ -222,6 +222,7 @@ namespace Wendogo
                 HandUids = me.Hand.Select(c => c.Uid).ToArray(),
                 HandKinds = me.Hand.Select(c => (byte)c.Kind).ToArray(),
                 FaceDown = m.SelfFaceDown(seat).Select(c => (byte)c.Kind).ToArray(),
+                FaceDownTurns = m.SelfFaceDown(seat).Select(c => (byte)(c.ExpiresAtPhase > 0 ? Math.Max(0, c.ExpiresAtPhase - m.PhaseIndex) : 0)).ToArray(),
             };
             for (int i = 0; i < m.Players.Length; i++)
             {
