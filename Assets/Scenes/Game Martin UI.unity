@@ -3261,7 +3261,6 @@ GameObject:
   - component: {fileID: 1268357332}
   - component: {fileID: 1268357331}
   - component: {fileID: 1268357334}
-  - component: {fileID: 1268357335}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -3387,66 +3386,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!114 &1268357335
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1268357330}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  volumeTrigger: {fileID: 1268357333}
-  volumeLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  stopNaNPropagation: 1
-  finalBlitToCameraTarget: 0
-  antialiasingMode: 0
-  temporalAntialiasing:
-    jitterSpread: 0.75
-    sharpness: 0.25
-    stationaryBlending: 0.95
-    motionBlending: 0.85
-  subpixelMorphologicalAntialiasing:
-    quality: 2
-  fastApproximateAntialiasing:
-    fastMode: 0
-    keepAlpha: 0
-  fog:
-    enabled: 1
-    excludeSkybox: 1
-  debugLayer:
-    lightMeter:
-      width: 512
-      height: 256
-      showCurves: 1
-    histogram:
-      width: 512
-      height: 256
-      channel: 3
-    waveform:
-      exposure: 0.12
-      height: 256
-    vectorscope:
-      size: 256
-      exposure: 0.12
-    overlaySettings:
-      linearDepth: 0
-      motionColorIntensity: 4
-      motionGridSize: 64
-      colorBlindnessType: 0
-      colorBlindnessStrength: 1
-  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
-  m_ShowToolkit: 0
-  m_ShowCustomSorter: 0
-  breakBeforeColorGrading: 0
-  m_BeforeTransparentBundles: []
-  m_BeforeStackBundles: []
-  m_AfterStackBundles: []
 --- !u!1 &1307606286
 GameObject:
   m_ObjectHideFlags: 0
@@ -6939,7 +6878,6 @@ GameObject:
   - component: {fileID: 7965605232487581613}
   - component: {fileID: 461018613123271593}
   - component: {fileID: 8514895411906775085}
-  - component: {fileID: 7237169446217763146}
   m_Layer: 5
   m_Name: Jauge_bois (4)
   m_TagString: Untagged
@@ -7674,23 +7612,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 905, y: 541}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &969232284239868017
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7959071307362446597}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sharedProfile: {fileID: 11400000, guid: a97337b608379914d82d96812fb35299, type: 2}
-  isGlobal: 1
-  blendDistance: 0
-  weight: 1
-  priority: 0
 --- !u!222 &989904381327011455
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -9175,7 +9096,6 @@ GameObject:
   - component: {fileID: 9159249975619231729}
   - component: {fileID: 4841684631474844305}
   - component: {fileID: 2994096306997399492}
-  - component: {fileID: 3525986636207423157}
   m_Layer: 5
   m_Name: Jauge_bois
   m_TagString: Untagged
@@ -10639,23 +10559,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2560898516201692449}
   m_CullTransparentMesh: 1
---- !u!114 &2265146756369274612
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8066360526145275285}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sharedProfile: {fileID: 11400000, guid: a97337b608379914d82d96812fb35299, type: 2}
-  isGlobal: 1
-  blendDistance: 0
-  weight: 1
-  priority: 0
 --- !u!222 &2283614260700771366
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -13180,23 +13083,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2651841721123487418}
   m_CullTransparentMesh: 1
---- !u!114 &3525986636207423157
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1610423532983927975}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sharedProfile: {fileID: 11400000, guid: a97337b608379914d82d96812fb35299, type: 2}
-  isGlobal: 1
-  blendDistance: 0
-  weight: 1
-  priority: 0
 --- !u!222 &3526012377578937938
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -13234,7 +13120,6 @@ GameObject:
   - component: {fileID: 3147201432321112977}
   - component: {fileID: 1284874609345978699}
   - component: {fileID: 2866992861407967907}
-  - component: {fileID: 6411064456479861603}
   m_Layer: 5
   m_Name: jauge_food_remplie
   m_TagString: Untagged
@@ -14199,23 +14084,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3535550888438028671}
   m_CullTransparentMesh: 1
---- !u!114 &4054707346040343152
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5101272339819551573}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sharedProfile: {fileID: 11400000, guid: a97337b608379914d82d96812fb35299, type: 2}
-  isGlobal: 1
-  blendDistance: 0
-  weight: 1
-  priority: 0
 --- !u!114 &4061335656975123467
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16100,7 +15968,6 @@ GameObject:
   - component: {fileID: 622411682128939619}
   - component: {fileID: 2840885225832549741}
   - component: {fileID: 1537098292599166578}
-  - component: {fileID: 4054707346040343152}
   m_Layer: 5
   m_Name: Jauge_bois (6)
   m_TagString: Untagged
@@ -16937,23 +16804,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 608871451904547170}
   m_CullTransparentMesh: 1
---- !u!114 &5540136805821371165
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8714793510953700564}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sharedProfile: {fileID: 11400000, guid: a97337b608379914d82d96812fb35299, type: 2}
-  isGlobal: 1
-  blendDistance: 0
-  weight: 1
-  priority: 0
 --- !u!224 &5543904561578296753
 RectTransform:
   m_ObjectHideFlags: 0
@@ -18171,23 +18021,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &6411064456479861603
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3541830424817362833}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sharedProfile: {fileID: 11400000, guid: a0c036965a3649f4c830c67383ac4bfe, type: 2}
-  isGlobal: 1
-  blendDistance: 0
-  weight: 1
-  priority: 0
 --- !u!1 &6412198176496340720
 GameObject:
   m_ObjectHideFlags: 0
@@ -19962,23 +19795,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
---- !u!114 &7237169446217763146
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 607829919732372484}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sharedProfile: {fileID: 11400000, guid: a97337b608379914d82d96812fb35299, type: 2}
-  isGlobal: 1
-  blendDistance: 0
-  weight: 1
-  priority: 0
 --- !u!222 &7237818280438326269
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -20472,7 +20288,6 @@ GameObject:
   - component: {fileID: 8275730574660595272}
   - component: {fileID: 4393023752488838953}
   - component: {fileID: 8248839593033885799}
-  - component: {fileID: 8699160715412789420}
   m_Layer: 5
   m_Name: Jauge_bois (3)
   m_TagString: Untagged
@@ -21608,7 +21423,6 @@ GameObject:
   - component: {fileID: 5987931244734751268}
   - component: {fileID: 4301559847367707196}
   - component: {fileID: 5210834242057527975}
-  - component: {fileID: 969232284239868017}
   m_Layer: 5
   m_Name: Jauge_bois (5)
   m_TagString: Untagged
@@ -21738,7 +21552,6 @@ GameObject:
   - component: {fileID: 6027254183941790209}
   - component: {fileID: 5945312134677740514}
   - component: {fileID: 6613823673472080021}
-  - component: {fileID: 2265146756369274612}
   m_Layer: 5
   m_Name: Jauge_bois (1)
   m_TagString: Untagged
@@ -22726,23 +22539,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &8699160715412789420
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7458752124504520291}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sharedProfile: {fileID: 11400000, guid: a97337b608379914d82d96812fb35299, type: 2}
-  isGlobal: 1
-  blendDistance: 0
-  weight: 1
-  priority: 0
 --- !u!114 &8709466711646919184
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22805,7 +22601,6 @@ GameObject:
   - component: {fileID: 4150484897950284958}
   - component: {fileID: 1739567160902021640}
   - component: {fileID: 1763013211797627225}
-  - component: {fileID: 5540136805821371165}
   m_Layer: 5
   m_Name: Jauge_bois (2)
   m_TagString: Untagged

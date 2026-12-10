@@ -14,7 +14,9 @@
     "com.unity.multiplayer.playmode": "3.0.0",
     "com.unity.multiplayer.tools": "2.2.12",
     "com.unity.netcode.gameobjects": "3.2.1",
+    "com.unity.pipeline": "1.0.1",
     "com.unity.postprocessing": "3.5.4",
+    "com.unity.project-auditor-rules": "3.2.0",
     "com.unity.render-pipelines.universal": "17.7.0",
     "com.unity.services.analytics": "6.3.0",
     "com.unity.services.multiplayer": "2.4.1",
@@ -62,7 +64,6 @@
     "com.unity.modules.vehicles": "1.0.0",
     "com.unity.modules.video": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
-    "com.unity.modules.xr": "1.0.0",
-    "com.unity.pipeline": "1.0.1"
+    "com.unity.modules.xr": "1.0.0"
   }
 }

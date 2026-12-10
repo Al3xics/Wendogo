@@ -159,7 +159,9 @@ namespace Wendogo
             if (fx.waitForAnimationEnd)
             {
                 float duration = fx.animation.length;
-                await UniTask.WaitUntil(() => !clipPlayable.IsValid() || clipPlayable.GetTime() >= duration);
+                // Real-time fallback: a playable that never advances (no audio device, paused app) must not lock input.
+                float giveUpAt = Time.unscaledTime + duration + 0.5f;
+                await UniTask.WaitUntil(() => !clipPlayable.IsValid() || clipPlayable.GetTime() >= duration || Time.unscaledTime >= giveUpAt);
                 if (graph.IsValid()) graph.Destroy();
             }
             else
@@ -190,7 +192,9 @@ namespace Wendogo
             if (fx.waitForSoundEnd)
             {
                 float duration = fx.clip.length;
-                await UniTask.WaitUntil(() => !clipPlayable.IsValid() || clipPlayable.GetTime() >= duration);
+                // Real-time fallback: a playable that never advances (no audio device, paused app) must not lock input.
+                float giveUpAt = Time.unscaledTime + duration + 0.5f;
+                await UniTask.WaitUntil(() => !clipPlayable.IsValid() || clipPlayable.GetTime() >= duration || Time.unscaledTime >= giveUpAt);
                 if (graph.IsValid()) graph.Destroy();
             }
             else
