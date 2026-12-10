@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using Wendogo.Rules;
 using UnityEngine.UI;
 
 namespace Wendogo
@@ -109,6 +110,38 @@ namespace Wendogo
         }
 
         public void HideOther(int slot) => otherSlots[slot].gameObject.SetActive(false);
+
+        // Anchors for feedback tweens. Screen slot 0 = the local player, 1-3 = otherSlots[slot - 1].
+        private OtherPlayerUIContent Other(int slot) => slot >= 1 && slot <= otherSlots.Count ? otherSlots[slot - 1] : null;
+
+        public RectTransform HpAnchor(int slot)
+        {
+            var other = Other(slot);
+            var list = slot == 0 ? hearts : other != null ? other.hearts : null;
+            return list != null && list.Count > 0 && list[0] != null ? list[0].transform.parent as RectTransform : null;
+        }
+
+        public RectTransform ResourceAnchor(int slot, Resource resource)
+        {
+            TextMeshProUGUI text;
+            if (slot == 0) text = resource == Resource.Food ? foodCount : woodCount;
+            else
+            {
+                var ui = Other(slot);
+                if (ui == null) return null;
+                text = resource == Resource.Food ? ui.foodUI : ui.woodUI;
+            }
+            return text != null ? text.rectTransform : null;
+        }
+
+        public TextMeshProUGUI NameText(int slot)
+        {
+            if (slot == 0) return playerName;
+            var other = Other(slot);
+            return other != null ? other.nameUI : null;
+        }
+
+        public TMP_FontAsset Font => foodCount != null ? foodCount.font : null;
 
         /// <summary>Shows the ritual's progress. Raises the ritual FX when a stage is reached.</summary>
         public void SetRitual(int food, int wood, int foodGoal, int woodGoal)

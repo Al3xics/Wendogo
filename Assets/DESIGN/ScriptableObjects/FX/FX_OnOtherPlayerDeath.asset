@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b90643f3d9644824b52e4c33c864c9c3, type: 3}
   m_Name: FX_OnOtherPlayerDeath
   m_EditorClassIdentifier: 
-  eventType: 21
+  eventType: 24
   logic: {fileID: 11400000, guid: e2ad5476c633f0d41b68321f207aa977, type: 2}
   playAnimation: 1
   animation: {fileID: 7400000, guid: 7240f8bbe2edf6d48ada9b60bb2c4f65, type: 2}

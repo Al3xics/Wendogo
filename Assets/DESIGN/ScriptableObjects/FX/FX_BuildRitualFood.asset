@@ -18,7 +18,7 @@ MonoBehaviour:
   animation: {fileID: 7400000, guid: eaca501c955612342b9b03933cb3bb3b, type: 2}
   waitForAnimationEnd: 1
   isAnimPlayedForAll: 1
-  playSound: 1
+  playSound: 0
   clip: {fileID: 0}
   waitForSoundEnd: 0
   isSoundPlayedForAll: 0

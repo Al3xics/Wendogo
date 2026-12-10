@@ -23,6 +23,7 @@ namespace Wendogo
 
         [Header("Board")]
         [SerializeField] private PlayerUI board;
+        [SerializeField] private GameAudio gameAudio;
         [SerializeField] private HandManager hand;
         [SerializeField] private CardDropZone playZone;
         [SerializeField] private CardDropZone trashZone;
@@ -187,6 +188,11 @@ namespace Wendogo
         private void ApplySnapshot()
         {
             var me = _s.Me;
+            if (gameAudio != null)
+            {
+                if (_s.Stage == Stage.Over) gameAudio.StopMusic();
+                else if (_s.Stage != Stage.NotStarted) gameAudio.SetPhase(_s.Phase);
+            }
             board.SetHp(me.Hp);
             board.SetResources(me.Food, me.Wood);
             board.SetActionPoints(_s.IsMyTurn ? $"{_s.ActionPoints}/2" : "0/2");
@@ -549,6 +555,10 @@ namespace Wendogo
         private List<int> LivingSeats(bool includeMe) =>
             Enumerable.Range(0, _s.Players.Length).Where(i => _s.Players[i].Alive && (includeMe || i != _s.Seat)).ToList();
 
+        private BoardFeedback _feedback;
+        private BoardFeedback Feedback => _feedback ??= new BoardFeedback(board);
+        private int Slot(int seat) => SlotOfSeat(seat);
+
         private void FX(FXEventType type, int seat = -1)
         {
             GameEvents.RaiseLocalFX(new FXEventContext
@@ -565,6 +575,7 @@ namespace Wendogo
 
         private void Handle(NetEvent e, NetSnapshot before)
         {
+            if (gameAudio != null) gameAudio.Play(e.Type, e.Card, e.Resource);
             switch (e.Type)
             {
                 case EventType.RoleAssigned:
@@ -581,31 +592,41 @@ namespace Wendogo
                     break;
                 case EventType.TurnStarted:
                     FX(FXEventType.OnPlayerTurn, e.Actor);
+                    Feedback.Turn(Slot(e.Actor));
                     break;
                 case EventType.CardPlayed:
+                    Feedback.Acted(Slot(e.Actor));
                     if (!IsMe(e.Actor))
                         Toast(e.Target >= 0 ? $"{Name(e.Actor)} joue {CardNames.Of(e.Card)} sur {Name(e.Target)}" : $"{Name(e.Actor)} joue {CardNames.Of(e.Card)}");
                     else if (e.Card == CardKind.WendigoAttack) Toast($"Vous attaquez {Name(e.Target)}.");
                     break;
                 case EventType.PlayerActed:
+                    Feedback.Acted(Slot(e.Actor));
                     Toast($"{Name(e.Actor)} agit dans l'ombre...");
                     break;
                 case EventType.FaceDownPlaced:
+                    Feedback.Acted(Slot(e.Actor));
                     if (IsMe(e.Actor)) Toast($"{CardNames.Of(e.Card)} posée face cachée.");
                     else Toast($"{Name(e.Actor)} pose une carte face cachée.");
                     break;
                 case EventType.CardDiscarded:
-                    if (!IsMe(e.Actor)) Toast($"{Name(e.Actor)} défausse une carte.");
+                    if (!IsMe(e.Actor)) { Feedback.Acted(Slot(e.Actor)); Toast($"{Name(e.Actor)} défausse une carte."); }
                     break;
                 case EventType.Harvested:
                     if (IsMe(e.Target)) FX(e.Resource == Resource.Food ? FXEventType.OnFarmFood : FXEventType.OnFarmWood, e.Target);
+                    Feedback.Resource(Slot(e.Target), e.Resource, e.A);
                     Toast(Who(e.Target, $"+{e.A} {CardNames.Of(e.Resource, e.A)}", $"{{0}} récolte {e.A} {CardNames.Of(e.Resource, e.A)}"));
                     break;
                 case EventType.HarvestBlocked:
+                    Feedback.Word(Slot(e.Target), "Saboté !", bad: true);
                     Toast(Who(e.Target, $"Récolte de {CardNames.Of(e.Resource)} sabotée !", $"La récolte de {{0}} est sabotée !"));
                     break;
                 case EventType.RitualAdded:
-                    if (e.Actor >= 0) FX(e.Resource == Resource.Food ? FXEventType.OnBuildRitualFood : FXEventType.OnBuildRitualWood, e.Actor);
+                    if (e.Actor >= 0)
+                    {
+                        FX(e.Resource == Resource.Food ? FXEventType.OnBuildRitualFood : FXEventType.OnBuildRitualWood, e.Actor);
+                        Feedback.Resource(Slot(e.Actor), e.Resource, -e.A);
+                    }
                     Toast(e.Actor < 0 ? $"Cette nuit, {e.A} {CardNames.Of(e.Resource, e.A)} ont rejoint le rituel."
                         : Who(e.Actor, $"Vous offrez {e.A} {CardNames.Of(e.Resource, e.A)} au rituel", $"{{0}} offre {e.A} {CardNames.Of(e.Resource, e.A)} au rituel"));
                     break;
@@ -616,35 +637,46 @@ namespace Wendogo
                 case EventType.Stolen:
                     if (IsMe(e.Target)) FX(e.Resource == Resource.Food ? FXEventType.OnStolenFood : FXEventType.OnStolenWood, e.Target);
                     else if (IsMe(e.Actor)) FX(e.Resource == Resource.Food ? FXEventType.OnStealFood : FXEventType.OnStealWood, e.Target);
+                    Feedback.Resource(Slot(e.Target), e.Resource, -1);
+                    if (e.Actor >= 0) Feedback.Resource(Slot(e.Actor), e.Resource, 1);
                     Toast(e.Actor < 0 ? Who(e.Target, $"On vous a volé 1 {CardNames.Of(e.Resource)} cette nuit !", $"Quelqu'un a volé 1 {CardNames.Of(e.Resource)} à {{0}} cette nuit")
                         : $"{Name(e.Actor)} vole 1 {CardNames.Of(e.Resource)} à {Name(e.Target)}");
                     break;
                 case EventType.StealBlocked:
+                    Feedback.Word(Slot(e.Target), "Anti-vol !");
                     Toast(Who(e.Target, "Votre Anti-vol a bloqué un vol !", "L'Anti-vol de {0} bloque un vol !"));
                     break;
                 case EventType.StealFailed:
                     Toast($"{Name(e.Target)} n'a pas de {CardNames.Of(e.Resource)} : vol raté.");
                     break;
                 case EventType.Damaged:
+                    Feedback.Hp(Slot(e.Target), -e.A);
                     Toast(Who(e.Target, $"Vous perdez {e.A} PV !", $"{{0}} perd {e.A} PV"), 3f);
                     break;
                 case EventType.Healed:
                     if (IsMe(e.Target)) FX(FXEventType.OnHealVFX, e.Target);
+                    Feedback.Hp(Slot(e.Target), e.A);
                     Toast(Who(e.Target, $"Vous regagnez {e.A} PV", $"{{0}} regagne {e.A} PV"));
                     break;
                 case EventType.Dodged:
+                    Feedback.Word(Slot(e.Target), "Esquive !");
                     Toast(Who(e.Target, "Vous fuyez : l'attaque vous rate !", "{0} fuit : l'attaque le rate !"));
                     break;
                 case EventType.TrapTriggered:
+                    Feedback.Word(Slot(e.Target), "Piège !");
                     Toast(Who(e.Target, "Votre Piège réduit les dégâts !", "Un Piège protège {0} !"));
                     break;
                 case EventType.BountyTriggered:
+                    Feedback.Resource(Slot(e.Target), Resource.Food, e.A);
+                    Feedback.Resource(Slot(e.Target), Resource.Wood, e.B);
                     Toast(Who(e.Target, $"Prime de sang : +{e.A} viande, +{e.B} bois (et +1 dégât)", "La Prime de sang de {0} se déclenche"));
                     break;
                 case EventType.SacrificeTriggered:
+                    Feedback.Word(Slot(e.Actor), "Sacrifice !", bad: true);
                     Toast($"{Name(e.Actor)} se sacrifie pour {Name(e.Target)} !", 3f);
                     break;
                 case EventType.BrawlTriggered:
+                    Feedback.Word(Slot(e.Actor), "Bagarre +1");
                     Toast(Who(e.Actor, "Bagarre : +1 dégât !", "Bagarre : {0} frappe plus fort !"));
                     break;
                 case EventType.Died:
@@ -652,9 +684,11 @@ namespace Wendogo
                     Toast(Who(e.Target, "Vous êtes mort.", "{0} est mort") + ((Role)e.A == Role.Wendigo ? " C'était le Wendigo !" : " C'était un survivant."), 4f);
                     break;
                 case EventType.Ate:
+                    Feedback.Resource(Slot(e.Target), Resource.Food, -1);
                     if (IsMe(e.Target)) { FX(FXEventType.OnEatFood, e.Target); Toast("Vous mangez 1 viande."); }
                     break;
                 case EventType.Starved:
+                    Feedback.Word(Slot(e.Target), "Affamé", bad: true);
                     Toast(Who(e.Target, "Rien à manger : vous perdez 1 PV.", "{0} n'a rien à manger"));
                     break;
                 case EventType.Sabotaged:
@@ -670,9 +704,11 @@ namespace Wendogo
                     Toast($"{CardNames.Of(e.Card)} a expiré.");
                     break;
                 case EventType.Silenced:
+                    Feedback.Word(Slot(e.Target), "Silence", bad: true);
                     Toast(Who(e.Target, "Vous êtes réduit au silence pour une journée.", "{0} est réduit au silence pour une journée."), 3f);
                     break;
                 case EventType.MotivationGained:
+                    Feedback.Word(Slot(e.Actor), "+1 PA");
                     Toast(Who(e.Actor, "Motivation : +1 point d'action", "{0} gagne 1 point d'action"));
                     break;
                 case EventType.VoteStarted:
@@ -680,7 +716,11 @@ namespace Wendogo
                         ? "Le village se réunit : vote d'attaque groupée !"
                         : $"{Name(e.Actor)} lance un vote : {CardNames.Of(e.Card)}", 3f);
                     break;
+                case EventType.VoteCast:
+                    Feedback.Acted(Slot(e.Actor));
+                    break;
                 case EventType.VoteResolved:
+                    if (e.Target >= 0) Feedback.Word(Slot(e.Target), "Désigné !", bad: e.Card == CardKind.GroupAttack);
                     Toast(e.Target < 0 ? "Égalité : le vote n'a aucun effet." : $"Le vote désigne {Name(e.Target)}.", 3f);
                     break;
                 case EventType.DivinationReveal:
