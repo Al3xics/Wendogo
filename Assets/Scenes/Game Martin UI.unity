@@ -903,6 +903,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1247515153439248970, guid: bb86746f6b0a18b4db30a47bfae29a06, type: 3}
+      propertyPath: m_ScreenMatchMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1247515153439248970, guid: bb86746f6b0a18b4db30a47bfae29a06, type: 3}
+      propertyPath: m_MatchWidthOrHeight
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1247515153439248970, guid: bb86746f6b0a18b4db30a47bfae29a06, type: 3}
+      propertyPath: m_ReferenceResolution.x
+      value: 1080
+      objectReference: {fileID: 0}
+    - target: {fileID: 1247515153439248970, guid: bb86746f6b0a18b4db30a47bfae29a06, type: 3}
+      propertyPath: m_ReferenceResolution.y
+      value: 1920
+      objectReference: {fileID: 0}
     - target: {fileID: 3215152643083865088, guid: bb86746f6b0a18b4db30a47bfae29a06, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -4623,6 +4639,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 842921131418520115, guid: b591182f062020c408595876a3e3ff76, type: 3}
+      propertyPath: m_ScreenMatchMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 842921131418520115, guid: b591182f062020c408595876a3e3ff76, type: 3}
       propertyPath: m_ReferenceResolution.x
       value: 1080
       objectReference: {fileID: 0}
@@ -5908,6 +5928,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3000845977146052005, guid: eb79cb3a666e27546b13f5ba4a62c4c4, type: 3}
+      propertyPath: m_ScreenMatchMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3000845977146052005, guid: eb79cb3a666e27546b13f5ba4a62c4c4, type: 3}
+      propertyPath: m_ReferenceResolution.y
+      value: 3413
+      objectReference: {fileID: 0}
     - target: {fileID: 5932232019420422706, guid: eb79cb3a666e27546b13f5ba4a62c4c4, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -6760,9 +6788,9 @@ RectTransform:
   - {fileID: 49149148426838097}
   m_Father: {fileID: 3986203153730774370}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0}
-  m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -292.9, y: 285.4}
+  m_AnchorMin: {x: 0.13387501, y: 0}
+  m_AnchorMax: {x: 0.13387501, y: 0}
+  m_AnchoredPosition: {x: 0, y: 285.4}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!1 &174912740990703856
@@ -7591,7 +7619,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 8abe18965036041488fd89564af532eb, type: 3}
-  m_Type: 0
+  m_Type: 2
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -7599,7 +7627,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4225057
 --- !u!224 &558031207962432606
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7846,8 +7874,8 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
-  m_ScreenMatchMode: 0
+  m_ReferenceResolution: {x: 800, y: 1422}
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -11003,7 +11031,7 @@ RectTransform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5436316895044011198}
@@ -11011,7 +11039,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: -63.262085}
-  m_SizeDelta: {x: 56, y: 126.523}
+  m_SizeDelta: {x: 39.2, y: 126.523}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &2182450361782169790
 MonoBehaviour:
@@ -11390,7 +11418,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 3.4000015, y: -11.799999}
+  m_AnchoredPosition: {x: 3.4000092, y: -11.799999}
   m_SizeDelta: {x: 700, y: 1012}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2312883255540962967
@@ -12422,6 +12450,7 @@ GameObject:
   - component: {fileID: 7197257127377683452}
   - component: {fileID: 6837906559741821570}
   - component: {fileID: 5435717542469748181}
+  - component: {fileID: 7197257127377683453}
   m_Layer: 5
   m_Name: Background_Snow
   m_TagString: Untagged
@@ -13402,9 +13431,9 @@ RectTransform:
   - {fileID: 339289778186605765}
   m_Father: {fileID: 3986203153730774370}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0}
-  m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 152.55998, y: 207.99997}
+  m_AnchorMin: {x: 0.6907, y: 0}
+  m_AnchorMax: {x: 0.6907, y: 0}
+  m_AnchoredPosition: {x: 0, y: 207.99997}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &3213802292634978138
@@ -15912,6 +15941,8 @@ MonoBehaviour:
   deadMark: {fileID: 2966932632680981127}
   wendigoMark: {fileID: 6210264083778247327}
   muteMark: {fileID: 3638915284250121694}
+  shadow: {fileID: 0}
+  footSink: 5
 --- !u!222 &4547666260345186206
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -17753,7 +17784,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 8abe18965036041488fd89564af532eb, type: 3}
-  m_Type: 0
+  m_Type: 2
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -17761,7 +17792,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4225057
 --- !u!1 &5677761207264948410
 GameObject:
   m_ObjectHideFlags: 0
@@ -19466,6 +19497,8 @@ MonoBehaviour:
   deadMark: {fileID: 432258377644697998}
   wendigoMark: {fileID: 1131333041754335187}
   muteMark: {fileID: 3177807894548510631}
+  shadow: {fileID: 0}
+  footSink: 5
 --- !u!222 &6678714563372379596
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -20424,6 +20457,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 512}
   m_SizeDelta: {x: 0, y: 1012}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7197257127377683453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2709599749754913159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac357bcb16428af4cad88b0da3b7d739, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.MirrorFill
+  designWidth: 800
 --- !u!114 &7209545583566437876
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21653,9 +21699,9 @@ RectTransform:
   - {fileID: 3924487231567784574}
   m_Father: {fileID: 3986203153730774370}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0}
-  m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 333.1, y: 304.9}
+  m_AnchorMin: {x: 0.916375, y: 0}
+  m_AnchorMax: {x: 0.916375, y: 0}
+  m_AnchoredPosition: {x: 0, y: 304.9}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!224 &7631894789738158310
@@ -22309,6 +22355,8 @@ MonoBehaviour:
   deadMark: {fileID: 7235053386501089333}
   wendigoMark: {fileID: 6616962180041306244}
   muteMark: {fileID: 3158995017941663847}
+  shadow: {fileID: 0}
+  footSink: 5
 --- !u!222 &7963534541767945770
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -24287,7 +24335,7 @@ RectTransform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5436316895044011198}
@@ -24295,7 +24343,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: -63.262085}
-  m_SizeDelta: {x: 56, y: 126.523}
+  m_SizeDelta: {x: 39.2, y: 126.523}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &9030956606013301480
 CanvasRenderer:

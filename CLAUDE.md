@@ -38,6 +38,19 @@ Unity 6.7 (6000.7.0f1), URP 2D, Netcode for GameObjects 3.x, Unity Multiplayer S
 - Build scenes: `Menu_Refonte` (lobby, `SessionManager`, `NetworkManager`, `ServerManager` live here and persist)
   → `Game Martin UI` (the game). The other `Game *` scenes are team members' sandboxes, not shipped.
 
+## Screens (responsive UI)
+
+- Portrait only, every shape from 9:21 phones to square foldables. Every CanvasScaler is ScaleWithScreenSize + **Expand**,
+  its reference being the canvas size on a 1080x1920 screen: 9:16 and taller phones look as designed, wider screens
+  keep the full height and get extra width. **Tools/Wendigo/Responsive UI** (`Assets/Editor/ResponsiveUI.cs`) applies
+  this and the fills below to both build scenes and `Assets/Prefabs`; it is safe to run again.
+- Never stretch art to fill a screen (owner rule). Extra width is filled with existing art: `MirrorFill` (game
+  background, mirrored UVs), tiled board borders, mirrored copies of the menu trees/mountains (`* Fill L1`...), black
+  bars round the intro film. Lobby forms keep their phone width.
+- Safe area: uGUI's `UnityEngine.UI.SafeArea` (on the `ActionFeed` layer and around the gear button).
+- Code that places things from the screen size subscribes to `ScreenLayout.Changed` (R3) to redo it on a resize.
+- Check a change at 1080x1920, 1080x2340 (S26) and 1536x2048 (tablet): set the Game view size and capture it.
+
 ## Text and languages (French / English)
 
 - Uses Unity 6.7's built-in Localization module (`Unity.Localization`, no package, no Addressables). Settings:

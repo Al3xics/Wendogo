@@ -25,3 +25,4 @@ EditorBuildSettings:
     guid: d8af7d0f489f8c04b8b5fbaa9e5b24ce
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.localization.runtime.settings: {fileID: 11400000, guid: ea91f73961b64cb49a77676f7917fcf6, type: 2}

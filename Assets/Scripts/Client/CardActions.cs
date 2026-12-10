@@ -1,6 +1,7 @@
 using System;
 using LitMotion;
 using LitMotion.Extensions;
+using R3;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -46,6 +47,17 @@ namespace Wendogo
             _play = play;
             _discard = discard;
             _states = states;
+            // A foldable opened or the app went split screen: the card shown big is placed in code, so place it again.
+            ScreenLayout.Changed.Subscribe(_ => Refit()).AddTo(_root.gameObject);
+        }
+
+        private void Refit()
+        {
+            if (_card == null) return;
+            var card = _card;
+            bool withButtons = _buttons != null && _buttons.activeSelf;
+            Clear();
+            Toggle(card, withButtons);
         }
 
         /// <summary>Shows this card big with its buttons; the same card again (or null) puts it back.</summary>

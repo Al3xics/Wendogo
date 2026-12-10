@@ -120,6 +120,7 @@ namespace Wendogo
             if (ui.nameUI != null) ui.nameUI.text = name;
             if (ui.icon != null && Character(seat).animator != null && ui.icon.runtimeAnimatorController != Character(seat).animator)
                 ui.icon.runtimeAnimatorController = Character(seat).animator;
+            ui.StandOnShadow();
             ui.foodUI.text = view.Food.ToString();
             ui.woodUI.text = view.Wood.ToString();
             for (int i = 0; i < ui.hearts.Count; i++) ui.hearts[i].SetActive(i < view.Hp);

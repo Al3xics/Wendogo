@@ -433,9 +433,9 @@ RectTransform:
   - {fileID: 3924487231139793743}
   m_Father: {fileID: 3986203154426987603}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0}
-  m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 333.1, y: 304.9}
+  m_AnchorMin: {x: 0.916375, y: 0}
+  m_AnchorMax: {x: 0.916375, y: 0}
+  m_AnchoredPosition: {x: 0, y: 304.9}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &6663251961653094312
@@ -3591,9 +3591,9 @@ RectTransform:
   - {fileID: 49149148854550880}
   m_Father: {fileID: 3986203154426987603}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0}
-  m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -292.9, y: 285.4}
+  m_AnchorMin: {x: 0.13387501, y: 0}
+  m_AnchorMax: {x: 0.13387501, y: 0}
+  m_AnchoredPosition: {x: 0, y: 285.4}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &7959162318819092203
@@ -4001,8 +4001,8 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
-  m_ScreenMatchMode: 0
+  m_ReferenceResolution: {x: 800, y: 1422}
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -5280,6 +5280,7 @@ GameObject:
   - component: {fileID: 7197257128023515853}
   - component: {fileID: 6837906560169681843}
   - component: {fileID: 5435717542042100964}
+  - component: {fileID: 2520511543360909928}
   m_Layer: 5
   m_Name: Background_Snow
   m_TagString: Untagged
@@ -5342,6 +5343,19 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
+--- !u!114 &2520511543360909928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2709599750384165046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac357bcb16428af4cad88b0da3b7d739, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.MirrorFill
+  designWidth: 800
 --- !u!1 &2766790410466745594
 GameObject:
   m_ObjectHideFlags: 0
@@ -6647,7 +6661,7 @@ RectTransform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5436316895673197967}
@@ -6655,7 +6669,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: -63.262085}
-  m_SizeDelta: {x: 56, y: 126.523}
+  m_SizeDelta: {x: 39.2, y: 126.523}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &5027418103290034565
 CanvasRenderer:
@@ -6686,7 +6700,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 8abe18965036041488fd89564af532eb, type: 3}
-  m_Type: 0
+  m_Type: 2
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -6694,7 +6708,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4225057
 --- !u!1 &3247496466417293842
 GameObject:
   m_ObjectHideFlags: 0
@@ -14546,9 +14560,9 @@ RectTransform:
   - {fileID: 339289777808897524}
   m_Father: {fileID: 3986203154426987603}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0}
-  m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 152.55998, y: 207.99997}
+  m_AnchorMin: {x: 0.6907, y: 0}
+  m_AnchorMax: {x: 0.6907, y: 0}
+  m_AnchoredPosition: {x: 0, y: 207.99997}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &4544153017350543388
@@ -15726,7 +15740,7 @@ RectTransform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5436316895673197967}
@@ -15734,7 +15748,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: -63.262085}
-  m_SizeDelta: {x: 56, y: 126.523}
+  m_SizeDelta: {x: 39.2, y: 126.523}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &2429555043417933912
 CanvasRenderer:
@@ -15765,7 +15779,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 8abe18965036041488fd89564af532eb, type: 3}
-  m_Type: 0
+  m_Type: 2
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -15773,7 +15787,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4225057
 --- !u!1 &8593527671344315672
 GameObject:
   m_ObjectHideFlags: 0

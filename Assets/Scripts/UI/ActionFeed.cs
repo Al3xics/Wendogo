@@ -55,6 +55,12 @@ namespace Wendogo
             _root = (RectTransform)layer.transform;
             _root.SetParent(canvasRoot, false);
             Stretch(_root);
+            // Everything here (status line, journal button, toasts, subtitles) stays clear of camera cutouts and the
+            // gesture bar: the app draws under them on Android (Render Outside Safe Area).
+            var safe = layer.AddComponent<UnityEngine.UI.SafeArea>();
+            safe.ReferenceOrientation = ScreenOrientation.Portrait;
+            safe.Edges = UnityEngine.UI.SafeArea.SafeAreaMode.Top | UnityEngine.UI.SafeArea.SafeAreaMode.Bottom
+                | UnityEngine.UI.SafeArea.SafeAreaMode.Left | UnityEngine.UI.SafeArea.SafeAreaMode.Right;
             var canvas = layer.GetComponent<Canvas>();
             canvas.overrideSorting = true;
             canvas.sortingOrder = SortingOrder;
