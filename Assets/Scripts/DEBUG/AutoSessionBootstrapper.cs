@@ -102,6 +102,8 @@ namespace Wendogo
                 }
                 else if (mppmTag.Contains("Client"))
                 {
+                    // All instances run on one machine: only the host plays sound, or every line is heard four times.
+                    AudioListener.volume = 0f;
                     Debug.Log("[Bootstrap] Client detected. Waiting for server...");
                     yield return StartCoroutine(WaitForServer());
                 

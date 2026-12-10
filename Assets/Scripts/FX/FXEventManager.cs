@@ -174,24 +174,39 @@ namespace Wendogo
             }
         }
 
+        // FX sounds are voice lines. They never overlap: each one waits for the previous one to finish,
+        // and a line that would wait too long (several events in the same update) is dropped.
+        private const float VoiceGap = 0.15f;
+        private const float MaxVoiceWait = 6f;
+        private float _voiceFreeAt;
+
         private async UniTask PlaySound(FXEventAsset fx)
         {
-            if (!fx.clip || !audioSource) return;
+            // Read the clip now: the FX logic may pick another random line for the next event.
+            var clip = fx.clip;
+            if (!clip || !audioSource) return;
+
+            float now = Time.unscaledTime;
+            float start = Mathf.Max(now, _voiceFreeAt);
+            if (start - now > MaxVoiceWait) return;
+            _voiceFreeAt = start + clip.length + VoiceGap;
+            if (start > now) await UniTask.Delay(TimeSpan.FromSeconds(start - now), ignoreTimeScale: true, cancellationToken: destroyCancellationToken);
+            if (!audioSource) return;
 
             // Create a temporary graph to avoid conflit when multiple sounds are played.
             var graph = PlayableGraph.Create("TempAudioGraph");
             _graphs.RemoveAll(g => !g.IsValid());
             _graphs.Add(graph);
             var output = AudioPlayableOutput.Create(graph, "TempAudioOutput", audioSource);
-            var clipPlayable = AudioClipPlayable.Create(graph, fx.clip, false);
+            var clipPlayable = AudioClipPlayable.Create(graph, clip, false);
             output.SetSourcePlayable(clipPlayable);
-            clipPlayable.SetDuration(fx.clip.length);
+            clipPlayable.SetDuration(clip.length);
 
             graph.Play();
 
             if (fx.waitForSoundEnd)
             {
-                float duration = fx.clip.length;
+                float duration = clip.length;
                 // Real-time fallback: a playable that never advances (no audio device, paused app) must not lock input.
                 float giveUpAt = Time.unscaledTime + duration + 0.5f;
                 await UniTask.WaitUntil(() => !clipPlayable.IsValid() || clipPlayable.GetTime() >= duration || Time.unscaledTime >= giveUpAt);
@@ -200,7 +215,7 @@ namespace Wendogo
             else
             {
                 // Do not wait, but do not destroy immediately either
-                _ = UniTask.Delay(TimeSpan.FromSeconds(fx.clip.length)).ContinueWith(() =>
+                _ = UniTask.Delay(TimeSpan.FromSeconds(clip.length)).ContinueWith(() =>
                 {
                     if (graph.IsValid()) graph.Destroy();
                 });

@@ -39,6 +39,8 @@ namespace Wendogo
         [SerializeField] private List<EventSound> sounds = new();
 
         private AudioSource _current;
+        private readonly Dictionary<int, float> _lastPlayed = new();
+        private const float RepeatCooldown = 0.3f;
         private MotionHandle _fadeIn, _fadeOut;
 
         /// <summary>Starts the music of the phase, crossfading from the previous one.</summary>
@@ -92,6 +94,9 @@ namespace Wendogo
                 if (score > bestScore) { best = i; bestScore = score; }
             }
             if (best < 0) return;
+            // Several identical events in one update (three draws, two hits) play the sound once.
+            if (_lastPlayed.TryGetValue(best, out float last) && Time.unscaledTime - last < RepeatCooldown) return;
+            _lastPlayed[best] = Time.unscaledTime;
             var entry = sounds[best];
             var clip = entry.clips[Random.Range(0, entry.clips.Count)];
             if (clip != null) sfx.PlayOneShot(clip, entry.volume <= 0f ? 1f : entry.volume);
