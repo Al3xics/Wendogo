@@ -1,39 +1,14 @@
-﻿using System;
-using Unity.Netcode;
-
 namespace Wendogo
 {
-    [Serializable]
-    public class FXEventContext : INetworkSerializable
+    /// <summary>Who an FX is about, from the local player's point of view.</summary>
+    public class FXEventContext
     {
-        #region Variables
-
         public FXEventType fxType;
-        public ulong playerID;
-        
-        [NonSerialized]
-        private PlayerController _cachedPlayer;
-
-        public PlayerController Player
-        {
-            get
-            {
-                if (_cachedPlayer == null && NetworkManager.Singleton.IsClient)
-                {
-                    _cachedPlayer = PlayerController.GetPlayer(playerID);
-                    if (_cachedPlayer == null) // It means the player is dead
-                        _cachedPlayer = PlayerController.GetDeadPlayer(playerID);
-                }
-                return _cachedPlayer;
-            }
-        }
-
-        #endregion
-
-        public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
-        {
-            serializer.SerializeValue(ref fxType);
-            serializer.SerializeValue(ref playerID);
-        }
+        /// <summary>The player's seat in the match (-1: nobody in particular).</summary>
+        public int seat = -1;
+        /// <summary>Where the player sits on this screen: 0 = local player, 1-3 = the other players' panels.</summary>
+        public int slot;
+        public bool IsLocal => slot == 0;
+        public string playerName;
     }
 }

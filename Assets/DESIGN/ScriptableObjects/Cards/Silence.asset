@@ -13,16 +13,10 @@ MonoBehaviour:
   m_Name: Silence
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: 83b2c68207c91c94d825b1ce474b5825, type: 3}
-  Name: Silence
-  CardEffect: {fileID: 11400000, guid: f4c686bff65e2a1439bca7058de4d2c3, type: 2}
-  isPassive: 0
-  isGroup: 0
-  HasTarget: 1
   EffectVisual: {fileID: 2800000, guid: 4252de7dc92844d43bdd23ac03b42cfb, type: 3}
-  nightPriorityIndex: 0
-  turnsRemaining: -1
+  Name: Silence
+  Kind: 5
+  isPassive: 0
   ID: 1012
-  Toggle: 0
-  effectDescription: "Le joueur cibl\xE9 par cette carte ne peut ni s\u2019exprimer
-    ni voter pendant une journ\xE9e enti\xE8re. Si la carte est jou\xE9e pendant
-    la nuit, elle s'active au tour suivant.\u200B"
+  analyticsEvent: silenceActiveCardWasApplied
+  effectDescription: "Le joueur cibl\xE9 par cette carte ne peut ni s\u2019exprimer ni voter pendant une journ\xE9e enti\xE8re. Si la carte est jou\xE9e pendant la nuit, elle s'active au tour suivant.\u200B"

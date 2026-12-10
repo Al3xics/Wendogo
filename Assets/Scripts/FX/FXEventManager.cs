@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -66,28 +66,44 @@ namespace Wendogo
             GameEvents.OnFXEvent -= _handler;
         }
 
+        private void OnDestroy()
+        {
+            foreach (var graph in _graphs)
+                if (graph.IsValid()) graph.Destroy();
+            _graphs.Clear();
+            BlockingCount = 0;
+        }
+
         #endregion
 
         #region Trigger Global
+
+        /// <summary>Number of FX currently asking the local player to wait (input should be off while above 0).</summary>
+        public static int BlockingCount { get; private set; }
+
+        private readonly List<PlayableGraph> _graphs = new();
 
         private async UniTask HandleFXEvents(FXEventContext fxEventContext)
         {
             var fxList = fxEvents.Where(fx => fx.eventType == fxEventContext.fxType).ToList();
             var sharedFXList = fxList.Where(fx => fx.isAnimPlayedForAll || fx.isSoundPlayedForAll).ToList();
-            var localPlayerFX = fxList.Where(fx => (!fx.isAnimPlayedForAll || !fx.isSoundPlayedForAll) && fxEventContext.Player == PlayerController.LocalPlayer).ToList();
-            
-            // Do we need to block input for the local player?
-            bool shouldBlockInput = (sharedFXList.Concat(localPlayerFX)).Any(fx => (fx.waitForAnimationEnd && fx.playAnimation) || (fx.waitForSoundEnd && fx.playSound));
-            if (shouldBlockInput && fxEventContext.Player == PlayerController.LocalPlayer)
-                fxEventContext.Player.DisableInput();
+            var localPlayerFX = fxEventContext.IsLocal
+                ? fxList.Where(fx => !fx.isAnimPlayedForAll || !fx.isSoundPlayedForAll).ToList()
+                : new List<FXEventAsset>();
 
-            var sharedTask = sharedFXList.Count > 0 ? PlayFXSequence(sharedFXList, fxEventContext) : UniTask.CompletedTask;
-            var localTask = localPlayerFX.Count > 0 ? PlayFXSequence(localPlayerFX, fxEventContext) : UniTask.CompletedTask;
-
-            await UniTask.WhenAll(sharedTask, localTask);
-            
-            if (shouldBlockInput && fxEventContext.Player == PlayerController.LocalPlayer && PlayerController.LocalPlayer.isPlayerTurn)
-                fxEventContext.Player.EnableInput();
+            bool shouldBlockInput = fxEventContext.IsLocal && sharedFXList.Concat(localPlayerFX)
+                .Any(fx => (fx.waitForAnimationEnd && fx.playAnimation) || (fx.waitForSoundEnd && fx.playSound));
+            if (shouldBlockInput) BlockingCount++;
+            try
+            {
+                var sharedTask = sharedFXList.Count > 0 ? PlayFXSequence(sharedFXList, fxEventContext) : UniTask.CompletedTask;
+                var localTask = localPlayerFX.Count > 0 ? PlayFXSequence(localPlayerFX, fxEventContext) : UniTask.CompletedTask;
+                await UniTask.WhenAll(sharedTask, localTask);
+            }
+            finally
+            {
+                if (shouldBlockInput) BlockingCount--;
+            }
         }
 
         private async UniTask PlayFXSequence(List<FXEventAsset> fxList, FXEventContext context)
@@ -131,6 +147,8 @@ namespace Wendogo
 
             // Create a temporary graph to avoid conflit when multiple animations are played.
             var graph = PlayableGraph.Create("TempAnimGraph");
+            _graphs.RemoveAll(g => !g.IsValid());
+            _graphs.Add(graph);
             var output = AnimationPlayableOutput.Create(graph, "TempAnimOutput", animator);
             var clipPlayable = AnimationClipPlayable.Create(graph, fx.animation);
             output.SetSourcePlayable(clipPlayable);
@@ -141,8 +159,8 @@ namespace Wendogo
             if (fx.waitForAnimationEnd)
             {
                 float duration = fx.animation.length;
-                await UniTask.WaitUntil(() => clipPlayable.IsValid() && clipPlayable.GetTime() >= duration);
-                graph.Destroy();
+                await UniTask.WaitUntil(() => !clipPlayable.IsValid() || clipPlayable.GetTime() >= duration);
+                if (graph.IsValid()) graph.Destroy();
             }
             else
             {
@@ -160,6 +178,8 @@ namespace Wendogo
 
             // Create a temporary graph to avoid conflit when multiple sounds are played.
             var graph = PlayableGraph.Create("TempAudioGraph");
+            _graphs.RemoveAll(g => !g.IsValid());
+            _graphs.Add(graph);
             var output = AudioPlayableOutput.Create(graph, "TempAudioOutput", audioSource);
             var clipPlayable = AudioClipPlayable.Create(graph, fx.clip, false);
             output.SetSourcePlayable(clipPlayable);
@@ -170,8 +190,8 @@ namespace Wendogo
             if (fx.waitForSoundEnd)
             {
                 float duration = fx.clip.length;
-                await UniTask.WaitUntil(() => clipPlayable.IsValid() && clipPlayable.GetTime() >= duration);
-                graph.Destroy();
+                await UniTask.WaitUntil(() => !clipPlayable.IsValid() || clipPlayable.GetTime() >= duration);
+                if (graph.IsValid()) graph.Destroy();
             }
             else
             {

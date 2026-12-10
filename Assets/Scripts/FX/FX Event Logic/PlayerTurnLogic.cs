@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace Wendogo
 {
@@ -8,16 +8,9 @@ namespace Wendogo
         public override void PreFX(FXEventAsset asset, FXEventContext context)
         {
             var popupText = FXEventManager.Instance.popupText;
-            
-            if (context.Player == PlayerController.LocalPlayer)
-                popupText.text = PopupSentences.Instance.thisPlayerTurnText;
-            else
-            {
-                string playerName = AutoSessionBootstrapper.AutoConnect
-                    ? context.Player.name
-                    : ServerManager.Instance.GetPlayerName(context.Player.OwnerClientId);
-                popupText.text = PopupSentences.Instance.ReplaceX(PopupSentences.Instance.otherPlayerTurnText, playerName);
-            }
+            popupText.text = context.IsLocal
+                ? PopupSentences.Instance.thisPlayerTurnText
+                : PopupSentences.Instance.ReplaceX(PopupSentences.Instance.otherPlayerTurnText, context.playerName);
         }
 
         public override void PostFX(FXEventAsset asset, FXEventContext context)

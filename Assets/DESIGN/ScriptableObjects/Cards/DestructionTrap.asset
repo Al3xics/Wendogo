@@ -13,15 +13,10 @@ MonoBehaviour:
   m_Name: DestructionTrap
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: b0dedf1a35d20f64a9cafafeb35d77d0, type: 3}
-  Name: Destruction Trap
-  CardEffect: {fileID: 11400000, guid: 9dcad1f5984d9e64baeb39b04b7251f5, type: 2}
-  isPassive: 0
-  isGroup: 0
-  HasTarget: 0
   EffectVisual: {fileID: 2800000, guid: 1cbac6a116f351f40a8e02864f394e38, type: 3}
-  nightPriorityIndex: 0
-  turnsRemaining: -1
+  Name: Destruction Trap
+  Kind: 12
+  isPassive: 0
   ID: 1005
-  Toggle: 1
-  effectDescription: "D\xE9truit l\u2019ensemble des cartes Pi\xE8ge (Trap) actuellement
-    en jeu, y compris celles contr\xF4l\xE9es par le joueur qui utilise cet effet.\u200B"
+  analyticsEvent: destructionTrapActiveCardWasApplied
+  effectDescription: "D\xE9truit l\u2019ensemble des cartes Pi\xE8ge (Trap) actuellement en jeu, y compris celles contr\xF4l\xE9es par le joueur qui utilise cet effet.\u200B"

@@ -13,14 +13,10 @@ MonoBehaviour:
   m_Name: WendigoAttack
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: de41bbd63afa7644eaf61027e1229c71, type: 3}
-  Name: WendigoAttack
-  CardEffect: {fileID: 11400000, guid: 8aed460c743531b4c84406dc2a8349ae, type: 2}
-  isPassive: 0
-  isGroup: 0
-  HasTarget: 1
   EffectVisual: {fileID: 0}
-  nightPriorityIndex: 0
-  turnsRemaining: -1
+  Name: WendigoAttack
+  Kind: 24
+  isPassive: 0
   ID: 1006
-  Toggle: 1
+  analyticsEvent: 
   effectDescription: "Inflige 2 points de d\xE9gats au joueur de votre choix."

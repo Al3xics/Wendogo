@@ -1,4 +1,3 @@
-﻿using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Wendogo
@@ -23,15 +22,12 @@ namespace Wendogo
         [Tooltip("Should an animation be played ?")]
         public bool playAnimation;
 
-        [ShowIf("playAnimation")]
         [Tooltip("The animation clip to be played.")]
         public AnimationClip animation;
 
-        [ShowIf("playAnimation")]
         [Tooltip("Should the system wait for the animation to finish before proceeding ?")]
         public bool waitForAnimationEnd;
 
-        [ShowIf("playAnimation")]
         [Tooltip("Should the animation be played for all players ?")]
         public bool isAnimPlayedForAll;
 
@@ -43,15 +39,12 @@ namespace Wendogo
         [Tooltip("Should a sound effect be played ?")]
         public bool playSound;
 
-        [ShowIf("playSound")]
         [Tooltip("The audio clip to be played.")]
         public AudioClip clip;
 
-        [ShowIf("playSound")]
         [Tooltip("Should the system wait for the sound to finish before proceeding ?")]
         public bool waitForSoundEnd;
 
-        [ShowIf("playSound")]
         [Tooltip("Should the sound be played for all players ?")]
         public bool isSoundPlayedForAll;
 

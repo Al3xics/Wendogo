@@ -13,14 +13,10 @@ MonoBehaviour:
   m_Name: DarkTrick
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: 8d1d2aed3d30ef6499d549b691467513, type: 3}
-  Name: DarkTrick
-  CardEffect: {fileID: 11400000, guid: 4e78818c0b5ee1e41b78b6c84fc004af, type: 2}
-  isPassive: 0
-  isGroup: 0
-  HasTarget: 1
   EffectVisual: {fileID: 2800000, guid: 2a528ddff5f95784eb8dc42700dda2fe, type: 3}
-  nightPriorityIndex: 0
-  turnsRemaining: -1
+  Name: DarkTrick
+  Kind: 10
+  isPassive: 0
   ID: 1008
-  Toggle: 1
+  analyticsEvent: darkTrickActiveCardWasApplied
   effectDescription: 

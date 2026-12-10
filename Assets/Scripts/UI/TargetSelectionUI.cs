@@ -1,45 +1,17 @@
 using System;
-using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Wendogo
 {
+    /// <summary>One player button of the target picker. The game client sets which seat it stands for.</summary>
     public class TargetSelectionUI : MonoBehaviour
     {
-        [SerializeField] private int _playerID;
+        public int Seat { get; set; } = -1;
         public static event Action<int> OnTargetPicked;
-
-        [SerializeField] private DarkTrickHandler _darkTrickHandler;
-        [SerializeField] private StealResourceHandler _stealResourceHandler;
-
 
         public void TargetSelection()
         {
-            OnTargetPicked?.Invoke(_playerID);
+            if (Seat >= 0) OnTargetPicked?.Invoke(Seat);
         }
-
-        public void Sabotage()
-        {
-            _darkTrickHandler.PlaydtSabotageCard((ulong)_playerID);
-        }
-
-        public void Revalation()
-        {
-            _darkTrickHandler.PlaydtSeeCard((ulong)_playerID);
-        }
-
-
-        public void StealTargetPick()
-        {
-            _stealResourceHandler.StealTargetPick(_playerID);
-        }
-
-        public void SendStealTargets()
-        {
-            ServerManager.Instance.SetStealingAllPlayersRpc(_playerID);
-            OnTargetPicked?.Invoke(_stealResourceHandler._pickedTargetToSteal);
-        }
-
     }
 }

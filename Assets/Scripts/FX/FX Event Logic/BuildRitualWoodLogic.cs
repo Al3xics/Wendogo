@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace Wendogo
 {
@@ -15,7 +15,8 @@ namespace Wendogo
             if (context.fxType != FXEventType.OnBuildRitualWood)
                 return;
             
-            if (!PlayerController.PlayerSlots.TryGetValue(context.playerID, out int slotIndex))
+            int slotIndex = context.slot;
+            if (slotIndex == 0)
             {
                 asset.animation = buildRitualWoodClipP1;
                 return;

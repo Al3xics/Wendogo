@@ -13,16 +13,10 @@ MonoBehaviour:
   m_Name: BoostFood
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: 2185abf4adba9c64db20c7518c0bd768, type: 3}
-  Name: Boost Food
-  CardEffect: {fileID: 11400000, guid: fbb7a4cd94c927e439a08c87f1fecde3, type: 2}
-  isPassive: 1
-  isGroup: 0
-  HasTarget: 0
   EffectVisual: {fileID: 2800000, guid: bad1f2b39bcb00a43bc99d544c0daff7, type: 3}
-  nightPriorityIndex: 0
-  turnsRemaining: 2
+  Name: Boost Food
+  Kind: 17
+  isPassive: 1
   ID: 2002
-  Toggle: 1
-  effectDescription: "\xC0 chaque action de r\xE9colte de nourriture (Ressource Nourriture),
-    le joueur obtient +1 nourriture suppl\xE9mentaire. La carte est d\xE9truite apr\xE8s
-    deux tours.\u200B"
+  analyticsEvent: boostFoodPassiveCardWasApplied
+  effectDescription: "\xC0 chaque action de r\xE9colte de nourriture (Ressource Nourriture), le joueur obtient +1 nourriture suppl\xE9mentaire. La carte est d\xE9truite apr\xE8s deux tours.\u200B"

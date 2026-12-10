@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Sockets;
@@ -65,9 +65,6 @@ namespace Wendogo
         [SerializeField] private int expectedPlayersCount = 2;
         public static int ExpectedPlayersCount { get; private set; }
 
-        [Tooltip("Reference to the player prefab.")]
-        [SerializeField] private GameObject playerPrefab;
-
         /// <summary>
         /// Initializes the AutoSessionBootstrapper instance, setting up necessary configurations
         /// based on the value of the autoConnect property. Attaches the OnClientConnected event
@@ -96,12 +93,11 @@ namespace Wendogo
         {
             if (AutoConnect)
             {
-                var mppmTag = Unity.Multiplayer.PlayMode.CurrentPlayer.ReadOnlyTags();
+                var mppmTag = Unity.Multiplayer.PlayMode.CurrentPlayer.Tags;
                 
                 if (mppmTag.Contains("Server") || mppmTag.Contains("Host"))
                 {
                     networkManager.StartHost();
-                    //playerPrefab.GetComponent<PlayerController>().SceneLoaded();
                     Debug.Log("[Bootstrap] Host started.");
                 }
                 else if (mppmTag.Contains("Client"))
@@ -110,11 +106,9 @@ namespace Wendogo
                     yield return StartCoroutine(WaitForServer());
                 
                     networkManager.StartClient();
-                    //playerPrefab.GetComponent<PlayerController>().SceneLoaded();
                     Debug.Log("[Bootstrap] Client started.");
                 }
 
-                AnalyticsManager.Instance.StartDataCollection();
             }
             else
             {
@@ -142,15 +136,7 @@ namespace Wendogo
             if (connectedClients >= expectedPlayersCount)
             {
                 networkManager.OnClientConnectedCallback -= OnClientConnected;
-                Debug.Log("[Bootstrap] Every Player is connected. Starting game...");
-                
-                ServerManager.Instance.InitializePlayers();
-                
-                // Disable GameStateMachine for clients because only the host can do things with it
-                GameObject gameStateMachineObject = Resources.FindObjectsOfTypeAll<GameObject>().FirstOrDefault(go => go.name == "GameStateMachine");
-
-                if (gameStateMachineObject != null)
-                    gameStateMachineObject.GetComponent<GameStateMachine>().StartStateMachine();
+                Debug.Log("[Bootstrap] Every player is connected. The match starts when all clients are ready.");
             }
         }
 

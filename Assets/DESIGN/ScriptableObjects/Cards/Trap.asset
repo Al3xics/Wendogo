@@ -13,15 +13,10 @@ MonoBehaviour:
   m_Name: Trap
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: b528f1922c7dbc2419bf5df75dd1bbe6, type: 3}
-  Name: Trap
-  CardEffect: {fileID: 11400000, guid: a38bfb073b3ccde48ac49e125a54f8ad, type: 2}
-  isPassive: 1
-  isGroup: 0
-  HasTarget: 0
   EffectVisual: {fileID: 2800000, guid: deed605faafcf22449f73113cf54d6a2, type: 3}
-  nightPriorityIndex: 0
-  turnsRemaining: -1
+  Name: Trap
+  Kind: 15
+  isPassive: 1
   ID: 2003
-  Toggle: 1
-  effectDescription: "R\xE9duit de 1 PV les d\xE9g\xE2ts subis lors d\u2019une attaque.
-    La carte est d\xE9truite apr\xE8s activation.\u200B"
+  analyticsEvent: trapPassiveCardWasApplied
+  effectDescription: "R\xE9duit de 1 PV les d\xE9g\xE2ts subis lors d\u2019une attaque. La carte est d\xE9truite apr\xE8s activation.\u200B"

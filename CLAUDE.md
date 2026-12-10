@@ -13,30 +13,35 @@ Unity 6.7 (6000.7.0f1), URP 2D, Netcode for GameObjects 3.x, Unity Multiplayer S
 ## Layout (what is not obvious from the tree)
 
 - Code lives in `Assets/Scripts`, namespace `Wendogo` (the misspelling "Wendogo" is the codebase name; the game is "Wendigo").
-- Card data: `Assets/DESIGN/ScriptableObjects/{Cards,CardEffect,Decks}` plus `CardDatabase.asset`.
-  A card = `CardDataSO` (art, flags, ID) + a `CardEffect` ScriptableObject subclass (rules).
-  IDs are generated in the editor: `1xxx` active cards, `2xxx` face-down (passive) cards. IDs travel over the network, so never renumber them.
-- FX pipeline: game code raises `FXEventType` → `GameEvents.RaiseLocalFX` → `FXEventManager` plays the matching
-  `FXEventAsset` (animation clip + sound + optional `FXEventLogicBase`). Assets in `Assets/DESIGN/ScriptableObjects/FX`.
+- `Assets/Scripts/Rules` (asmdef `Wendogo.Rules`, no Unity references): the whole rule set. `Match` holds the state and
+  applies every GDD rule; `RulesConfig` holds the numbers (HP, AP, timers, deck composition). Tests: `Assets/Tests/EditMode`.
+- `Assets/Scripts/Net/MatchNetwork.cs`: the host runs the only `Match` and sends each client a `NetSnapshot` + the events it may see.
+- `Assets/Scripts/Client/GameClient.cs`: the local player's side. It shows snapshots, sends requests, turns events into feedback.
+  `PlayerUI`, `HandManager`, the drop zones and pickers are views it drives; none of them changes the game.
+- Card art: `Assets/DESIGN/ScriptableObjects/Cards` + `CardDatabase.asset`. A `CardDataSO` is art + `Kind` (a `CardKind`);
+  the rules for that kind are in `Match`. IDs: `1xxx` face-up, `2xxx` face-down. Never renumber them (analytics).
+- FX pipeline: `GameClient` raises `FXEventType` → `GameEvents.RaiseLocalFX` → `FXEventManager` plays the matching
+  `FXEventAsset` (clip + sound + optional `FXEventLogicBase`, which reads `FXEventContext.slot`: 0 = local, 1-3 = other panels).
 - Build scenes: `Menu_Refonte` (lobby, `SessionManager`, `NetworkManager`, `ServerManager` live here and persist)
   → `Game Martin UI` (the game). The other `Game *` scenes are team members' sandboxes, not shipped.
-- `Assets/Plugins/Sirenix` is Odin Inspector (vendored, editor tooling + `SerializedMonoBehaviour`).
 
 ## Architecture
 
-- Host-authoritative NGO. `ServerManager` (NetworkBehaviour, DontDestroyOnLoad) is the RPC hub.
-- `GameStateMachine` (server only) drives the match: DefineTurnOrder → AssignRoles → DistributeCards →
-  PlayerTurn ⇄ CheckWinLose → (day) CheckRitual → CheckTriggerVote → CheckLastTurn / (night) NightConsequences → … → EndGame.
-- `PlayerControllerSM` (owner client) drives one player's turn: Input → Selection → TargetSelection → PlayCard → NotifyMissingCards (draw) → CheckPA → TurnOver.
-- Night secrecy: during the night, changes go to "hidden" copies (`hiddenHealth/Food/Wood`, hidden ritual lists) and are
-  revealed at dawn by `CopyHiddenToPublic`. Anything played at night must not be visible to other clients before dawn.
+- Server-authoritative. Clients never change game state: they call `MatchNetwork.Request*`, the host validates in `Match`,
+  then every client gets a fresh snapshot. A refused request comes back as `Rejected` and the snapshot puts the card back.
+- Night secrecy is in `Match`: effects apply at once, but the public view is frozen at nightfall, each player's own view follows
+  only their own actions, and other players' consequences are queued until dawn. Never send `Match` state to a client
+  except through `BuildSnapshot` / `MatchEvent.Audience`.
+- Seats: the host sorts ready client ids; seat i = i-th. `GameClient` maps seats to screen slots (0 = me, then clockwise).
+- `ServerManager` only moves everybody between menu and game scenes.
 
 ## Conventions
 
 - Use `[Rpc(SendTo.X)]` RPCs (the old `ClientRpc`/`ServerRpc` attributes are not used). Target one client with `RpcTarget.Single(id, RpcTargetUse.Temp)`.
 - Async code uses UniTask; tweens use LitMotion (`LMotion.Create(...).Bind...`). Don't add DOTween.
 - UI is uGUI + TextMeshPro. Don't mix in UI Toolkit for game UI.
-- Turn and cycle numbers: `CptTurn` counts **days**. GDD "12 tours" = 6 days + 6 nights, so `maximumTurn` is 6.
+- GDD "12 tours" = 6 days + 6 nights: `RulesConfig.MaxDays` is 6. `Match.Day` counts days from 1.
+- Rules change → change `Match` and add a test in `MatchTests` (name the GDD rule). Keep `Wendogo.Rules` free of UnityEngine.
 
 ## Build, run, test
 
@@ -45,10 +50,15 @@ Unity 6.7 (6000.7.0f1), URP 2D, Netcode for GameObjects 3.x, Unity Multiplayer S
 - **Online match locally:** Multiplayer Play Mode (MPPM) with player tags `Host`/`Client`. In `Game Martin UI` the
   `AutoSessionBootstrapper` prefab (`autoConnect`, `expectedPlayersCount`) starts host/clients over direct UTP 127.0.0.1:7777,
   skipping the lobby. For the real flow, start from `Menu_Refonte` (needs Unity Services sign-in + Relay).
-- Tests: Unity Test Framework (`unity command test run --mode editor`).
+- Tests: `unity command --project-path . test run --mode editor --filter MatchTests` (rules, ~0.1 s).
+- After `script recompile`, poll `script recompile_status` until `status: completed` before running tests or evals.
 - Android build: Build Profiles → Android. Scenes come from Build Settings.
 
 ## Gotchas
 
 - If the Editor freezes with "not responding", check whether Rider's debugger is attached (port 56000): a paused debugger freezes the Editor and its import workers.
 - Never put `using UnityEditor;` in runtime scripts outside `#if UNITY_EDITOR`: it breaks player builds.
+- Don't edit an open scene's file on disk while the Editor runs: it keeps the in-memory copy and shows a modal
+  "modified externally" dialog that blocks every CLI command. Change scenes through an editor script instead.
+- `autoConnect` must be off in the committed game scene (on only for local MPPM tests).
+- Odin Inspector was removed: use plain `[SerializeField]` lists/structs, not dictionaries.

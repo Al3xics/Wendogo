@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -21,7 +20,7 @@ namespace Wendogo
         
         #region Variables
         
-        [InfoBox("Use {x} (and only this !!!) when you want it to be replaced by something else.", InfoMessageType.Warning)]
+        [Tooltip("{x} is replaced by the player's name.")]
         
         [Space(10), TextArea(3, 10)]
         public string otherPlayerTurnText = "C'est au tour de {x} !";

@@ -13,14 +13,10 @@ MonoBehaviour:
   m_Name: Spy
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: f90a48b96633b4a4baaaff8019fb3e94, type: 3}
-  Name: Spy
-  CardEffect: {fileID: 11400000, guid: 3ef037ab34e27324291fb0b303e03ad8, type: 2}
-  isPassive: 0
-  isGroup: 0
-  HasTarget: 1
   EffectVisual: {fileID: 2800000, guid: 56052989361f1b74ab8cf7847a994a00, type: 3}
-  nightPriorityIndex: 0
-  turnsRemaining: -1
+  Name: Spy
+  Kind: 6
+  isPassive: 0
   ID: 1013
-  Toggle: 0
+  analyticsEvent: spyActiveCardWasApplied
   effectDescription: 

@@ -13,14 +13,10 @@ MonoBehaviour:
   m_Name: StopSabotage
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: dc8b29db59563bf4d9b2cd2d491471a8, type: 3}
-  Name: StopSabotage
-  CardEffect: {fileID: 11400000, guid: 03cd9394e463460489d070669b621335, type: 2}
-  isPassive: 0
-  isGroup: 0
-  HasTarget: 1
   EffectVisual: {fileID: 2800000, guid: 6a7d0e58980a0cf45801a942a87f230c, type: 3}
-  nightPriorityIndex: 0
-  turnsRemaining: -1
+  Name: StopSabotage
+  Kind: 11
+  isPassive: 0
   ID: 1014
-  Toggle: 0
+  analyticsEvent: stopSabotageActiveCardWasApplied
   effectDescription: "Supprime 1 sabotage pour 1 type de ressource.\u200B"

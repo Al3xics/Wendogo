@@ -40,8 +40,6 @@ namespace Wendogo
         [SerializeField] private Vector3 _previewScale = new Vector3(30, 30, 30);
         [SerializeField] private float _previewTween = 0.1f;
 
-        public PlayerController Owner { get; set; } // Define card ownership
-
         private void Awake()
         {
             _cardObjectData = GetComponent<CardObjectData>();
@@ -128,11 +126,11 @@ namespace Wendogo
                 var rt = transform as RectTransform;
 
                 // Move a little up in local space
-                LMotion.Create(rt.localPosition, rt.localPosition + Vector3.up * 250, _previewTween)
+                _ = LMotion.Create(rt.localPosition, rt.localPosition + Vector3.up * 250, _previewTween)
                        .BindToLocalPosition(transform);
 
 
-                LMotion.Create(transform.localScale, _previewScale, _previewTween)
+                _ = LMotion.Create(transform.localScale, _previewScale, _previewTween)
                        .BindToLocalScale(transform);
 
                 if (_cardObjectData != null && _cardImage != null && _cardObjectData.Card != null)

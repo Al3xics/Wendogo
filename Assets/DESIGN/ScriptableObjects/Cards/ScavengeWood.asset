@@ -13,14 +13,10 @@ MonoBehaviour:
   m_Name: ScavengeWood
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: 2111afa061587ed49a6e1980ee2eae76, type: 3}
-  Name: Scavenge Wood
-  CardEffect: {fileID: 11400000, guid: 55cd397d58e152743bdb957cfd0ca36c, type: 2}
-  isPassive: 0
-  isGroup: 0
-  HasTarget: 0
   EffectVisual: {fileID: 2800000, guid: fa4961fd22d18b848bcfd7efdee88bae, type: 3}
-  nightPriorityIndex: 0
-  turnsRemaining: -1
+  Name: Scavenge Wood
+  Kind: 20
+  isPassive: 0
   ID: 1003
-  Toggle: 1
+  analyticsEvent: scavengeWoodActiveCardWasApplied
   effectDescription: "R\xE9colte une unit\xE9 de bois.\u200B"

@@ -13,14 +13,10 @@ MonoBehaviour:
   m_Name: StealProtect
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: a743188c2d7e4964bbdbcb05b0de7a77, type: 3}
-  Name: StealProtect
-  CardEffect: {fileID: 11400000, guid: a5b7841cf0e2e4346998f6e4648c0977, type: 2}
-  isPassive: 1
-  isGroup: 0
-  HasTarget: 0
   EffectVisual: {fileID: 2800000, guid: 5bd096f84c193094d8a857a433e7e486, type: 3}
-  nightPriorityIndex: 0
-  turnsRemaining: -1
+  Name: StealProtect
+  Kind: 16
+  isPassive: 1
   ID: 2006
-  Toggle: 1
+  analyticsEvent: stealProtectPassiveCardWasApplied
   effectDescription: 

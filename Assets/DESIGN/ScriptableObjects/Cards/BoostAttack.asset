@@ -13,14 +13,10 @@ MonoBehaviour:
   m_Name: BoostAttack
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: e5075d5ba41a1a847852b1dbfdc56083, type: 3}
-  Name: BoostAttack
-  CardEffect: {fileID: 11400000, guid: bd814693383f7154a8a22acf02966f8a, type: 2}
-  isPassive: 1
-  isGroup: 0
-  HasTarget: 0
   EffectVisual: {fileID: 2800000, guid: b6a20ab16018209488333f16cbb019f9, type: 3}
-  nightPriorityIndex: 0
-  turnsRemaining: -1
+  Name: BoostAttack
+  Kind: 19
+  isPassive: 1
   ID: 2007
-  Toggle: 0
+  analyticsEvent: boostAttackPassiveCardWasApplied
   effectDescription: 

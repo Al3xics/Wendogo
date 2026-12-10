@@ -1,246 +1,174 @@
+using System.Collections.Generic;
+using System.Linq;
 using LitMotion;
 using LitMotion.Extensions;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Splines;
-using Cysharp.Threading.Tasks;
-using System;
-using System.Linq;
-using JetBrains.Annotations;
-using UnityEngine.Serialization;
-using UnityEngine.EventSystems;
-
+using Wendogo.Rules;
 
 namespace Wendogo
 {
-    //Handles the visual management and behavior of cards in the player's hand
+    /// <summary>
+    /// Shows the local player's hand and face-down cards. It mirrors what the host says the player holds:
+    /// cards are matched by their server id, so a refused play simply puts the card back.
+    /// </summary>
     public class HandManager : MonoBehaviour
     {
-        #region Variables
+        [SerializeField] private GameObject _cardPrefab;
+        [SerializeField] public int _maxHandSize = 5;
+        [SerializeField] private SplineContainer _splineContainer;
+        public Transform _spawnPoint;
+        public Transform _handTransform;
+        [SerializeField] private CardsHandler _cardsHandler;
+        [Tooltip("Board slots where face-down cards are shown, in order.")]
+        public List<Transform> passiveSlots = new();
 
-        [SerializeField] private GameObject _cardPrefab; //Prefab for spawning new cards into the hand
-        [SerializeField] public int _maxHandSize = 5; //Maximum number of cards allowed in hand
-        [SerializeField] private SplineContainer _splineContainer; //Defines the curve layout for card position
+        private readonly Dictionary<int, GameObject> _cards = new();
+        private readonly List<int> _order = new();
+        private readonly List<GameObject> _passives = new();
+        private readonly HashSet<int> _pending = new();
+        private bool _interactable;
 
-        public Transform _spawnPoint; //World position where new cards appear initially
-        public Transform _handTransform; //Parent transform that holds all card objects
-
-        public GameObject _attackButton;
-        public CardDataSO _attackCard;
-        public GameObject _leurreButton;
-        public CardDataSO _leurreCard;
-
-        public CardDropZone trashZone;
-
-
-        //temp
-        [SerializeField] CardsHandler _cardsHandler;  //Handles assigning data and visuals to cards
-        public GameObject _drawCardsUI;
-
-        public List<GameObject> handCards = new(); //List of all cards currently in hand
-        public List<GameObject> passiveZoneCards = new();
-
-        public bool _isReplaced;
-        public event Action _onHandsfull;
-
-        #endregion
+        public IReadOnlyList<int> HandOrder => _order;
 
         private void Awake()
         {
-            if (_handTransform == null)
-                _handTransform = GameObject.FindWithTag("hand").transform;
-
+            if (_handTransform == null) _handTransform = GameObject.FindWithTag("hand").transform;
         }
 
-        public void Discard(GameObject discardedCard)
-        {
-            //Remove discarded card from hand list
-            handCards.Remove(discardedCard);
-        }
+        public CardDataSO Data(CardKind kind) => _cardsHandler.Database.Get(kind);
 
-        public async void DrawCard(CardDataSO cardData)
+        /// <summary>Makes the shown hand match the host's.</summary>
+        public void Sync(int[] uids, byte[] kinds)
         {
-            //Stop if hand is full
-            if (handCards.Count >= _maxHandSize)
+            var keep = new HashSet<int>(uids);
+            foreach (var uid in _cards.Keys.ToList())
             {
-                return;
+                if (keep.Contains(uid)) continue;
+                var go = _cards[uid];
+                _cards.Remove(uid);
+                _order.Remove(uid);
+                _pending.Remove(uid);
+                if (go != null) Vanish(go);
             }
 
-            //Instantiate a new card at the spawn position
-            GameObject g = Instantiate(_cardPrefab, _spawnPoint.position, _spawnPoint.rotation);
-            handCards.Add(g);
+            for (int i = 0; i < uids.Length; i++)
+            {
+                if (_cards.ContainsKey(uids[i])) continue;
+                var go = Instantiate(_cardPrefab, _spawnPoint.position, _spawnPoint.rotation, _handTransform);
+                _cardsHandler.ApplyCardData(go, Data((CardKind)kinds[i]));
+                go.GetComponent<CardObjectData>().Uid = uids[i];
+                _cards[uids[i]] = go;
+                _order.Add(uids[i]);
+            }
 
-            //Parent the card under the hand transform to show them in the UI
-            g.transform.parent = _handTransform;
+            // A card the player tried to play and the host refused comes back to the hand.
+            foreach (var uid in _pending.ToList())
+            {
+                _pending.Remove(uid);
+                if (_cards.TryGetValue(uid, out var go)) Restore(go);
+            }
 
-            //Assign card data (placeholder)
-            _cardsHandler.ApplyCardData(g, cardData);
-
-            //Update layout of cards along spline
+            SetInteractable(_interactable);
             UpdateCardPositions();
+        }
 
-            //g.transform.localScale = Vector3.one;
-            //Delay between each card draw
-            await UniTask.WaitForSeconds(0.25f);
+        /// <summary>Hides a card the player just played until the host confirms or refuses it.</summary>
+        public void MarkPending(CardObjectData card)
+        {
+            _pending.Add(card.Uid);
+            var t = card.transform;
+            LMotion.Create(t.localScale, Vector3.zero, 0.25f).WithEase(Ease.InBack).BindToLocalScale(t);
+        }
+
+        /// <summary>Puts back a card the player gave up playing (a cancelled target choice, for instance).</summary>
+        public void Cancel(CardObjectData card)
+        {
+            _pending.Remove(card.Uid);
+            Restore(card.gameObject);
+            UpdateCardPositions();
+        }
+
+        private void Restore(GameObject go)
+        {
+            var drag = go.GetComponent<CardDragHandler>();
+            drag._canvasGroup.blocksRaycasts = true;
+            go.GetComponent<CardObjectData>().auraSelect.SetActive(false);
+            go.transform.SetParent(_handTransform, true);
+            LMotion.Create(go.transform.localScale, Vector3.one * _cardScale, 0.2f).WithEase(Ease.OutBack).BindToLocalScale(go.transform);
+        }
+
+        private float _cardScale = -1;
+
+        private void Vanish(GameObject go)
+        {
+            var t = go.transform;
+            LMotion.Create(t.localScale, Vector3.zero, 0.3f).WithEase(Ease.InBack)
+                .WithOnComplete(() => { if (go != null) Destroy(go); })
+                .BindToLocalScale(t);
+        }
+
+        public void SetInteractable(bool on)
+        {
+            _interactable = on;
+            foreach (var go in _cards.Values)
+            {
+                if (go == null) continue;
+                var drag = go.GetComponent<CardDragHandler>();
+                if (!on && drag._canvasGroup != null && !drag._canvasGroup.blocksRaycasts) drag.RevertPosition();
+                drag.enabled = on;
+            }
         }
 
         private void UpdateCardPositions()
         {
-            //Handle case when hand is empty
-            if (handCards.Count == 0) return;
-
-            //Calculate spacing and starting position for the first card
+            if (_order.Count == 0) return;
+            if (_cardScale < 0) _cardScale = _cardPrefab.transform.localScale.x;
             float cardSpacing = 1f / _maxHandSize;
-            float firstCardPosition = 0.5f - (handCards.Count - 1) * cardSpacing / 2;
-
+            float first = 0.5f - (_order.Count - 1) * cardSpacing / 2;
             Spline spline = _splineContainer.Spline;
-
-            for (int i = 0; i < handCards.Count; i++)
+            for (int i = 0; i < _order.Count; i++)
             {
-                float p = firstCardPosition + i * cardSpacing;
-
-                //Evaluate position and orientation on the spline
-                Vector3 splinePosition = spline.EvaluatePosition(p);
+                var card = _cards[_order[i]];
+                if (card == null || _pending.Contains(_order[i])) continue;
+                float p = first + i * cardSpacing;
+                Vector3 pos = spline.EvaluatePosition(p);
                 Vector3 forward = spline.EvaluateTangent(p);
                 Vector3 up = spline.EvaluateUpVector(p);
-
-                //Compute rotation for card alignment
                 Quaternion rotation = Quaternion.LookRotation(up, Vector3.Cross(up, forward).normalized);
-
-                //Animate card movement to position via tween
-                LMotion.Create(handCards[i].transform.position, splinePosition, 0.25f)
-                    .BindToPosition(handCards[i].transform);
-
-                //Animate card rotation via tween
-                Quaternion startRot = handCards[i].transform.localRotation;
-                LMotion.Create(startRot, rotation, 0.25f)
-                    .BindToLocalRotation(handCards[i].transform);
+                card.transform.SetSiblingIndex(i);
+                LMotion.Create(card.transform.position, pos, 0.25f).WithEase(Ease.OutQuad).BindToPosition(card.transform);
+                LMotion.Create(card.transform.localRotation, rotation, 0.25f).BindToLocalRotation(card.transform);
+                LMotion.Create(card.transform.localScale, Vector3.one * _cardScale, 0.2f).BindToLocalScale(card.transform);
             }
         }
 
-        public void ToggleOffMovingCards(List<GameObject> cardsInHand)
+        /// <summary>Shows the player's face-down cards on the board slots.</summary>
+        public void SyncPassives(byte[] kinds)
         {
-            foreach (GameObject card in cardsInHand)
+            var wanted = kinds.Select(k => (CardKind)k).ToList();
+            var shown = _passives.Select(p => p.GetComponent<CardObjectData>().Card?.Kind ?? CardKind.None).ToList();
+            if (wanted.SequenceEqual(shown)) return;
+
+            foreach (var p in _passives) if (p != null) Vanish(p);
+            _passives.Clear();
+            for (int i = 0; i < wanted.Count && i < passiveSlots.Count; i++)
             {
-                CardDragHandler handler = card.GetComponent<CardDragHandler>();
-                if (handler._canvasGroup.blocksRaycasts == false)
-                {
-                    handler.RevertPosition();
-                }
-                handler.enabled = false;
+                var slot = passiveSlots[i];
+                var go = Instantiate(_cardPrefab, slot);
+                _cardsHandler.ApplyCardData(go, Data(wanted[i]));
+                go.GetComponent<CardDragHandler>().enabled = false;
+                var rt = (RectTransform)go.transform;
+                rt.anchoredPosition = Vector2.zero;
+                rt.localRotation = Quaternion.Euler(0, 0, -90);
+                rt.localScale = Vector3.zero;
+                LMotion.Create(Vector3.zero, Vector3.one * 12f / 2.5f, 0.25f).WithEase(Ease.OutBack).BindToLocalScale(rt);
+                _passives.Add(go);
             }
         }
 
-        public void ToggleOnMovingCards(List<GameObject> cardsInHand)
-        {
-            foreach (GameObject card in cardsInHand)
-            {
-                CardDragHandler handler = card.GetComponent<CardDragHandler>();
-                handler.enabled = true;
-            }
-        }
-
-        public void AddCardToPassiveZone(GameObject card)
-        {
-            if (!passiveZoneCards.Contains(card))
-            {
-                passiveZoneCards.Add(card);
-                Debug.Log($"Card {card.name} added to passive zone.");
-            }
-        }
-
-        public async void RemoveCardFromPassiveZone(GameObject card)
-        {
-            if (passiveZoneCards.Contains(card))
-            {
-                passiveZoneCards.Remove(card);
-
-                var targetKey = PlayerUI.Instance.CardSpaces
-                .Where(kv => kv.Value == card)
-                .Select(kv => kv.Key)
-                .ToList();
-
-                foreach (var key in targetKey)
-                {
-                    PlayerUI.Instance.CardSpaces[key] = null;
-                }
-
-                await UniTask.WaitForEndOfFrame();
-                Destroy(card); // Détruire visuellement
-                Debug.Log($"Card {card.name} removed from passive zone and destroyed.");
-            }
-        }
-
-        public void DestroyPassiveCard(string cardName)
-        {
-            List<GameObject> cards = new List<GameObject>();
-
-            foreach (GameObject passiveCard in passiveZoneCards)
-            {
-                CardObjectData cardObjectData;
-                cardObjectData = passiveCard.GetComponent<CardObjectData>();
-
-                if (cardObjectData.Card.Name == cardName)
-                {
-                    cards.Add(passiveCard);
-                }
-            }
-            foreach (var card in cards)
-            {
-                RemoveCardFromPassiveZone(card);
-            }
-        }
-
-        public List<GameObject> GetPassiveZoneCards() => passiveZoneCards;
-
-        public GameObject GetCardGameObjectInPassiveZone(int cardId)
-        {
-            foreach (var obj in passiveZoneCards)
-            {
-                var cardData = obj.GetComponent<CardObjectData>().Card;
-                if (cardData != null && cardData.ID == cardId)
-                {
-                    return obj;
-                }
-            }
-
-            return null;
-        }
-
-        public CardDataSO GetCardDataInPassiveZone(int cardId)
-        {
-            foreach (var obj in passiveZoneCards)
-            {
-                var cardData = obj.GetComponent<CardObjectData>().Card;
-                if (cardData != null && cardData.ID == cardId)
-                {
-                    return cardData;
-                }
-            }
-
-            return null;
-        }
-
-        public void PlayAttackCard()
-        {
-            GameObject card = Instantiate(_cardPrefab);
-            card.transform.localScale = Vector3.one;
-            CardObjectData cardObjectData = card.GetComponent<CardObjectData>();
-            CardDataSO cardDataSO = _attackCard;
-            _cardsHandler.ApplyCardData(card, cardDataSO);
-
-            CardDropZone.CallZoneDropEvents(cardObjectData, cardDataSO);
-        }
-
-        public void PlayLeurreCard()
-        {
-            GameObject card = Instantiate(_cardPrefab);
-            card.transform.localScale = Vector3.one;
-            CardObjectData cardObjectData = card.GetComponent<CardObjectData>();
-            CardDataSO cardDataSO = _leurreCard;
-            _cardsHandler.ApplyCardData(card, cardDataSO);
-
-            CardDropZone.CallZoneDropEvents(cardObjectData, cardDataSO);
-        }
+        // Wendigo buttons on the board call these (persistent listeners in the scene).
+        public void PlayAttackCard() => GameClient.Instance?.OnWendigoAttackButton();
+        public void PlayLeurreCard() => GameClient.Instance?.OnDecoyButton();
     }
 }

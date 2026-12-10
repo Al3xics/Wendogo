@@ -1,4 +1,7 @@
-﻿using Unity.Services.Analytics;
+#if ENABLE_UNITY_CONSENT
+using UnityEngine.UnityConsent;
+#endif
+using Unity.Services.Analytics;
 using UnityEngine;
 using Event = Unity.Services.Analytics.Event;
 
@@ -44,8 +47,18 @@ namespace Wendogo
 
         public void StartDataCollection()
         {
-            if (AnalyticsService != null)
-                AnalyticsService.StartDataCollection();
+            // Players accept analytics when they start an online session; ads are not used.
+#if ENABLE_UNITY_CONSENT
+            EndUserConsent.SetConsentState(new ConsentState
+            {
+                AnalyticsIntent = ConsentStatus.Granted,
+                AdsIntent = ConsentStatus.Denied,
+            });
+#else
+#pragma warning disable CS0618
+            AnalyticsService?.StartDataCollection();
+#pragma warning restore CS0618
+#endif
         }
 
         public void RecordEvent(Event e)

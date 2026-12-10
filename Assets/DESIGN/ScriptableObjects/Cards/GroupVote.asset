@@ -13,18 +13,10 @@ MonoBehaviour:
   m_Name: GroupVote
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: 650c7e7ca1da8c946b14d28f88002909, type: 3}
-  Name: Group Vote
-  CardEffect: {fileID: 11400000, guid: 5bfee2b8d8c5a39439ee7607b7183a1a, type: 2}
-  isPassive: 0
-  isGroup: 1
-  HasTarget: 1
   EffectVisual: {fileID: 2800000, guid: 00716a5278acca04e80c06a28dbd6b9b, type: 3}
-  nightPriorityIndex: 1
-  turnsRemaining: -1
+  Name: Group Vote
+  Kind: 1
+  isPassive: 0
   ID: 1001
-  Toggle: 1
-  effectDescription: "D\xE9clenche une phase de vote avec un temps limit\xE9 \xE0
-    1 minute, durant laquelle les joueurs peuvent discuter et voter. \xC0 la fin
-    du d\xE9compte, les r\xE9sultats sont r\xE9v\xE9l\xE9s et le joueur ayant obtenu
-    le plus de votes subit 2 points de d\xE9g\xE2ts. Si la carte est jou\xE9e durant
-    la nuit, le vote sera d\xE9clench\xE9 au d\xE9but du jour suivant.\u200B"
+  analyticsEvent: groupAttackActiveCardWasApplied
+  effectDescription: "D\xE9clenche une phase de vote avec un temps limit\xE9 \xE0 1 minute, durant laquelle les joueurs peuvent discuter et voter. \xC0 la fin du d\xE9compte, les r\xE9sultats sont r\xE9v\xE9l\xE9s et le joueur ayant obtenu le plus de votes subit 2 points de d\xE9g\xE2ts. Si la carte est jou\xE9e durant la nuit, le vote sera d\xE9clench\xE9 au d\xE9but du jour suivant.\u200B"

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Wendogo
@@ -16,7 +16,7 @@ namespace Wendogo
 
         public override void PostFX(FXEventAsset asset, FXEventContext context)
         {
-            ServerManager.Instance.IncrementEndGameAnimationFinishedCptRpc();
+            
         }
     }
 }

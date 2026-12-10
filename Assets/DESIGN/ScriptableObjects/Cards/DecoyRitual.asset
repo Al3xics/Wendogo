@@ -13,15 +13,10 @@ MonoBehaviour:
   m_Name: DecoyRitual
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: d592ffd16b2d6494ea0bb1c5edbe2950, type: 3}
-  Name: DecoyRitual
-  CardEffect: {fileID: 11400000, guid: 6119630f11c48734892849ad973b8731, type: 2}
-  isPassive: 0
-  isGroup: 0
-  HasTarget: 1
   EffectVisual: {fileID: 2800000, guid: eb61eb1c255aab546bfcc07820440c69, type: 3}
-  nightPriorityIndex: 0
-  turnsRemaining: -1
+  Name: DecoyRitual
+  Kind: 25
+  isPassive: 0
   ID: 1007
-  Toggle: 1
-  effectDescription: "Permet au joueur de s\xE9lectionner une ressource de sa propre
-    r\xE9serve et de l\u2019ajouter au rituel central."
+  analyticsEvent: 
+  effectDescription: "Permet au joueur de s\xE9lectionner une ressource de sa propre r\xE9serve et de l\u2019ajouter au rituel central."

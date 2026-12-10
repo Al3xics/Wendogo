@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace Wendogo
 {
@@ -14,7 +14,8 @@ namespace Wendogo
             if (context.fxType != FXEventType.OnStealWood)
                 return;
             
-            if (!PlayerController.PlayerSlots.TryGetValue(context.playerID, out int slotIndex))
+            int slotIndex = context.slot;
+            if (slotIndex == 0)
                 return;
             
             switch (slotIndex)

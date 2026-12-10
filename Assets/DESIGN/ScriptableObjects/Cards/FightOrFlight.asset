@@ -13,14 +13,10 @@ MonoBehaviour:
   m_Name: FightOrFlight
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: 0d3ec278df88b54468de28441eecd42a, type: 3}
-  Name: FightOrFlight
-  CardEffect: {fileID: 11400000, guid: 825191a8fc2c8d5458f5f48c01cb6db4, type: 2}
-  isPassive: 0
-  isGroup: 0
-  HasTarget: 1
   EffectVisual: {fileID: 2800000, guid: 5524ef815d1c6c142b20c55dc6cbcff4, type: 3}
-  nightPriorityIndex: 0
-  turnsRemaining: -1
+  Name: FightOrFlight
+  Kind: 7
+  isPassive: 0
   ID: 1017
-  Toggle: 1
+  analyticsEvent: fightOrFlightActiveCardWasApplied
   effectDescription: 

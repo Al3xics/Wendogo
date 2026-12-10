@@ -13,14 +13,10 @@ MonoBehaviour:
   m_Name: StealRessource
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: 4e7d490b3c42f3e4f96acd9cf9822cc4, type: 3}
-  Name: StealResource
-  CardEffect: {fileID: 11400000, guid: d7191f56fcad6a84991769953827e6fd, type: 2}
-  isPassive: 0
-  isGroup: 0
-  HasTarget: 1
   EffectVisual: {fileID: 2800000, guid: 9fdd63ea6401f3845a4a6755fdfb8618, type: 3}
-  nightPriorityIndex: 0
-  turnsRemaining: -1
+  Name: StealResource
+  Kind: 4
+  isPassive: 0
   ID: 1016
-  Toggle: 0
+  analyticsEvent: stealResourceActiveCardWasApplied
   effectDescription: 

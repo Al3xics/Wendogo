@@ -1,4 +1,4 @@
-﻿using LitMotion;
+using LitMotion;
 using LitMotion.Extensions;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -27,7 +27,6 @@ namespace Wendogo
         [SerializeField] private float _growthFactor = 1.1f;
         [SerializeField] private float _growthDuration = 0.15f;
 
-        public PlayerController Owner { get; set; }     // To set owner (if needed externally)
 
         private void Awake()
         {
@@ -70,34 +69,12 @@ namespace Wendogo
             _canvasGroup.blocksRaycasts = true;
             _click?.SetDragging(false);
 
-            // Vérifie d'abord s'il y a un objet sous le pointeur
-            if (eventData.pointerEnter == null)
-            {
-                RevertPosition();
+            // A drop on an active zone is handled by the game client (it plays or discards the card).
+            var target = eventData.pointerEnter;
+            if (target != null && target.TryGetComponent(out CardDropZone zone) && zone.enabled)
                 return;
-            }
-
-            // Vérifie si c'est bien une zone de drop
-            if (!eventData.pointerEnter.TryGetComponent(out CardDropZone zone))
-            {
-                RevertPosition();
-                return;
-            }
-
-            // Vérifie si la zone est active
-            if (!zone.enabled)
-            {
-                RevertPosition();
-                return;
-            }
-
-            // --- VALID DROP ---
-            _rectTransform.SetParent(zone.transform, worldPositionStays: false);
-            _rectTransform.localRotation = Quaternion.identity;
-            _rectTransform.localScale = _originalScale;
-            _rectTransform.anchoredPosition = Vector2.zero;
+            RevertPosition();
         }
-
 
         public void RevertPosition()
         {
