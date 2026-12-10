@@ -1,6 +1,8 @@
 using System.Linq;
 using Sirenix.OdinInspector;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 using Wendogo;
 

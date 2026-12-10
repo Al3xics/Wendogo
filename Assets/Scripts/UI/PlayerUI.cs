@@ -10,9 +10,7 @@ using System.Linq;
 using UnityEngine.Rendering;
 using Cysharp.Threading.Tasks;
 using Unity.VisualScripting;
-using UnityEditor.Animations;
 using static UnityEngine.UI.GridLayoutGroup;
-using UnityEditor.SceneManagement;
 
 namespace Wendogo
 {
