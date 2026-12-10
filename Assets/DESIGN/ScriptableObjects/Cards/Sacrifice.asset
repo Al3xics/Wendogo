@@ -19,4 +19,4 @@ MonoBehaviour:
   isPassive: 1
   ID: 2005
   analyticsEvent: sacrificeActiveCardWasApplied
-  effectDescription: 
+  effectDescription: "Face cach\xE9e. D\xE9signez un joueur \xE0 prot\xE9ger : s'il est attaqu\xE9, vous recevez les d\xE9g\xE2ts \xE0 sa place. La carte est ensuite d\xE9truite."

@@ -521,7 +521,14 @@ namespace Wendogo.Rules
         private void AnnouncePlay(int seat, CardKind kind, int target)
         {
             var played = new MatchEvent { Type = EventType.CardPlayed, Actor = seat, Card = kind, Target = target };
-            if (Phase == Phase.Day) Emit(played);
+            if (Phase == Phase.Day && kind == CardKind.Decoy)
+            {
+                // GDD p.12/18: by day the decoy is played "in front of everybody" and must pass for an offering.
+                played.Audience = new[] { seat };
+                Emit(played);
+                Emit(new MatchEvent { Type = EventType.CardPlayed, Actor = seat, Card = CardKind.Offering, Target = target, Audience = Others(seat) });
+            }
+            else if (Phase == Phase.Day) Emit(played);
             else
             {
                 played.Audience = new[] { seat };

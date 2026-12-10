@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: GroupHeal
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: dce3fc9b6f323204eb4f4037290a20c3, type: 3}
-  EffectVisual: {fileID: 2800000, guid: 6a7d0e58980a0cf45801a942a87f230c, type: 3}
+  EffectVisual: {fileID: 2800000, guid: 75e40e96a1d3e3843954dd1376f7769e, type: 3}
   Name: GroupHeal
   Kind: 2
   isPassive: 0
   ID: 1015
   analyticsEvent: groupHealActiveCardWasApplied
-  effectDescription: 
+  effectDescription: "D\xE9clenche un vote d'1 minute. Le joueur d\xE9sign\xE9 par la majorit\xE9 gagne 2 PV. Jou\xE9e la nuit, le vote a lieu au d\xE9but du jour suivant."

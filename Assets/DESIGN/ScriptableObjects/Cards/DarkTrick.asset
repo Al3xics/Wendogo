@@ -19,4 +19,4 @@ MonoBehaviour:
   isPassive: 0
   ID: 1008
   analyticsEvent: darkTrickActiveCardWasApplied
-  effectDescription: 
+  effectDescription: "Survivant : d\xE9couvrez seul les actions de la nuit derni\xE8re d'un joueur. Wendigo : sabotez une ressource, personne ne peut la r\xE9colter pendant une nuit et un jour."

@@ -19,4 +19,4 @@ MonoBehaviour:
   isPassive: 0
   ID: 1014
   analyticsEvent: stopSabotageActiveCardWasApplied
-  effectDescription: "Supprime 1 sabotage pour 1 type de ressource.\u200B"
+  effectDescription: Supprimez le sabotage d'un type de ressource de votre choix.

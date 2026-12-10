@@ -19,4 +19,4 @@ MonoBehaviour:
   isPassive: 0
   ID: 1016
   analyticsEvent: stealResourceActiveCardWasApplied
-  effectDescription: 
+  effectDescription: Choisissez un adversaire et volez-lui une ressource de votre choix. La nuit, le vol reste anonyme.

@@ -19,4 +19,4 @@ MonoBehaviour:
   isPassive: 0
   ID: 1018
   analyticsEvent: buildRitualActiveCardWasApplied
-  effectDescription: "Permet au joueur de s\xE9lectionner une ressource de sa propre r\xE9serve et de l\u2019ajouter au rituel central."
+  effectDescription: "Choisissez des ressources de votre r\xE9serve et ajoutez-les au rituel central (6 viandes et 6 bois)."

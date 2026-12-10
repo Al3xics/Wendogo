@@ -19,4 +19,4 @@ MonoBehaviour:
   isPassive: 1
   ID: 2001
   analyticsEvent: boostWoodPassiveCardWasApplied
-  effectDescription: "\xC0 chaque action de r\xE9colte de bois (Ressource Bois), le joueur re\xE7oit +1 bois suppl\xE9mentaire. La carte est d\xE9truite apr\xE8s deux tours."
+  effectDescription: "Face cach\xE9e. \xC0 chaque r\xE9colte de bois, gagnez +1 bois. La carte est d\xE9truite apr\xE8s 2 tours."

@@ -19,4 +19,4 @@ MonoBehaviour:
   isPassive: 1
   ID: 2007
   analyticsEvent: boostAttackPassiveCardWasApplied
-  effectDescription: 
+  effectDescription: "Face cach\xE9e. Lors de votre prochaine attaque (group\xE9e ou du Wendigo), infligez +1 d\xE9g\xE2t. La carte est d\xE9truite apr\xE8s sa premi\xE8re utilisation."

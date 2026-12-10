@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: ScavengeFood
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: e9ebf5e84dab5f847852dc6f03af17ba, type: 3}
-  EffectVisual: {fileID: 2800000, guid: ae54487b0eff6b34f8e6e4c7d7427f7f, type: 3}
+  EffectVisual: {fileID: 0}
   Name: Scavenge Food
   Kind: 22
   isPassive: 0
   ID: 1002
   analyticsEvent: scavengeFoodActiveCardWasApplied
-  effectDescription: "R\xE9colte une unit\xE9 de viande.\u200B"
+  effectDescription: "R\xE9colte 1 unit\xE9 de viande."

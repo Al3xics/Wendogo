@@ -19,4 +19,4 @@ MonoBehaviour:
   isPassive: 0
   ID: 1017
   analyticsEvent: fightOrFlightActiveCardWasApplied
-  effectDescription: 
+  effectDescription: "Wendigo : infligez 1 d\xE9g\xE2t \xE0 un joueur cibl\xE9. Survivant : vous ignorez les d\xE9g\xE2ts re\xE7us ce tour."

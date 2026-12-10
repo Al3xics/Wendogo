@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: PointAction
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: a4b9842de4b664542ae9b8d4b314f2f7, type: 3}
-  EffectVisual: {fileID: 2800000, guid: 030e3dda17976df41b20977a82e91d85, type: 3}
+  EffectVisual: {fileID: 2800000, guid: 2ecb3f810cb79d74fa99821062014ea8, type: 3}
   Name: Point Action
   Kind: 9
   isPassive: 0
   ID: 1004
   analyticsEvent: pointActionActiveCardWasApplied
-  effectDescription: Ajoute +1 PA au joueur qui joue cette carte. (cette carte n'utilise pas de PAs).
+  effectDescription: "Gagnez +1 PA. Cette carte ne co\xFBte aucun PA."

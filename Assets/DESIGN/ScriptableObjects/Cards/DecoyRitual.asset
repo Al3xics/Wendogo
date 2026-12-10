@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4c4af47719ad294e9daacd12912804b, type: 3}
   m_Name: DecoyRitual
   m_EditorClassIdentifier: 
-  CardVisual: {fileID: 2800000, guid: d592ffd16b2d6494ea0bb1c5edbe2950, type: 3}
-  EffectVisual: {fileID: 2800000, guid: eb61eb1c255aab546bfcc07820440c69, type: 3}
+  CardVisual: {fileID: 2800000, guid: 387e85d1259e0f3418fc56d181adfbac, type: 3}
+  EffectVisual: {fileID: 2800000, guid: 45347db28ec209740aa8398c70ea283f, type: 3}
   Name: DecoyRitual
   Kind: 25
   isPassive: 0
   ID: 1007
   analyticsEvent: 
-  effectDescription: "Permet au joueur de s\xE9lectionner une ressource de sa propre r\xE9serve et de l\u2019ajouter au rituel central."
+  effectDescription: "Wendigo, avec exactement 2 ressources : placez 1 ou 2 fausses ressources dans le rituel. Elles ne sont r\xE9v\xE9l\xE9es que quand le rituel semble complet."

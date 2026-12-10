@@ -19,4 +19,4 @@ MonoBehaviour:
   isPassive: 0
   ID: 1003
   analyticsEvent: scavengeWoodActiveCardWasApplied
-  effectDescription: "R\xE9colte une unit\xE9 de bois.\u200B"
+  effectDescription: "R\xE9colte 1 unit\xE9 de bois."

@@ -231,6 +231,23 @@ namespace Wendogo.Rules.Tests
             Assert.AreEqual(0, _m.RitualFakeFood);
         }
 
+        [Test] public void Decoy_ByDay_OthersSeeAnOffering()
+        {
+            // GDD p.12/18: a decoy played by day must look like an offering, or it exposes the Wendigo.
+            EndTurns(3);
+            _m.SetResources(W, 1, 1);
+            _m.DrainEvents();
+            Assert.IsTrue(_m.UseWendigoAction(W, CardKind.Decoy, PlayArgs.Res(1, 1)).Ok);
+            var events = _m.DrainEvents();
+            foreach (int seat in new[] { 0, 1, 2 })
+            {
+                var seen = events.Where(e => e.IsVisibleTo(seat)).ToList();
+                Assert.IsFalse(seen.Any(e => e.Card == CardKind.Decoy || e.Type == EventType.DecoyUsed), $"seat {seat} sees the decoy");
+                Assert.IsTrue(seen.Any(e => e.Type == EventType.CardPlayed && e.Card == CardKind.Offering && e.Actor == W));
+            }
+            Assert.IsTrue(events.Any(e => e.IsVisibleTo(W) && e.Type == EventType.CardPlayed && e.Card == CardKind.Decoy));
+        }
+
         [Test] public void Motivation_FreeAndPlusOneAp()
         {
             Play(0, CardKind.Motivation, PlayArgs.None);

@@ -19,4 +19,4 @@ MonoBehaviour:
   isPassive: 1
   ID: 2006
   analyticsEvent: stealProtectPassiveCardWasApplied
-  effectDescription: 
+  effectDescription: "Face cach\xE9e. Si un joueur tente de vous voler une ressource, la tentative \xE9choue. La carte est ensuite d\xE9truite."

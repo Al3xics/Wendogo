@@ -19,4 +19,4 @@ MonoBehaviour:
   isPassive: 0
   ID: 1009
   analyticsEvent: divinationActiveCardWasApplied
-  effectDescription: "Chaque joueur r\xE9v\xE8le deux cartes de sa main \xE0 l\u2019ensemble des participants de mani\xE8re al\xE9atoire. Si la carte est jou\xE9e durant la nuit, la r\xE9v\xE9lation est effectu\xE9e au d\xE9but du jour suivant. \u200B"
+  effectDescription: "Les autres joueurs r\xE9v\xE8lent \xE0 tous 2 cartes de leur main, au hasard. Jou\xE9e la nuit, la r\xE9v\xE9lation a lieu au d\xE9but du jour suivant."

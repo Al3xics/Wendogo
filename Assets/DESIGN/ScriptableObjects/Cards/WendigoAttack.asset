@@ -19,4 +19,4 @@ MonoBehaviour:
   isPassive: 0
   ID: 1006
   analyticsEvent: 
-  effectDescription: "Inflige 2 points de d\xE9gats au joueur de votre choix."
+  effectDescription: "Wendigo, la nuit, une fois par nuit : infligez 1 d\xE9g\xE2t au joueur de votre choix (vous compris)."

@@ -19,4 +19,4 @@ MonoBehaviour:
   isPassive: 0
   ID: 1013
   analyticsEvent: spyActiveCardWasApplied
-  effectDescription: 
+  effectDescription: "Regardez secr\xE8tement une carte face cach\xE9e d'un autre joueur."

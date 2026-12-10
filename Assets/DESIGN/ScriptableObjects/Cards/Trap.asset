@@ -19,4 +19,4 @@ MonoBehaviour:
   isPassive: 1
   ID: 2003
   analyticsEvent: trapPassiveCardWasApplied
-  effectDescription: "R\xE9duit de 1 PV les d\xE9g\xE2ts subis lors d\u2019une attaque. La carte est d\xE9truite apr\xE8s activation.\u200B"
+  effectDescription: "Face cach\xE9e. R\xE9duit de 1 PV les d\xE9g\xE2ts re\xE7us lors d'une attaque. La carte est d\xE9truite apr\xE8s activation."

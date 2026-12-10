@@ -19,4 +19,4 @@ MonoBehaviour:
   isPassive: 1
   ID: 2002
   analyticsEvent: boostFoodPassiveCardWasApplied
-  effectDescription: "\xC0 chaque action de r\xE9colte de nourriture (Ressource Nourriture), le joueur obtient +1 nourriture suppl\xE9mentaire. La carte est d\xE9truite apr\xE8s deux tours.\u200B"
+  effectDescription: "Face cach\xE9e. \xC0 chaque r\xE9colte de viande, gagnez +1 viande. La carte est d\xE9truite apr\xE8s 2 tours."

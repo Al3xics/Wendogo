@@ -19,4 +19,4 @@ MonoBehaviour:
   isPassive: 0
   ID: 1005
   analyticsEvent: destructionTrapActiveCardWasApplied
-  effectDescription: "D\xE9truit l\u2019ensemble des cartes Pi\xE8ge (Trap) actuellement en jeu, y compris celles contr\xF4l\xE9es par le joueur qui utilise cet effet.\u200B"
+  effectDescription: "D\xE9truit toutes les cartes Pi\xE8ge en jeu, y compris les v\xF4tres."

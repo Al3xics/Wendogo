@@ -19,4 +19,4 @@ MonoBehaviour:
   isPassive: 0
   ID: 1001
   analyticsEvent: groupAttackActiveCardWasApplied
-  effectDescription: "D\xE9clenche une phase de vote avec un temps limit\xE9 \xE0 1 minute, durant laquelle les joueurs peuvent discuter et voter. \xC0 la fin du d\xE9compte, les r\xE9sultats sont r\xE9v\xE9l\xE9s et le joueur ayant obtenu le plus de votes subit 2 points de d\xE9g\xE2ts. Si la carte est jou\xE9e durant la nuit, le vote sera d\xE9clench\xE9 au d\xE9but du jour suivant.\u200B"
+  effectDescription: "D\xE9clenche un vote d'1 minute. Le joueur qui re\xE7oit le plus de voix perd 2 PV. Jou\xE9e la nuit, le vote a lieu au d\xE9but du jour suivant."

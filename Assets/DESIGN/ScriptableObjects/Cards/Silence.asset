@@ -19,4 +19,4 @@ MonoBehaviour:
   isPassive: 0
   ID: 1012
   analyticsEvent: silenceActiveCardWasApplied
-  effectDescription: "Le joueur cibl\xE9 par cette carte ne peut ni s\u2019exprimer ni voter pendant une journ\xE9e enti\xE8re. Si la carte est jou\xE9e pendant la nuit, elle s'active au tour suivant.\u200B"
+  effectDescription: "Le joueur cibl\xE9 ne peut ni parler ni voter pendant une journ\xE9e. Jou\xE9e la nuit, l'effet commence le jour suivant."
