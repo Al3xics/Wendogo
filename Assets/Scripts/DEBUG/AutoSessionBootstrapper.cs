@@ -4,7 +4,7 @@ using System.Linq;
 using System.Net.Sockets;
 using UnityEngine;
 using Unity.Netcode;
-using Unity.Multiplayer.Playmode;
+
 using Unity.Services.Core;
 
 namespace Wendogo
@@ -96,7 +96,7 @@ namespace Wendogo
         {
             if (AutoConnect)
             {
-                var mppmTag = CurrentPlayer.ReadOnlyTags();
+                var mppmTag = Unity.Multiplayer.PlayMode.CurrentPlayer.ReadOnlyTags();
                 
                 if (mppmTag.Contains("Server") || mppmTag.Contains("Host"))
                 {

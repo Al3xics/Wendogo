@@ -1,7 +1,7 @@
 {
   "dependencies": {
-    "com.annulusgames.lit-motion": "https://github.com/annulusgames/LitMotion.git?path=src/LitMotion/Assets/LitMotion",
-    "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
+    "com.annulusgames.lit-motion": "https://github.com/nuskey8/LitMotion.git?path=src/LitMotion/Assets/LitMotion#v2.0.2",
+    "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11",
     "com.unity.2d.sprite": "1.0.0",
     "com.unity.ai.navigation": "2.0.17",
     "com.unity.collab-proxy": "2.15.0",
@@ -11,10 +11,8 @@
     "com.unity.inputsystem": "6.7.0",
     "com.unity.mobile.android-logcat": "1.5.0",
     "com.unity.multiplayer.center": "3.0.0",
-    "com.unity.multiplayer.center.quickstart": "1.0.1",
     "com.unity.multiplayer.playmode": "3.0.0",
     "com.unity.multiplayer.tools": "2.2.12",
-    "com.unity.multiplayer.widgets": "1.0.1",
     "com.unity.netcode.gameobjects": "3.2.1",
     "com.unity.postprocessing": "3.5.4",
     "com.unity.render-pipelines.universal": "17.7.0",
