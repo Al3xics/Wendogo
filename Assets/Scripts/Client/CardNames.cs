@@ -1,57 +1,51 @@
+using System.Collections.Generic;
 using Wendogo.Rules;
 
 namespace Wendogo
 {
-    /// <summary>French card names (GDD pp. 41-63), used in on-screen messages.</summary>
+    /// <summary>Card and resource names, and the host's refusal reasons, in the player's language.</summary>
     public static class CardNames
     {
-        public static string Of(CardKind k) => k switch
+        /// <summary>A card's name (Cards table, <c>card.{Kind}</c>).</summary>
+        public static Txt Of(CardKind k) => Txt.From(Loc.Cards, "card." + k);
+
+        /// <summary>A card's rules (Cards table, <c>card.{Kind}.effect</c>).</summary>
+        public static Txt Effect(CardKind k) => Txt.From(Loc.Cards, "card." + k + ".effect");
+
+        public static Txt Of(Resource r, int n = 1) =>
+            Txt.Of((r == Resource.Food ? "res.food" : "res.wood") + (n > 1 ? ".many" : ".one"));
+
+        // Match refuses an action with an English sentence; each one has a key in the UI table.
+        private static readonly Dictionary<string, string> Reasons = new()
         {
-            CardKind.GroupAttack => "Attaque groupée",
-            CardKind.GroupHeal => "Soin de groupe",
-            CardKind.Divination => "Divination",
-            CardKind.Pillage => "Pillage",
-            CardKind.Silence => "Silence",
-            CardKind.Spy => "Coup d'œil",
-            CardKind.FightOrFlight => "Fuite ou combat",
-            CardKind.Offering => "Offrande",
-            CardKind.Motivation => "Motivation",
-            CardKind.DarkTrick => "Ruse obscure",
-            CardKind.AntiSabotage => "Anti-sabotage",
-            CardKind.TrapDestruction => "Piège détruit",
-            CardKind.BloodBounty => "Prime de sang",
-            CardKind.Sacrifice => "Sacrifice",
-            CardKind.Trap => "Piège",
-            CardKind.AntiTheft => "Anti-vol",
-            CardKind.DoubleRation => "Double ration",
-            CardKind.BonusWood => "Bois bonus",
-            CardKind.Brawl => "Bagarre",
-            CardKind.Wood1 => "1 bois",
-            CardKind.Wood2 => "2 bois",
-            CardKind.Food1 => "1 viande",
-            CardKind.Food2 => "2 viandes",
-            CardKind.WendigoAttack => "Attaque du Wendigo",
-            CardKind.Decoy => "Leurre",
-            _ => "?",
+            ["Card not in hand."] = "reject.not_in_hand",
+            ["Not enough action points."] = "reject.no_ap",
+            ["Only the Wendigo has these actions."] = "reject.wendigo_only",
+            ["Not a Wendigo action."] = "reject.not_wendigo_action",
+            ["The Wendigo attacks only at night."] = "reject.attack_night_only",
+            ["Already attacked this night."] = "reject.already_attacked",
+            ["No discards left this turn."] = "reject.no_discards",
+            ["Hand is full."] = "reject.hand_full",
+            ["Both decks are empty."] = "reject.decks_empty",
+            ["No vote in progress."] = "reject.no_vote",
+            ["Dead players cannot vote."] = "reject.dead_vote",
+            ["Silenced players cannot vote."] = "reject.silenced_vote",
+            ["Already voted."] = "reject.already_voted",
+            ["Invalid vote target."] = "reject.bad_vote_target",
+            ["A vote is in progress."] = "reject.vote_in_progress",
+            ["The match is not running."] = "reject.not_running",
+            ["Not your turn."] = "reject.not_your_turn",
+            ["Pick another living player."] = "reject.pick_other",
+            ["Pick a living player."] = "reject.pick_living",
+            ["Pick at least one resource."] = "reject.pick_one_resource",
+            ["Not enough resources."] = "reject.no_resources",
+            ["Decoy needs exactly two resources."] = "reject.decoy_two",
+            ["Decoy adds one or two resources."] = "reject.decoy_one_or_two",
+            ["Pick two resources."] = "reject.pick_two",
         };
 
-        public static string Of(Resource r, int n = 1) => r == Resource.Food ? (n > 1 ? "viandes" : "viande") : "bois";
-
-        /// <summary>Host refusal reasons, in French.</summary>
-        public static string Reason(string error) => error switch
-        {
-            "Not enough action points." => "Plus assez de points d'action.",
-            "Not your turn." => "Ce n'est pas votre tour.",
-            "No discards left this turn." => "Plus de défausse possible ce tour-ci.",
-            "Hand is full." => "Votre main est pleine.",
-            "Both decks are empty." => "Les deux pioches sont vides.",
-            "The Wendigo attacks only at night." => "Le Wendigo n'attaque que la nuit.",
-            "Already attacked this night." => "Vous avez déjà attaqué cette nuit.",
-            "Decoy needs exactly two resources." => "Le Leurre demande d'avoir exactement 2 ressources.",
-            "Silenced players cannot vote." => "Vous êtes réduit au silence : pas de vote.",
-            "A vote is in progress." => "Un vote est en cours.",
-            "Not enough resources." => "Pas assez de ressources.",
-            _ => error,
-        };
+        /// <summary>A host refusal reason, translated (an unknown one is shown as sent).</summary>
+        public static Txt Reason(string error) =>
+            error != null && Reasons.TryGetValue(error, out var key) ? Txt.Of(key) : Txt.Literal(error);
     }
 }

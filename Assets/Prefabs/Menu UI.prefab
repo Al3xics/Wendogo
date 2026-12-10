@@ -25,6 +25,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 155020248884242734}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: -1.942469, y: 1.9424691, z: 1.9424691}
@@ -100,6 +101,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 157959591836925222}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -175,6 +177,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 914490878202755883}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: -2.4708917, y: 1.9016, z: 1.9016}
@@ -248,6 +251,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1100617806196486329}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -288,6 +292,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1106368542481463806}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: -1.1048058, y: 1.1048058, z: 1.1048058}
@@ -363,6 +368,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1113522126966758214}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: -2.0917602, y: 1.9016, z: 1.9016}
@@ -438,6 +444,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1117062198393794547}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -512,6 +519,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1223996374043310048}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -571,6 +579,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1385780107824644027}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.1740351, y: 1.1740351, z: 1.1740351}
@@ -646,6 +655,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1453431579332357254}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: -0.88651145, y: 0.88651145, z: 0.88651145}
@@ -721,6 +731,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1539939910534575380}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.308187, y: 1.2781874, z: 1.2781874}
@@ -795,6 +806,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1627167273410420774}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -846,6 +858,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1799809413531778239}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: -1.134806, y: 1.134806, z: 1.134806}
@@ -919,6 +932,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1860331291005325148}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -956,6 +970,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2081352429037529780}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -1007,6 +1022,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2110319147195133309}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -1081,6 +1097,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2192292599138156700}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -1141,6 +1158,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2272256124050392064}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: -1.9813184, y: 1.9813184, z: 1.9813184}
@@ -1214,6 +1232,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2685351253221257300}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -1250,6 +1269,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2763073959129605502}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.023384, y: 1.023384, z: 1.023384}
@@ -1293,6 +1313,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3479804484036571396}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -1330,6 +1351,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3917908806306118687}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -1368,6 +1390,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4047603013969578366}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.8300003, y: 1.8300003, z: 1.8300003}
@@ -1444,6 +1467,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4099264961338818688}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0, y: 0, z: 0}
@@ -1478,6 +1502,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 1
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -1547,6 +1572,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4363576349580454616}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -1609,6 +1635,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4476630029472452266}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.2781874, y: 1.2781874, z: 1.2781874}
@@ -1682,6 +1709,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4534737488628975764}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -1721,6 +1749,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4903616459262828122}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.6703809, y: 0.6403809, z: 0.6403809}
@@ -1796,6 +1825,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5256344740017948739}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 2.3532305, y: 1.9016, z: 1.9016}
@@ -1869,6 +1899,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5363781703027100973}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -1907,6 +1938,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5429895282488396043}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.9016, y: 1.9016, z: 1.9016}
@@ -1981,6 +2013,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5476125395157777732}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -2042,6 +2075,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5482246238119525320}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: -2.4708917, y: 1.9016, z: 1.9016}
@@ -2117,6 +2151,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5631025001215655536}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 2.3532305, y: 1.9016, z: 1.9016}
@@ -2192,6 +2227,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6246760405846538929}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -2272,6 +2308,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6357330886894489244}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.8, y: 1.8, z: 1.8}
@@ -2347,6 +2384,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6486397578712345995}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.2013836, y: 1.2013836, z: 1.2013836}
@@ -2422,6 +2460,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6663784178436151179}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: -0.9108138, y: 0.9108139, z: 0.9108139}
@@ -2495,6 +2534,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7057994980542730178}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -2539,6 +2579,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7388128912191202682}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.6403809, y: 0.6403809, z: 0.6403809}
@@ -2612,6 +2653,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8003448990129368274}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -2652,6 +2694,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8290640438766914786}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 2.5635502, y: 1.9016, z: 1.9016}
@@ -2727,6 +2770,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8327637948557479115}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
@@ -2802,6 +2846,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8557571921663835645}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 2.7150805, y: 2.7150805, z: 2.7150805}
@@ -2875,6 +2920,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9004224304408866732}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -2918,6 +2964,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9043938108006817428}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -3140,8 +3187,30 @@ PrefabInstance:
     - {fileID: 7678382229430746427, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2238026052043663111, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6980200885464394332}
   m_SourcePrefab: {fileID: 100100000, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+--- !u!1 &2278291931382664963 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2238026052043663111, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+  m_PrefabInstance: {fileID: 40829981618743300}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6980200885464394332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2278291931382664963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: menu.create
 --- !u!114 &6017664606039241550 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5985852031825009482, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
@@ -3313,7 +3382,29 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2499663704193919772, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5951864331453376339}
+    - targetCorrespondingSourceObject: {fileID: 2238026052043663111, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6334232666460744860}
   m_SourcePrefab: {fileID: 100100000, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+--- !u!1 &2189489527336796821 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2238026052043663111, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+  m_PrefabInstance: {fileID: 102933847011288466}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6334232666460744860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2189489527336796821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: menu.ready
 --- !u!1 &2584264835140325006 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2499663704193919772, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
@@ -3440,7 +3531,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6522636681385569873, guid: 87103369eb0c21e41bccbdf55620dd9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4908329624434694550}
   m_SourcePrefab: {fileID: 100100000, guid: 87103369eb0c21e41bccbdf55620dd9d, type: 3}
 --- !u!114 &4260199045503084781 stripped
 MonoBehaviour:
@@ -3458,6 +3552,25 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5752941111993968155, guid: 87103369eb0c21e41bccbdf55620dd9d, type: 3}
   m_PrefabInstance: {fileID: 222392181249952739}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6454527990135072178 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6522636681385569873, guid: 87103369eb0c21e41bccbdf55620dd9d, type: 3}
+  m_PrefabInstance: {fileID: 222392181249952739}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4908329624434694550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6454527990135072178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: menu.enter_name
 --- !u!1001 &485978204963372846
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3622,8 +3735,30 @@ PrefabInstance:
     - {fileID: 7678382229430746427, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2238026052043663111, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7981711195664825097}
   m_SourcePrefab: {fileID: 100100000, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+--- !u!1 &1851430575002196009 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2238026052043663111, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+  m_PrefabInstance: {fileID: 485978204963372846}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7981711195664825097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1851430575002196009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: menu.start_game
 --- !u!114 &6173465522296235108 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5985852031825009482, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
@@ -4060,7 +4195,29 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2499663704193919772, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1605691608743098913}
+    - targetCorrespondingSourceObject: {fileID: 2238026052043663111, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2605846301391873972}
   m_SourcePrefab: {fileID: 100100000, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+--- !u!1 &1449798282149364774 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2238026052043663111, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+  m_PrefabInstance: {fileID: 797602283387740961}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2605846301391873972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1449798282149364774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: menu.ready
 --- !u!1 &2999733700099803197 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2499663704193919772, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
@@ -4187,7 +4344,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6522636681385569873, guid: 87103369eb0c21e41bccbdf55620dd9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2662220281958241956}
   m_SourcePrefab: {fileID: 100100000, guid: 87103369eb0c21e41bccbdf55620dd9d, type: 3}
 --- !u!114 &3119290671817679180 stripped
 MonoBehaviour:
@@ -4200,6 +4360,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2da0c512f12947e489f739169773d7ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &5315832100092095507 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6522636681385569873, guid: 87103369eb0c21e41bccbdf55620dd9d, type: 3}
+  m_PrefabInstance: {fileID: 1387300694753591874}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2662220281958241956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5315832100092095507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: menu.session_name_placeholder
 --- !u!224 &6671559307296040025 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5752941111993968155, guid: 87103369eb0c21e41bccbdf55620dd9d, type: 3}
@@ -4377,8 +4556,30 @@ PrefabInstance:
     - {fileID: 7678382229430746427, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2238026052043663111, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7078290413922277516}
   m_SourcePrefab: {fileID: 100100000, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+--- !u!1 &891483015671087844 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2238026052043663111, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+  m_PrefabInstance: {fileID: 1391682389167531491}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7078290413922277516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891483015671087844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: menu.join
 --- !u!114 &4630328749387529897 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5985852031825009482, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
@@ -4939,8 +5140,30 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2238026052043663111, guid: 09f1b3889c2b9314eb64cd88d9a5a395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3543097532612538219}
   m_SourcePrefab: {fileID: 100100000, guid: 09f1b3889c2b9314eb64cd88d9a5a395, type: 3}
+--- !u!1 &4408026987750778716 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2238026052043663111, guid: 09f1b3889c2b9314eb64cd88d9a5a395, type: 3}
+  m_PrefabInstance: {fileID: 2459921864204058715}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3543097532612538219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4408026987750778716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: menu.join
 --- !u!224 &4679114584106860610 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7119320243332415513, guid: 09f1b3889c2b9314eb64cd88d9a5a395, type: 3}
@@ -5110,8 +5333,30 @@ PrefabInstance:
     - {fileID: 7678382229430746427, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2238026052043663111, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5378124148124025157}
   m_SourcePrefab: {fileID: 100100000, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+--- !u!1 &4312701490120346657 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2238026052043663111, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+  m_PrefabInstance: {fileID: 2654550862319987494}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5378124148124025157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4312701490120346657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: menu.paste
 --- !u!224 &5051407086267247423 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7119320243332415513, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
@@ -5532,8 +5777,30 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2238026052043663111, guid: 09f1b3889c2b9314eb64cd88d9a5a395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8889131005101319088}
   m_SourcePrefab: {fileID: 100100000, guid: 09f1b3889c2b9314eb64cd88d9a5a395, type: 3}
+--- !u!1 &2691381882602360365 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2238026052043663111, guid: 09f1b3889c2b9314eb64cd88d9a5a395, type: 3}
+  m_PrefabInstance: {fileID: 4203729023291779370}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8889131005101319088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2691381882602360365}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: menu.create
 --- !u!224 &6384500413237684531 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7119320243332415513, guid: 09f1b3889c2b9314eb64cd88d9a5a395, type: 3}
@@ -5844,7 +6111,10 @@ PrefabInstance:
     - {fileID: 7678382229430746427, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2238026052043663111, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5397332490146759043}
   m_SourcePrefab: {fileID: 100100000, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
 --- !u!114 &1331661053453629564 stripped
 MonoBehaviour:
@@ -5862,6 +6132,25 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7119320243332415513, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
   m_PrefabInstance: {fileID: 4713305190917841718}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6802149367123297329 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2238026052043663111, guid: 2bc797b3a37c3b248b03db87249312a7, type: 3}
+  m_PrefabInstance: {fileID: 4713305190917841718}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5397332490146759043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6802149367123297329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: menu.copy
 --- !u!1001 &5001459703050631825
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6185,13 +6474,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6522636681385569873, guid: 87103369eb0c21e41bccbdf55620dd9d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5693788178835390397}
   m_SourcePrefab: {fileID: 100100000, guid: 87103369eb0c21e41bccbdf55620dd9d, type: 3}
 --- !u!224 &726518762832462056 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5752941111993968155, guid: 87103369eb0c21e41bccbdf55620dd9d, type: 3}
   m_PrefabInstance: {fileID: 5027021593108096755}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2253662394830440610 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6522636681385569873, guid: 87103369eb0c21e41bccbdf55620dd9d, type: 3}
+  m_PrefabInstance: {fileID: 5027021593108096755}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5693788178835390397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2253662394830440610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: menu.enter_name
 --- !u!114 &9064283107816637949 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4037860758712820494, guid: 87103369eb0c21e41bccbdf55620dd9d, type: 3}
@@ -7704,13 +8015,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2238026052043663111, guid: 09f1b3889c2b9314eb64cd88d9a5a395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1504518362212391541}
   m_SourcePrefab: {fileID: 100100000, guid: 09f1b3889c2b9314eb64cd88d9a5a395, type: 3}
 --- !u!224 &1632166604579067500 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7119320243332415513, guid: 09f1b3889c2b9314eb64cd88d9a5a395, type: 3}
   m_PrefabInstance: {fileID: 8388648010743240309}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7738703949234090354 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2238026052043663111, guid: 09f1b3889c2b9314eb64cd88d9a5a395, type: 3}
+  m_PrefabInstance: {fileID: 8388648010743240309}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1504518362212391541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7738703949234090354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: menu.cards
 --- !u!1001 &8963344747318261055
 PrefabInstance:
   m_ObjectHideFlags: 0

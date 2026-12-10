@@ -1,0 +1,422 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19402, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Cards_fr
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.ResourceTable
+  m_LocaleCode: fr
+  m_SharedData: {fileID: 11400000, guid: d8e9956c27623d84daa724993e124986, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_Entries:
+  - rid: 5749675292040102734
+  - rid: 5749675292040102736
+  - rid: 5749675292040102738
+  - rid: 5749675292040102740
+  - rid: 5749675292040102742
+  - rid: 5749675292040102744
+  - rid: 5749675292040102746
+  - rid: 5749675292040102748
+  - rid: 5749675292040102750
+  - rid: 5749675292040102752
+  - rid: 5749675292040102754
+  - rid: 5749675292040102756
+  - rid: 5749675292040102758
+  - rid: 5749675292040102760
+  - rid: 5749675292040102762
+  - rid: 5749675292040102764
+  - rid: 5749675292040102766
+  - rid: 5749675292040102768
+  - rid: 5749675292040102770
+  - rid: 5749675292040102772
+  - rid: 5749675292040102774
+  - rid: 5749675292040102776
+  - rid: 5749675292040102778
+  - rid: 5749675292040102780
+  - rid: 5749675292040102782
+  - rid: 5749675292040102784
+  - rid: 5749675292040102786
+  - rid: 5749675292040102788
+  - rid: 5749675292040102790
+  - rid: 5749675292040102792
+  - rid: 5749675292040102794
+  - rid: 5749675292040102796
+  - rid: 5749675292040102798
+  - rid: 5749675292040102800
+  - rid: 5749675292040102802
+  - rid: 5749675292040102804
+  - rid: 5749675292040102806
+  - rid: 5749675292040102808
+  - rid: 5749675292040102810
+  - rid: 5749675292040102812
+  - rid: 5749675292040102814
+  - rid: 5749675292040102816
+  - rid: 5749675292040102818
+  - rid: 5749675292040102820
+  - rid: 5749675292040102822
+  - rid: 5749675292040102824
+  - rid: 5749675292040102826
+  - rid: 5749675292040102828
+  - rid: 5749675292040102830
+  - rid: 5749675292040102832
+  references:
+    version: 2
+    RefIds:
+    - rid: 5749675292040102734
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3676778496
+        m_Metadata:
+          m_Items: []
+        m_Value: "Attaque group\xE9e"
+    - rid: 5749675292040102736
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5505495040
+        m_Metadata:
+          m_Items: []
+        m_Value: "D\xE9clenche un vote d'1 minute. Le joueur qui re\xE7oit le plus de voix perd 2 PV. Jou\xE9e la nuit, le vote a lieu au d\xE9but du jour suivant."
+    - rid: 5749675292040102738
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 7149662208
+        m_Metadata:
+          m_Items: []
+        m_Value: Soin de groupe
+    - rid: 5749675292040102740
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 8751886336
+        m_Metadata:
+          m_Items: []
+        m_Value: "D\xE9clenche un vote d'1 minute. Le joueur d\xE9sign\xE9 par la majorit\xE9 gagne 2 PV. Jou\xE9e la nuit, le vote a lieu au d\xE9but du jour suivant."
+    - rid: 5749675292040102742
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 10370887680
+        m_Metadata:
+          m_Items: []
+        m_Value: Divination
+    - rid: 5749675292040102744
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 12090552320
+        m_Metadata:
+          m_Items: []
+        m_Value: "Les autres joueurs r\xE9v\xE8lent \xE0 tous 2 cartes de leur main, au hasard. Jou\xE9e la nuit, la r\xE9v\xE9lation a lieu au d\xE9but du jour suivant."
+    - rid: 5749675292040102746
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 13747302400
+        m_Metadata:
+          m_Items: []
+        m_Value: Pillage
+    - rid: 5749675292040102748
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 15366303744
+        m_Metadata:
+          m_Items: []
+        m_Value: Choisissez un adversaire et volez-lui une ressource de votre choix. La nuit, le vol reste anonyme.
+    - rid: 5749675292040102750
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 16997888000
+        m_Metadata:
+          m_Items: []
+        m_Value: Silence
+    - rid: 5749675292040102752
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 18818215936
+        m_Metadata:
+          m_Items: []
+        m_Value: "Le joueur cibl\xE9 ne peut ni parler ni voter pendant une journ\xE9e. Jou\xE9e la nuit, l'effet commence le jour suivant."
+    - rid: 5749675292040102754
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 20722429952
+        m_Metadata:
+          m_Items: []
+        m_Value: "Coup d'\u0153il"
+    - rid: 5749675292040102756
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 22765056000
+        m_Metadata:
+          m_Items: []
+        m_Value: "Regardez secr\xE8tement une carte face cach\xE9e d'un autre joueur."
+    - rid: 5749675292040102758
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 24618938368
+        m_Metadata:
+          m_Items: []
+        m_Value: Fuite ou combat
+    - rid: 5749675292040102760
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 26405711872
+        m_Metadata:
+          m_Items: []
+        m_Value: "Wendigo : infligez 1 d\xE9g\xE2t \xE0 un joueur cibl\xE9.\nSurvivant : vous ignorez les d\xE9g\xE2ts re\xE7us ce tour."
+    - rid: 5749675292040102762
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 28150542336
+        m_Metadata:
+          m_Items: []
+        m_Value: Offrande
+    - rid: 5749675292040102764
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 29924732928
+        m_Metadata:
+          m_Items: []
+        m_Value: "Choisissez des ressources de votre r\xE9serve et ajoutez-les au rituel central (6 viandes et 6 bois)."
+    - rid: 5749675292040102766
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 31543734272
+        m_Metadata:
+          m_Items: []
+        m_Value: Motivation
+    - rid: 5749675292040102768
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 33288564736
+        m_Metadata:
+          m_Items: []
+        m_Value: "Gagnez +1 PA. Cette carte ne co\xFBte aucun PA."
+    - rid: 5749675292040102770
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 34987257856
+        m_Metadata:
+          m_Items: []
+        m_Value: Ruse obscure
+    - rid: 5749675292040102772
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 36589481984
+        m_Metadata:
+          m_Items: []
+        m_Value: "Survivant : d\xE9couvrez seul les actions de la nuit derni\xE8re d'un joueur.\nWendigo : sabotez une ressource, personne ne peut la r\xE9colter pendant une nuit et un jour."
+    - rid: 5749675292040102774
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 38221066240
+        m_Metadata:
+          m_Items: []
+        m_Value: Anti-sabotage
+    - rid: 5749675292040102776
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 39894593536
+        m_Metadata:
+          m_Items: []
+        m_Value: Supprimez le sabotage d'un type de ressource de votre choix.
+    - rid: 5749675292040102778
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 41576509440
+        m_Metadata:
+          m_Items: []
+        m_Value: "Pi\xE8ge d\xE9truit"
+    - rid: 5749675292040102780
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 43233259520
+        m_Metadata:
+          m_Items: []
+        m_Value: "D\xE9truit toutes les cartes Pi\xE8ge en jeu, y compris les v\xF4tres."
+    - rid: 5749675292040102782
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 44898398208
+        m_Metadata:
+          m_Items: []
+        m_Value: Prime de sang
+    - rid: 5749675292040102784
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 46525788160
+        m_Metadata:
+          m_Items: []
+        m_Value: "Face cach\xE9e. Si vous \xEAtes attaqu\xE9 : +1 d\xE9g\xE2t, mais vous gagnez 2 ressources de votre choix (pile commune). La carte est ensuite d\xE9truite."
+    - rid: 5749675292040102786
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 48144789504
+        m_Metadata:
+          m_Items: []
+        m_Value: Sacrifice
+    - rid: 5749675292040102788
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 49780568064
+        m_Metadata:
+          m_Items: []
+        m_Value: "Face cach\xE9e. D\xE9signez un joueur \xE0 prot\xE9ger : s'il est attaqu\xE9, vous recevez les d\xE9g\xE2ts \xE0 sa place. La carte est ensuite d\xE9truite."
+    - rid: 5749675292040102790
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 51378597888
+        m_Metadata:
+          m_Items: []
+        m_Value: "Pi\xE8ge"
+    - rid: 5749675292040102792
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 53052125184
+        m_Metadata:
+          m_Items: []
+        m_Value: "Face cach\xE9e. R\xE9duit de 1 PV les d\xE9g\xE2ts re\xE7us lors d'une attaque. La carte est d\xE9truite apr\xE8s activation."
+    - rid: 5749675292040102794
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 55077974016
+        m_Metadata:
+          m_Items: []
+        m_Value: Anti-vol
+    - rid: 5749675292040102796
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 56730529792
+        m_Metadata:
+          m_Items: []
+        m_Value: "Face cach\xE9e. Si un joueur tente de vous voler une ressource, la tentative \xE9choue. La carte est ensuite d\xE9truite."
+    - rid: 5749675292040102798
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 58555052032
+        m_Metadata:
+          m_Items: []
+        m_Value: Double ration
+    - rid: 5749675292040102800
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 60517986304
+        m_Metadata:
+          m_Items: []
+        m_Value: "Face cach\xE9e. \xC0 chaque r\xE9colte de viande, gagnez +1 viande. La carte est d\xE9truite apr\xE8s 2 tours."
+    - rid: 5749675292040102802
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 62321537024
+        m_Metadata:
+          m_Items: []
+        m_Value: Bois bonus
+    - rid: 5749675292040102804
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 64083144704
+        m_Metadata:
+          m_Items: []
+        m_Value: "Face cach\xE9e. \xC0 chaque r\xE9colte de bois, gagnez +1 bois. La carte est d\xE9truite apr\xE8s 2 tours."
+    - rid: 5749675292040102806
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 65672785920
+        m_Metadata:
+          m_Items: []
+        m_Value: Bagarre
+    - rid: 5749675292040102808
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 67350507520
+        m_Metadata:
+          m_Items: []
+        m_Value: "Face cach\xE9e. Lors de votre prochaine attaque (group\xE9e ou du Wendigo), infligez +1 d\xE9g\xE2t. La carte est d\xE9truite apr\xE8s sa premi\xE8re utilisation."
+    - rid: 5749675292040102810
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 68956925952
+        m_Metadata:
+          m_Items: []
+        m_Value: 1 bois
+    - rid: 5749675292040102812
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 70567538688
+        m_Metadata:
+          m_Items: []
+        m_Value: "R\xE9colte 1 unit\xE9 de bois."
+    - rid: 5749675292040102814
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 72312369152
+        m_Metadata:
+          m_Items: []
+        m_Value: 2 bois
+    - rid: 5749675292040102816
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 74065588224
+        m_Metadata:
+          m_Items: []
+        m_Value: "R\xE9colte 2 unit\xE9s de bois."
+    - rid: 5749675292040102818
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 75697172480
+        m_Metadata:
+          m_Items: []
+        m_Value: 1 viande
+    - rid: 5749675292040102820
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 77358116864
+        m_Metadata:
+          m_Items: []
+        m_Value: "R\xE9colte 1 unit\xE9 de viande."
+    - rid: 5749675292040102822
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 79144890368
+        m_Metadata:
+          m_Items: []
+        m_Value: 2 viandes
+    - rid: 5749675292040102824
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 80784863232
+        m_Metadata:
+          m_Items: []
+        m_Value: "R\xE9colte 2 unit\xE9s de viande."
+    - rid: 5749675292040102826
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 82395475968
+        m_Metadata:
+          m_Items: []
+        m_Value: Attaque du Wendigo
+    - rid: 5749675292040102828
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 84048031744
+        m_Metadata:
+          m_Items: []
+        m_Value: "Wendigo, la nuit, une fois par nuit : infligez 1 d\xE9g\xE2t au joueur de votre choix (vous compris)."
+    - rid: 5749675292040102830
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 85683810304
+        m_Metadata:
+          m_Items: []
+        m_Value: Leurre
+    - rid: 5749675292040102832
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 87281840128
+        m_Metadata:
+          m_Items: []
+        m_Value: "Wendigo, avec exactement 2 ressources : placez 1 ou 2 fausses ressources dans le rituel. Elles ne sont r\xE9v\xE9l\xE9es que quand le rituel semble complet."

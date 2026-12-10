@@ -1410,6 +1410,7 @@ GameObject:
   - component: {fileID: 7499829423559689522}
   - component: {fileID: 1350496874796423279}
   - component: {fileID: 5847256331552623204}
+  - component: {fileID: 6018664891883651415}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1538,6 +1539,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &6018664891883651415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7016906410880565432}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: ui.reset
 --- !u!1 &7206700454333573561
 GameObject:
   m_ObjectHideFlags: 0
@@ -2033,6 +2048,7 @@ GameObject:
   - component: {fileID: 5164721611655884539}
   - component: {fileID: 2097453212348391427}
   - component: {fileID: 6214399436444002454}
+  - component: {fileID: 5037746121842537881}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -2161,6 +2177,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5037746121842537881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9072598891616850774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: ui.validate
 --- !u!1 &9092933936942077385
 GameObject:
   m_ObjectHideFlags: 0

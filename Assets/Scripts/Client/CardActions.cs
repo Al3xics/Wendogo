@@ -122,19 +122,20 @@ namespace Wendogo
 
             // Under the card: "Défausser" on the left (where the trash is), "Jouer" on the right, bigger.
             float y = CardAnchor.y - CardHeight / 2 - 0.05f;
-            _discardButton = MakeButton(brt, "Défausser", new Vector2(0.27f, y), new Vector2(250, 104),
+            _discardButton = MakeButton(brt, "DiscardButton", "ui.discard", new Vector2(0.27f, y), new Vector2(250, 104),
                 new Color(0.45f, 0.2f, 0.16f), out _discardDetail, () => { var c = _card; Clear(); if (c != null) _discard(c); });
-            _playButton = MakeButton(brt, "Jouer", new Vector2(0.69f, y), new Vector2(330, 116),
+            _playButton = MakeButton(brt, "PlayButton", "ui.play", new Vector2(0.69f, y), new Vector2(330, 116),
                 new Color(0.93f, 0.66f, 0.2f), out _playDetail, () => { var c = _card; Clear(); if (c != null) _play(c); });
 
-            var hint = MakeText(brt, "Toucher ailleurs pour revenir à la main", 22);
+            var hint = MakeText(brt, "", 22);
+            hint.gameObject.AddComponent<LocalizedText>().Set(Loc.UI, "ui.tap_elsewhere");
             hint.color = new Color(1, 1, 1, 0.65f);
             var hrt = hint.rectTransform;
             hrt.anchorMin = hrt.anchorMax = new Vector2(0.5f, y - 0.065f);
             hrt.sizeDelta = new Vector2(700, 36);
         }
 
-        private Button MakeButton(RectTransform parent, string title, Vector2 anchor, Vector2 size, Color color,
+        private Button MakeButton(RectTransform parent, string title, string key, Vector2 anchor, Vector2 size, Color color,
             out TMP_Text detail, Action onClick)
         {
             var go = new GameObject(title, typeof(RectTransform), typeof(Image), typeof(Button), typeof(CanvasGroup));
@@ -159,7 +160,8 @@ namespace Wendogo
                 onClick();
             });
 
-            var label = MakeText(rt, title, size.y * 0.38f);
+            var label = MakeText(rt, "", size.y * 0.38f);
+            label.gameObject.AddComponent<LocalizedText>().Set(Loc.UI, key);
             var lrt = label.rectTransform;
             lrt.anchorMin = new Vector2(0, 0.38f);
             lrt.anchorMax = Vector2.one;

@@ -1,0 +1,278 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19403, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Cards Shared Data
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.SharedTableData
+  m_TableCollectionName: Cards
+  m_TableCollectionNameGuid: cda18861f31db484080323ea6c23b656
+  m_KeyGenerator:
+    rid: 5749675292040102733
+  m_Entries:
+  - m_Id: 3676778496
+    m_Key: card.GroupAttack
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505495040
+    m_Key: card.GroupAttack.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7149662208
+    m_Key: card.GroupHeal
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8751886336
+    m_Key: card.GroupHeal.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10370887680
+    m_Key: card.Divination
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12090552320
+    m_Key: card.Divination.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13747302400
+    m_Key: card.Pillage
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15366303744
+    m_Key: card.Pillage.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16997888000
+    m_Key: card.Silence
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18818215936
+    m_Key: card.Silence.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20722429952
+    m_Key: card.Spy
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22765056000
+    m_Key: card.Spy.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24618938368
+    m_Key: card.FightOrFlight
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26405711872
+    m_Key: card.FightOrFlight.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28150542336
+    m_Key: card.Offering
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29924732928
+    m_Key: card.Offering.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31543734272
+    m_Key: card.Motivation
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33288564736
+    m_Key: card.Motivation.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34987257856
+    m_Key: card.DarkTrick
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36589481984
+    m_Key: card.DarkTrick.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38221066240
+    m_Key: card.AntiSabotage
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39894593536
+    m_Key: card.AntiSabotage.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41576509440
+    m_Key: card.TrapDestruction
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43233259520
+    m_Key: card.TrapDestruction.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44898398208
+    m_Key: card.BloodBounty
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46525788160
+    m_Key: card.BloodBounty.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48144789504
+    m_Key: card.Sacrifice
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49780568064
+    m_Key: card.Sacrifice.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 51378597888
+    m_Key: card.Trap
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53052125184
+    m_Key: card.Trap.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55077974016
+    m_Key: card.AntiTheft
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56730529792
+    m_Key: card.AntiTheft.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58555052032
+    m_Key: card.DoubleRation
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60517986304
+    m_Key: card.DoubleRation.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62321537024
+    m_Key: card.BonusWood
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64083144704
+    m_Key: card.BonusWood.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65672785920
+    m_Key: card.Brawl
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67350507520
+    m_Key: card.Brawl.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 68956925952
+    m_Key: card.Wood1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 70567538688
+    m_Key: card.Wood1.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72312369152
+    m_Key: card.Wood2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74065588224
+    m_Key: card.Wood2.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 75697172480
+    m_Key: card.Food1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77358116864
+    m_Key: card.Food1.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79144890368
+    m_Key: card.Food2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80784863232
+    m_Key: card.Food2.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82395475968
+    m_Key: card.WendigoAttack
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84048031744
+    m_Key: card.WendigoAttack.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85683810304
+    m_Key: card.Decoy
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87281840128
+    m_Key: card.Decoy.effect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5749675292040102733
+      type: {class: DistributedUIDGenerator, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_CustomEpoch: 1796918342951

@@ -1,0 +1,426 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19402, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Cards_en
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.ResourceTable
+  m_LocaleCode: en
+  m_SharedData: {fileID: 11400000, guid: d8e9956c27623d84daa724993e124986, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_Entries:
+  - rid: 5749675292040102735
+  - rid: 5749675292040102737
+  - rid: 5749675292040102739
+  - rid: 5749675292040102741
+  - rid: 5749675292040102743
+  - rid: 5749675292040102745
+  - rid: 5749675292040102747
+  - rid: 5749675292040102749
+  - rid: 5749675292040102751
+  - rid: 5749675292040102753
+  - rid: 5749675292040102755
+  - rid: 5749675292040102757
+  - rid: 5749675292040102759
+  - rid: 5749675292040102761
+  - rid: 5749675292040102763
+  - rid: 5749675292040102765
+  - rid: 5749675292040102767
+  - rid: 5749675292040102769
+  - rid: 5749675292040102771
+  - rid: 5749675292040102773
+  - rid: 5749675292040102775
+  - rid: 5749675292040102777
+  - rid: 5749675292040102779
+  - rid: 5749675292040102781
+  - rid: 5749675292040102783
+  - rid: 5749675292040102785
+  - rid: 5749675292040102787
+  - rid: 5749675292040102789
+  - rid: 5749675292040102791
+  - rid: 5749675292040102793
+  - rid: 5749675292040102795
+  - rid: 5749675292040102797
+  - rid: 5749675292040102799
+  - rid: 5749675292040102801
+  - rid: 5749675292040102803
+  - rid: 5749675292040102805
+  - rid: 5749675292040102807
+  - rid: 5749675292040102809
+  - rid: 5749675292040102811
+  - rid: 5749675292040102813
+  - rid: 5749675292040102815
+  - rid: 5749675292040102817
+  - rid: 5749675292040102819
+  - rid: 5749675292040102821
+  - rid: 5749675292040102823
+  - rid: 5749675292040102825
+  - rid: 5749675292040102827
+  - rid: 5749675292040102829
+  - rid: 5749675292040102831
+  - rid: 5749675292040102833
+  references:
+    version: 2
+    RefIds:
+    - rid: 5749675292040102735
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3676778496
+        m_Metadata:
+          m_Items: []
+        m_Value: Group Attack
+    - rid: 5749675292040102737
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5505495040
+        m_Metadata:
+          m_Items: []
+        m_Value: Starts a 1-minute vote. The player with the most votes loses 2 HP. Played at night, the vote happens at the start of the next day.
+    - rid: 5749675292040102739
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 7149662208
+        m_Metadata:
+          m_Items: []
+        m_Value: Group Heal
+    - rid: 5749675292040102741
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 8751886336
+        m_Metadata:
+          m_Items: []
+        m_Value: Starts a 1-minute vote. The player chosen by the majority gains 2 HP. Played at night, the vote happens at the start of the next day.
+    - rid: 5749675292040102743
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 10370887680
+        m_Metadata:
+          m_Items: []
+        m_Value: Divination
+    - rid: 5749675292040102745
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 12090552320
+        m_Metadata:
+          m_Items: []
+        m_Value: The other players reveal 2 random cards from their hand to everyone. Played at night, the reveal happens at the start of the next day.
+    - rid: 5749675292040102747
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 13747302400
+        m_Metadata:
+          m_Items: []
+        m_Value: Pillage
+    - rid: 5749675292040102749
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 15366303744
+        m_Metadata:
+          m_Items: []
+        m_Value: Choose an opponent and steal one resource of your choice from them. At night, the theft stays anonymous.
+    - rid: 5749675292040102751
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 16997888000
+        m_Metadata:
+          m_Items: []
+        m_Value: Silence
+    - rid: 5749675292040102753
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 18818215936
+        m_Metadata:
+          m_Items: []
+        m_Value: The target can neither talk nor vote for a day. Played at night, it starts the next day.
+    - rid: 5749675292040102755
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 20722429952
+        m_Metadata:
+          m_Items: []
+        m_Value: Peek
+    - rid: 5749675292040102757
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 22765056000
+        m_Metadata:
+          m_Items: []
+        m_Value: Secretly look at one face-down card of another player.
+    - rid: 5749675292040102759
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 24618938368
+        m_Metadata:
+          m_Items: []
+        m_Value: Fight or Flight
+    - rid: 5749675292040102761
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 26405711872
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Wendigo: deal 1 damage to a target player.
+
+          Survivor: ignore any damage you take this turn.'
+    - rid: 5749675292040102763
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 28150542336
+        m_Metadata:
+          m_Items: []
+        m_Value: Offering
+    - rid: 5749675292040102765
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 29924732928
+        m_Metadata:
+          m_Items: []
+        m_Value: Choose resources from your stock and add them to the central ritual (6 meat and 6 wood).
+    - rid: 5749675292040102767
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 31543734272
+        m_Metadata:
+          m_Items: []
+        m_Value: Motivation
+    - rid: 5749675292040102769
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 33288564736
+        m_Metadata:
+          m_Items: []
+        m_Value: Gain +1 AP. This card costs no AP.
+    - rid: 5749675292040102771
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 34987257856
+        m_Metadata:
+          m_Items: []
+        m_Value: Dark Trick
+    - rid: 5749675292040102773
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 36589481984
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Survivor: secretly see a player''s actions from last night.
+
+          Wendigo: sabotage a resource; nobody can harvest it for a night and a day.'
+    - rid: 5749675292040102775
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 38221066240
+        m_Metadata:
+          m_Items: []
+        m_Value: Anti-Sabotage
+    - rid: 5749675292040102777
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 39894593536
+        m_Metadata:
+          m_Items: []
+        m_Value: Remove the sabotage from a resource type of your choice.
+    - rid: 5749675292040102779
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 41576509440
+        m_Metadata:
+          m_Items: []
+        m_Value: Trap Breaker
+    - rid: 5749675292040102781
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 43233259520
+        m_Metadata:
+          m_Items: []
+        m_Value: Destroys every Trap card in play, yours included.
+    - rid: 5749675292040102783
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 44898398208
+        m_Metadata:
+          m_Items: []
+        m_Value: Blood Bounty
+    - rid: 5749675292040102785
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 46525788160
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Face down. If you are attacked: +1 damage, but you gain 2 resources of your choice (common pile). The card is then destroyed.'
+    - rid: 5749675292040102787
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 48144789504
+        m_Metadata:
+          m_Items: []
+        m_Value: Sacrifice
+    - rid: 5749675292040102789
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 49780568064
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Face down. Choose a player to protect: if they are attacked, you take the damage instead. The card is then destroyed.'
+    - rid: 5749675292040102791
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 51378597888
+        m_Metadata:
+          m_Items: []
+        m_Value: Trap
+    - rid: 5749675292040102793
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 53052125184
+        m_Metadata:
+          m_Items: []
+        m_Value: Face down. Reduces the damage you take from an attack by 1 HP. The card is destroyed once triggered.
+    - rid: 5749675292040102795
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 55077974016
+        m_Metadata:
+          m_Items: []
+        m_Value: Anti-Theft
+    - rid: 5749675292040102797
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 56730529792
+        m_Metadata:
+          m_Items: []
+        m_Value: Face down. If a player tries to steal a resource from you, the attempt fails. The card is then destroyed.
+    - rid: 5749675292040102799
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 58555052032
+        m_Metadata:
+          m_Items: []
+        m_Value: Double Ration
+    - rid: 5749675292040102801
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 60517986304
+        m_Metadata:
+          m_Items: []
+        m_Value: Face down. Each time you harvest meat, gain +1 meat. The card is destroyed after 2 turns.
+    - rid: 5749675292040102803
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 62321537024
+        m_Metadata:
+          m_Items: []
+        m_Value: Bonus Wood
+    - rid: 5749675292040102805
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 64083144704
+        m_Metadata:
+          m_Items: []
+        m_Value: Face down. Each time you harvest wood, gain +1 wood. The card is destroyed after 2 turns.
+    - rid: 5749675292040102807
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 65672785920
+        m_Metadata:
+          m_Items: []
+        m_Value: Brawl
+    - rid: 5749675292040102809
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 67350507520
+        m_Metadata:
+          m_Items: []
+        m_Value: Face down. On your next attack (group or Wendigo), deal +1 damage. The card is destroyed after its first use.
+    - rid: 5749675292040102811
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 68956925952
+        m_Metadata:
+          m_Items: []
+        m_Value: 1 Wood
+    - rid: 5749675292040102813
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 70567538688
+        m_Metadata:
+          m_Items: []
+        m_Value: Harvest 1 wood.
+    - rid: 5749675292040102815
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 72312369152
+        m_Metadata:
+          m_Items: []
+        m_Value: 2 Wood
+    - rid: 5749675292040102817
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 74065588224
+        m_Metadata:
+          m_Items: []
+        m_Value: Harvest 2 wood.
+    - rid: 5749675292040102819
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 75697172480
+        m_Metadata:
+          m_Items: []
+        m_Value: 1 Meat
+    - rid: 5749675292040102821
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 77358116864
+        m_Metadata:
+          m_Items: []
+        m_Value: Harvest 1 meat.
+    - rid: 5749675292040102823
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 79144890368
+        m_Metadata:
+          m_Items: []
+        m_Value: 2 Meat
+    - rid: 5749675292040102825
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 80784863232
+        m_Metadata:
+          m_Items: []
+        m_Value: Harvest 2 meat.
+    - rid: 5749675292040102827
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 82395475968
+        m_Metadata:
+          m_Items: []
+        m_Value: Wendigo Attack
+    - rid: 5749675292040102829
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 84048031744
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Wendigo, at night, once per night: deal 1 damage to the player of your choice (yourself included).'
+    - rid: 5749675292040102831
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 85683810304
+        m_Metadata:
+          m_Items: []
+        m_Value: Decoy
+    - rid: 5749675292040102833
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 87281840128
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Wendigo, holding exactly 2 resources: put 1 or 2 fake resources in the ritual. They are only revealed when the ritual looks complete.'

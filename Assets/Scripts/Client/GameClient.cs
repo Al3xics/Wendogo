@@ -55,7 +55,7 @@ namespace Wendogo
         private ResourcesSelectionUI _resources;
         private int _lastBlocking;
 
-        private string _prompt;
+        private Txt _prompt;
         private TMP_Text _pickerPrompt; // the question shown on top of the open picker
         private ActionFeed _feed;
         private CardActions _actions;
@@ -73,11 +73,29 @@ namespace Wendogo
 
         #region Life cycle
 
+        // The characters are sprites drawn at sorting order 1000 over the main canvas: a panel that must cover them
+        // needs its own canvas above that (the toasts and journal are at 1500, card actions at 2000).
+        private const int PopupOrder = 1300;
+        private const int EndPanelOrder = 1400;
+        private const int RevealOrder = 1450;
+
+        private static void AboveCharacters(Component panel, int order)
+        {
+            if (panel == null) return;
+            // TryGetComponent, not "?? AddComponent": a missing Unity component is not a C# null.
+            if (!panel.TryGetComponent(out Canvas canvas)) canvas = panel.gameObject.AddComponent<Canvas>();
+            canvas.overrideSorting = true;
+            canvas.sortingOrder = order;
+            if (panel.GetComponent<GraphicRaycaster>() == null) panel.gameObject.AddComponent<GraphicRaycaster>();
+        }
+
         private void Awake()
         {
             Instance = this;
             var canvasRoot = board.GetComponentInParent<Canvas>(true).rootCanvas.transform;
             _feed = new ActionFeed(canvasRoot, board.Font, cardBack);
+            AboveCharacters(canvasRoot.Find("Pop-up"), PopupOrder);
+            AboveCharacters(canvasRoot.Find("Win - Lose Panel"), EndPanelOrder);
             _actions = new CardActions(canvasRoot, board.Font,
                 card => OnCardDropped(card, false), card => OnCardDropped(card, true), SelectionStates);
             if (targetCanvas != null) targetCanvas.SetActive(false);
@@ -95,6 +113,13 @@ namespace Wendogo
             CardDropZone.OnCardDropped += OnCardDropped;
             DeckClickHandler.OnDeckClicked += OnDeckClicked;
             CardClickHandler.OnCardClicked += OnCardTapped;
+            Loc.Changed += OnLanguageChanged;
+            FXEventManager.VoiceLineStarted += OnVoiceLine;
+        }
+
+        private void OnVoiceLine(AudioClip clip)
+        {
+            if (SubtitleSettings.Enabled) _feed?.Subtitle(SubtitleSettings.ForClip(clip), clip.length + 0.3f);
         }
 
         private void OnDisable()
@@ -102,6 +127,8 @@ namespace Wendogo
             CardDropZone.OnCardDropped -= OnCardDropped;
             DeckClickHandler.OnDeckClicked -= OnDeckClicked;
             CardClickHandler.OnCardClicked -= OnCardTapped;
+            Loc.Changed -= OnLanguageChanged;
+            FXEventManager.VoiceLineStarted -= OnVoiceLine;
             if (MatchNetwork.Instance != null)
             {
                 MatchNetwork.Instance.Synced -= OnSynced;
@@ -109,6 +136,16 @@ namespace Wendogo
                 MatchNetwork.Instance.Rejected -= OnRejected;
             }
             _pickerCts?.Cancel();
+        }
+
+        /// <summary>The player switched language: everything built from code is written again.</summary>
+        private void OnLanguageChanged()
+        {
+            _feed?.Relocalize();
+            if (_s == null) return;
+            board.SetLocal(Name(_s.Seat), _s.Seat); // "Player 1" / "Joueur 1" when no name was typed
+            ApplySnapshot();
+            if (_pickerPrompt != null && _pickerPrompt.gameObject.activeInHierarchy) _pickerPrompt.text = _prompt.ToString();
         }
 
         private void OnDestroy()
@@ -121,7 +158,7 @@ namespace Wendogo
             hand.SetInteractable(false);
             playZone.enabled = false;
             trashZone.enabled = false;
-            Toast("En attente des autres joueurs...", 30f);
+            Toast(Txt.Of("msg.waiting_players"), 30f);
 
             await UniTask.WaitUntil(() => this == null || (MatchNetwork.Instance != null && MatchNetwork.Instance.IsSpawned
                 && NetworkManager.Singleton != null && NetworkManager.Singleton.IsConnectedClient));
@@ -142,14 +179,14 @@ namespace Wendogo
             if (!AutoSessionBootstrapper.AutoConnect && session?.CurrentPlayer != null
                 && session.CurrentPlayer.Properties.TryGetValue(SessionConstants.PlayerNamePropertyKey, out var prop))
                 return prop.Value;
-            return $"Joueur {NetworkManager.Singleton.LocalClientId + 1}";
+            return ""; // no name: every client shows "Player N" in its own language
         }
 
         private void OnDisconnected(ulong clientId)
         {
             if (NetworkManager.Singleton == null || clientId != NetworkManager.Singleton.LocalClientId) return;
             if (_s != null && _s.Stage == Stage.Over) return;
-            Toast("Connexion à l'hôte perdue.", 10f);
+            Toast(Txt.Of("msg.host_lost"), 10f);
         }
 
         private void Update()
@@ -160,9 +197,9 @@ namespace Wendogo
                 float left = _s.Stage == Stage.Vote ? _s.VoteSecondsLeft : _s.TurnSecondsLeft;
                 int seconds = Mathf.Max(0, Mathf.CeilToInt(left - elapsed));
                 // On the player's turn the end-turn button stands in the timer row and carries the countdown.
-                if (_endTurnLabel != null && endTurnButton.gameObject.activeSelf) _endTurnLabel.text = $"Fin du tour  ·  {seconds}";
+                if (_endTurnLabel != null && endTurnButton.gameObject.activeSelf) _endTurnLabel.text = Loc.T("ui.end_turn_timer", seconds);
                 if (_pickerPrompt != null && _pickerPrompt.gameObject.activeInHierarchy)
-                    _pickerPrompt.text = _voting ? $"{_prompt}\n<size=70%>{seconds} s</size>" : _prompt;
+                    _pickerPrompt.text = _voting ? $"{_prompt}\n<size=70%>{Loc.T("ui.seconds", seconds)}</size>" : _prompt.ToString();
                 if (FXEventManager.BlockingCount != _lastBlocking)
                 {
                     _lastBlocking = FXEventManager.BlockingCount;
@@ -176,19 +213,19 @@ namespace Wendogo
         /// <summary>The status line and the board's timer say whose turn it is and how long is left.</summary>
         private void UpdateStatus(int seconds)
         {
-            string phase = $"{(_s.Phase == Phase.Night ? "Nuit" : "Jour")} {_s.Day}";
-            string label = "Temps restant : ";
+            string phase = Loc.T(_s.Phase == Phase.Night ? "ui.night_n" : "ui.day_n", _s.Day);
+            string label = Loc.T("ui.time_left");
             string status;
-            if (_s.Stage == Stage.Over) status = "Partie terminée";
+            if (_s.Stage == Stage.Over) status = Loc.T("status.over");
             else if (_s.Stage == Stage.Vote)
             {
-                status = $"Vote : {(_s.VoteKind == CardKind.GroupHeal ? "soin de groupe" : "attaque groupée")} · {seconds} s";
-                label = "Vote : ";
+                status = Loc.T(_s.VoteKind == CardKind.GroupHeal ? "status.vote_heal" : "status.vote_attack", seconds);
+                label = Loc.T("ui.vote_label");
             }
             else if (_s.Stage == Stage.Turn && _s.CurrentSeat >= 0)
             {
-                status = _s.IsMyTurn ? $"{phase} · À vous de jouer · {seconds} s" : $"{phase} · Tour de {Name(_s.CurrentSeat)} · {seconds} s";
-                if (!_s.IsMyTurn) label = $"Tour de {Name(_s.CurrentSeat)} : ";
+                status = _s.IsMyTurn ? Loc.T("status.your_turn", phase, seconds) : Loc.T("status.their_turn", phase, Name(_s.CurrentSeat), seconds);
+                if (!_s.IsMyTurn) label = Loc.T("ui.their_turn_label", Name(_s.CurrentSeat));
             }
             else status = phase;
             _feed.SetStatus(status, urgent: _s.Stage == Stage.Turn && _s.IsMyTurn && seconds <= 5);
@@ -252,18 +289,18 @@ namespace Wendogo
                 case EventType.CardPlayed when e.Card != CardKind.None:
                 {
                     var to = e.Target >= 0 && e.Target != e.Actor ? board.PanelAnchor(Slot(e.Target)) : null;
-                    string what = CardNames.Of(e.Card);
-                    string caption = e.Target >= 0 && e.Target != e.Actor
-                        ? $"{Name(e.Actor)} joue <color=#FFD54D>{what}</color> sur {(IsMe(e.Target) ? "vous" : Name(e.Target))}"
-                        : $"{Name(e.Actor)} joue <color=#FFD54D>{what}</color>";
+                    var what = CardNames.Of(e.Card);
+                    var caption = e.Target < 0 || e.Target == e.Actor ? Txt.Of("show.plays", N(e.Actor), what)
+                        : IsMe(e.Target) ? Txt.Of("show.plays_on_you", N(e.Actor), what)
+                        : Txt.Of("show.plays_on", N(e.Actor), what, N(e.Target));
                     return _feed.Showcase(hand.Data(e.Card)?.CardVisual, from, to, caption, hidden: false, pace);
                 }
                 case EventType.PlayerActed:
-                    return _feed.Showcase(null, from, null, $"{Name(e.Actor)} agit dans l'ombre…", hidden: true, pace * 1.3f);
+                    return _feed.Showcase(null, from, null, Txt.Of("show.acts_hidden", N(e.Actor)), hidden: true, pace * 1.3f);
                 case EventType.FaceDownPlaced:
-                    return _feed.Showcase(null, from, null, $"{Name(e.Actor)} pose une carte face cachée", hidden: true, pace * 1.2f);
+                    return _feed.Showcase(null, from, null, Txt.Of("show.facedown", N(e.Actor)), hidden: true, pace * 1.2f);
                 case EventType.CardDiscarded:
-                    return _feed.Showcase(null, from, null, $"{Name(e.Actor)} défausse une carte", hidden: true, pace * 1.6f);
+                    return _feed.Showcase(null, from, null, Txt.Of("show.discards", N(e.Actor)), hidden: true, pace * 1.6f);
                 default:
                     return UniTask.CompletedTask;
             }
@@ -362,7 +399,11 @@ namespace Wendogo
 
             bool needDraw = _s.IsMyTurn && _s.Me.Alive && _busy == 0 && _s.HandUids.Length < 5
                             && (_s.ActionPoints == 0 || _drawThenEnd) && _s.ActionDeck + _s.ResourceDeck > 0;
-            if (decksCanvas != null && decksCanvas.activeSelf != needDraw) decksCanvas.SetActive(needDraw);
+            if (decksCanvas != null && decksCanvas.activeSelf != needDraw)
+            {
+                if (needDraw) _feed?.CloseJournal(); // the draw panel is drawn over everything: it needs the player now
+                decksCanvas.SetActive(needDraw);
+            }
             _actions.Refresh();
         }
 
@@ -378,16 +419,16 @@ namespace Wendogo
         {
             var kind = card.Card != null ? card.Card.Kind : CardKind.None;
             int cost = CardRules.Cost(kind);
-            string wait = !_s.IsMyTurn ? "Pas votre tour" : !_s.Me.Alive ? "Vous êtes mort" : !CanAct ? "Patientez…" : null;
+            string wait = !_s.IsMyTurn ? Loc.T("sel.not_your_turn") : !_s.Me.Alive ? Loc.T("sel.dead") : !CanAct ? Loc.T("sel.wait") : null;
             var play = new CardActions.ButtonState
             {
                 Enabled = wait == null && _s.ActionPoints >= cost,
-                Detail = wait ?? (_s.ActionPoints < cost ? "Plus de points d'action" : cost == 0 ? "Gratuit" : $"{cost} point d'action"),
+                Detail = wait ?? (_s.ActionPoints < cost ? Loc.T("sel.no_ap") : cost == 0 ? Loc.T("sel.free") : Loc.T(cost == 1 ? "sel.cost_one" : "sel.cost_many", cost)),
             };
             var discard = new CardActions.ButtonState
             {
                 Enabled = wait == null && _s.DiscardsLeft > 0,
-                Detail = wait ?? (_s.DiscardsLeft > 0 ? $"{_s.DiscardsLeft} restante{(_s.DiscardsLeft > 1 ? "s" : "")}" : "Plus de défausse"),
+                Detail = wait ?? (_s.DiscardsLeft > 0 ? Loc.T(_s.DiscardsLeft > 1 ? "sel.discards_many" : "sel.discards_one", _s.DiscardsLeft) : Loc.T("sel.no_discard")),
             };
             return (play, discard);
         }
@@ -445,12 +486,12 @@ namespace Wendogo
                     int target = await PickTarget(LivingSeats(includeMe: false), TargetPrompt(kind));
                     if (target < 0) return null;
                     if (!CardRules.NeedsResourceTypeToo(kind)) return PlayArgs.At(target);
-                    var r = await PickResourceType($"Voler quelle ressource à {Name(target)} ?");
+                    var r = await PickResourceType(Txt.Of("pick.steal_which", N(target)));
                     return r == null ? null : PlayArgs.Steal(target, r.Value);
                 }
                 case CardInput.ResourceType:
                 {
-                    string prompt = kind == CardKind.AntiSabotage ? "Quelle ressource libérer du sabotage ?" : "Quelle ressource saboter ?";
+                    var prompt = Txt.Of(kind == CardKind.AntiSabotage ? "pick.unsabotage" : "pick.sabotage");
                     var r = await PickResourceType(prompt);
                     return r == null ? null : PlayArgs.Of(r.Value);
                 }
@@ -458,28 +499,23 @@ namespace Wendogo
                 {
                     int maxTotal = kind == CardKind.Decoy ? 2 : RitualGoal * 2;
                     var pick = await PickResources(me.Food, me.Wood, 1, maxTotal,
-                        kind == CardKind.Decoy ? "Leurre : ressources factices à ajouter au rituel" : "Offrande : ressources à donner au rituel");
+                        Txt.Of(kind == CardKind.Decoy ? "pick.decoy" : "pick.offering"));
                     return pick == null ? null : PlayArgs.Res(pick.Value.food, pick.Value.wood);
                 }
                 case CardInput.TwoResources:
                 {
-                    var pick = await PickResources(2, 2, 2, 2, "Prime de sang : 2 ressources gagnées si vous êtes attaqué");
+                    var pick = await PickResources(2, 2, 2, 2, Txt.Of("pick.bounty"));
                     return pick == null ? null : PlayArgs.Res(pick.Value.food, pick.Value.wood);
                 }
             }
             return null;
         }
 
-        private static string TargetPrompt(CardKind kind) => kind switch
+        private static Txt TargetPrompt(CardKind kind) => kind switch
         {
-            CardKind.Pillage => "Pillage : qui voler ?",
-            CardKind.Silence => "Silence : qui faire taire ?",
-            CardKind.Spy => "Coup d'œil : chez qui regarder ?",
-            CardKind.Sacrifice => "Sacrifice : qui protéger ?",
-            CardKind.DarkTrick => "Ruse obscure : quelles actions de nuit révéler ?",
-            CardKind.FightOrFlight => "Combat : qui attaquer ?",
-            CardKind.WendigoAttack => "Attaque : quelle victime ?",
-            _ => "Choisissez un joueur",
+            CardKind.Pillage or CardKind.Silence or CardKind.Spy or CardKind.Sacrifice or CardKind.DarkTrick
+                or CardKind.FightOrFlight or CardKind.WendigoAttack => Txt.Of("pick.target." + kind),
+            _ => Txt.Of("pick.target.default"),
         };
 
         public void OnWendigoAttackButton() => WendigoAction(CardKind.WendigoAttack).Forget();
@@ -507,7 +543,7 @@ namespace Wendogo
             {
                 // GDD p.14: the turn ends with a full hand; the player chooses where the missing cards come from.
                 _drawThenEnd = true;
-                Toast("Complétez votre main avant de finir le tour.");
+                Toast(Txt.Of("msg.fill_hand"));
                 UpdateInteractivity();
                 return;
             }
@@ -519,12 +555,12 @@ namespace Wendogo
             _voting = true;
             try
             {
-                string what = _s.VoteKind == CardKind.GroupHeal ? "Soin de groupe : qui soigner ?" : "Attaque groupée : qui attaquer ?";
+                var what = Txt.Of(_s.VoteKind == CardKind.GroupHeal ? "vote.heal_prompt" : "vote.attack_prompt");
                 int target = await PickTarget(LivingSeats(includeMe: true), what, cancellable: false);
                 if (target >= 0 && _s.Stage == Stage.Vote)
                 {
                     MatchNetwork.Instance.RequestVote(target);
-                    Toast($"Vote envoyé contre {Name(target)}.");
+                    Toast(Txt.Of("vote.sent", N(target)));
                 }
             }
             finally
@@ -555,11 +591,11 @@ namespace Wendogo
         private void EndPicker()
         {
             _busy = Math.Max(0, _busy - 1);
-            _prompt = null;
+            _prompt = default;
             UpdateInteractivity();
         }
 
-        private async UniTask<int> PickTarget(List<int> seats, string prompt, bool cancellable = true)
+        private async UniTask<int> PickTarget(List<int> seats, Txt prompt, bool cancellable = true)
         {
             if (seats.Count == 0) return -1;
             var token = BeginPicker();
@@ -577,6 +613,7 @@ namespace Wendogo
                     targetButtons[i].gameObject.SetActive(used);
                     if (used) FillTargetButton(targetButtons[i], seats[i]);
                 }
+                _feed?.CloseJournal();
                 targetCanvas.SetActive(true);
                 ShowPickerPrompt(targetCanvas);
                 return await tcs.Task;
@@ -619,14 +656,14 @@ namespace Wendogo
                 for (int i = 0; i < passives.childCount; i++) passives.GetChild(i).gameObject.SetActive(i < view.FaceDown);
         }
 
-        private async UniTask<Resource?> PickResourceType(string prompt)
+        private async UniTask<Resource?> PickResourceType(Txt prompt)
         {
-            var pick = await PickResources(1, 1, 1, 1, prompt + " (viande ou bois)");
+            var pick = await PickResources(1, 1, 1, 1, Txt.Of("pick.resource_type", prompt));
             if (pick == null) return null;
             return pick.Value.food > 0 ? Resource.Food : Resource.Wood;
         }
 
-        private async UniTask<(int food, int wood)?> PickResources(int maxFood, int maxWood, int minTotal, int maxTotal, string prompt)
+        private async UniTask<(int food, int wood)?> PickResources(int maxFood, int maxWood, int minTotal, int maxTotal, Txt prompt)
         {
             if (maxFood + maxWood < minTotal)
             {
@@ -649,6 +686,7 @@ namespace Wendogo
             try
             {
                 _prompt = prompt;
+                _feed?.CloseJournal();
                 canvas.SetActive(true);
                 ShowPickerPrompt(canvas);
                 _resources.Open(maxFood, maxWood, minTotal, maxTotal);
@@ -693,7 +731,7 @@ namespace Wendogo
                 rt.offsetMin = rt.offsetMax = Vector2.zero;
             }
             label.transform.SetAsLastSibling();
-            label.text = _prompt;
+            label.text = _prompt.ToString();
             _pickerPrompt = label;
         }
 
@@ -719,7 +757,11 @@ namespace Wendogo
         private int SlotOfSeat(int seat) => _s == null ? 0 : (seat - _s.Seat + _s.Players.Length) % _s.Players.Length;
         private int SeatOfSlot(int slot) => (_s.Seat + slot) % _s.Players.Length;
         private bool IsMe(int seat) => _s != null && seat == _s.Seat;
-        private string Name(int seat) => seat >= 0 && seat < _names.Length ? _names[seat] : $"Joueur {seat + 1}";
+        /// <summary>A player's name: the one they typed, or "Player N" in the local language.</summary>
+        private Txt N(int seat) => seat >= 0 && seat < _names.Length && !string.IsNullOrWhiteSpace(_names[seat])
+            ? Txt.Literal(_names[seat]) : Txt.Of("ui.player_n", seat + 1);
+
+        private string Name(int seat) => N(seat).ToString();
 
         private List<int> LivingSeats(bool includeMe) =>
             Enumerable.Range(0, _s.Players.Length).Where(i => _s.Players[i].Alive && (includeMe || i != _s.Seat)).ToList();
@@ -739,8 +781,19 @@ namespace Wendogo
             });
         }
 
-        /// <summary>Picks the right sentence for "you" or for another player.</summary>
-        private string Who(int seat, string you, string other) => IsMe(seat) ? you : string.Format(other, Name(seat));
+        /// <summary>
+        /// Picks the sentence for "you" or for another player. Both keys get the player's name as {0}, then
+        /// <paramref name="args"/> as {1}, {2}...
+        /// </summary>
+        private Txt Who(int seat, string youKey, string otherKey, params object[] args)
+        {
+            var all = new object[args.Length + 1];
+            all[0] = N(seat);
+            Array.Copy(args, 0, all, 1, args.Length);
+            return Txt.Of(IsMe(seat) ? youKey : otherKey, all);
+        }
+
+        private static Txt Res(Resource r, int n = 1) => CardNames.Of(r, n);
 
         private void Handle(NetEvent e, NetSnapshot before)
         {
@@ -749,16 +802,14 @@ namespace Wendogo
             {
                 case EventType.RoleAssigned:
                     var role = (Role)e.A;
-                    Reveal(role == Role.Wendigo ? "Vous êtes le Wendigo" : "Vous êtes un Survivant", null,
-                        role == Role.Wendigo
-                            ? "Tuez les survivants ou empêchez le rituel pendant 6 jours et 6 nuits. Attaquez la nuit."
-                            : "Complétez le rituel (6 viandes + 6 bois) ou démasquez et tuez le Wendigo.");
+                    Reveal(Loc.T(role == Role.Wendigo ? "role.wendigo" : "role.survivor"), null,
+                        Loc.T(role == Role.Wendigo ? "role.wendigo_goal" : "role.survivor_goal"));
                     break;
                 case EventType.PhaseStarted:
                     bool night = (Phase)e.A == Phase.Night;
                     FX(night ? FXEventType.OnTransitionToNight : FXEventType.OnTransitionToDay);
-                    _feed.Header(night ? $"Nuit {e.B}" : $"Jour {e.B}");
-                    _feed.Toast(night ? $"La nuit {e.B} tombe. Vos actions resteront secrètes jusqu'à l'aube." : $"Jour {e.B}", 3f, journal: false);
+                    _feed.Header(Txt.Of(night ? "ui.night_n" : "ui.day_n", e.B));
+                    _feed.Toast(Txt.Of(night ? "msg.night_falls" : "ui.day_n", e.B), 3f, journal: false);
                     break;
                 case EventType.TurnStarted:
                     FX(FXEventType.OnPlayerTurn, e.Actor);
@@ -768,15 +819,15 @@ namespace Wendogo
                 case EventType.CardPlayed:
                     Feedback.Acted(Slot(e.Actor));
                     if (IsMe(e.Actor))
-                        _feed.Log(e.Card == CardKind.WendigoAttack ? $"Vous attaquez {Name(e.Target)}."
-                            : e.Target >= 0 ? $"Vous jouez {CardNames.Of(e.Card)} sur {Name(e.Target)}." : $"Vous jouez {CardNames.Of(e.Card)}.");
+                        _feed.Log(e.Card == CardKind.WendigoAttack ? Txt.Of("log.you_attack", N(e.Target))
+                            : e.Target >= 0 ? Txt.Of("log.you_play_on", CardNames.Of(e.Card), N(e.Target)) : Txt.Of("log.you_play", CardNames.Of(e.Card)));
                     break;
                 case EventType.PlayerActed:
                     Feedback.Acted(Slot(e.Actor));
                     break;
                 case EventType.FaceDownPlaced:
                     Feedback.Acted(Slot(e.Actor));
-                    if (IsMe(e.Actor)) Toast($"{CardNames.Of(e.Card)} posée face cachée.");
+                    if (IsMe(e.Actor)) Toast(Txt.Of("msg.facedown_placed", CardNames.Of(e.Card)));
                     break;
                 case EventType.CardDiscarded:
                     if (!IsMe(e.Actor)) Feedback.Acted(Slot(e.Actor));
@@ -784,11 +835,11 @@ namespace Wendogo
                 case EventType.Harvested:
                     if (IsMe(e.Target)) FX(e.Resource == Resource.Food ? FXEventType.OnFarmFood : FXEventType.OnFarmWood, e.Target);
                     Feedback.Resource(Slot(e.Target), e.Resource, e.A);
-                    Toast(Who(e.Target, $"+{e.A} {CardNames.Of(e.Resource, e.A)}", $"{{0}} récolte {e.A} {CardNames.Of(e.Resource, e.A)}"));
+                    Toast(Who(e.Target, "msg.harvest.you", "msg.harvest.other", e.A, Res(e.Resource, e.A)));
                     break;
                 case EventType.HarvestBlocked:
-                    Feedback.Word(Slot(e.Target), "Saboté !", bad: true);
-                    Toast(Who(e.Target, $"Récolte de {CardNames.Of(e.Resource)} sabotée !", $"La récolte de {{0}} est sabotée !"));
+                    Feedback.Word(Slot(e.Target), Loc.T("word.sabotaged"), bad: true);
+                    Toast(Who(e.Target, "msg.harvest_blocked.you", "msg.harvest_blocked.other", Res(e.Resource)));
                     break;
                 case EventType.RitualAdded:
                     if (e.Actor >= 0)
@@ -796,116 +847,114 @@ namespace Wendogo
                         FX(e.Resource == Resource.Food ? FXEventType.OnBuildRitualFood : FXEventType.OnBuildRitualWood, e.Actor);
                         Feedback.Resource(Slot(e.Actor), e.Resource, -e.A);
                     }
-                    Toast(e.Actor < 0 ? $"Cette nuit, {e.A} {CardNames.Of(e.Resource, e.A)} ont rejoint le rituel."
-                        : Who(e.Actor, $"Vous offrez {e.A} {CardNames.Of(e.Resource, e.A)} au rituel", $"{{0}} offre {e.A} {CardNames.Of(e.Resource, e.A)} au rituel"));
+                    Toast(e.Actor < 0 ? Txt.Of("msg.ritual_night", e.A, Res(e.Resource, e.A))
+                        : Who(e.Actor, "msg.offer.you", "msg.offer.other", e.A, Res(e.Resource, e.A)));
                     break;
                 case EventType.RitualFakesRevealed:
                     FX(FXEventType.OnRitualFakeComplete);
-                    Toast($"Le rituel était truqué ! {e.A + e.B} ressource(s) du Leurre disparaissent.", 4f);
+                    Toast(Txt.Of("msg.fakes_revealed", e.A + e.B), 4f);
                     break;
                 case EventType.Stolen:
                     if (IsMe(e.Target)) FX(e.Resource == Resource.Food ? FXEventType.OnStolenFood : FXEventType.OnStolenWood, e.Target);
                     else if (IsMe(e.Actor)) FX(e.Resource == Resource.Food ? FXEventType.OnStealFood : FXEventType.OnStealWood, e.Target);
                     Feedback.Resource(Slot(e.Target), e.Resource, -1);
                     if (e.Actor >= 0) Feedback.Resource(Slot(e.Actor), e.Resource, 1);
-                    Toast(e.Actor < 0 ? Who(e.Target, $"On vous a volé 1 {CardNames.Of(e.Resource)} cette nuit !", $"Quelqu'un a volé 1 {CardNames.Of(e.Resource)} à {{0}} cette nuit")
-                        : $"{Name(e.Actor)} vole 1 {CardNames.Of(e.Resource)} à {Name(e.Target)}");
+                    Toast(e.Actor < 0 ? Who(e.Target, "msg.stolen_night.you", "msg.stolen_night.other", Res(e.Resource))
+                        : Txt.Of("msg.stole", N(e.Actor), N(e.Target), Res(e.Resource)));
                     break;
                 case EventType.StealBlocked:
-                    Feedback.Word(Slot(e.Target), "Anti-vol !");
-                    Toast(Who(e.Target, "Votre Anti-vol a bloqué un vol !", "L'Anti-vol de {0} bloque un vol !"));
+                    Feedback.Word(Slot(e.Target), Loc.T("word.antitheft"));
+                    Toast(Who(e.Target, "msg.steal_blocked.you", "msg.steal_blocked.other"));
                     break;
                 case EventType.StealFailed:
-                    Toast($"{Name(e.Target)} n'a pas de {CardNames.Of(e.Resource)} : vol raté.");
+                    Toast(Txt.Of("msg.steal_failed", N(e.Target), Res(e.Resource)));
                     break;
                 case EventType.Damaged:
                     Feedback.Hp(Slot(e.Target), -e.A);
-                    Toast(Who(e.Target, $"Vous perdez {e.A} PV !", $"{{0}} perd {e.A} PV"), 3f);
+                    Toast(Who(e.Target, "msg.damaged.you", "msg.damaged.other", e.A), 3f);
                     break;
                 case EventType.Healed:
                     if (IsMe(e.Target)) FX(FXEventType.OnHealVFX, e.Target);
                     Feedback.Hp(Slot(e.Target), e.A);
-                    Toast(Who(e.Target, $"Vous regagnez {e.A} PV", $"{{0}} regagne {e.A} PV"));
+                    Toast(Who(e.Target, "msg.healed.you", "msg.healed.other", e.A));
                     break;
                 case EventType.Dodged:
-                    Feedback.Word(Slot(e.Target), "Esquive !");
-                    Toast(Who(e.Target, "Vous fuyez : l'attaque vous rate !", "{0} fuit : l'attaque le rate !"));
+                    Feedback.Word(Slot(e.Target), Loc.T("word.dodge"));
+                    Toast(Who(e.Target, "msg.dodged.you", "msg.dodged.other"));
                     break;
                 case EventType.TrapTriggered:
-                    Feedback.Word(Slot(e.Target), "Piège !");
-                    Toast(Who(e.Target, "Votre Piège réduit les dégâts !", "Un Piège protège {0} !"));
+                    Feedback.Word(Slot(e.Target), Loc.T("word.trap"));
+                    Toast(Who(e.Target, "msg.trap.you", "msg.trap.other"));
                     break;
                 case EventType.BountyTriggered:
                     Feedback.Resource(Slot(e.Target), Resource.Food, e.A);
                     Feedback.Resource(Slot(e.Target), Resource.Wood, e.B);
-                    Toast(Who(e.Target, $"Prime de sang : +{e.A} viande, +{e.B} bois (et +1 dégât)", "La Prime de sang de {0} se déclenche"));
+                    Toast(Who(e.Target, "msg.bounty.you", "msg.bounty.other", e.A, e.B));
                     break;
                 case EventType.SacrificeTriggered:
-                    Feedback.Word(Slot(e.Actor), "Sacrifice !", bad: true);
-                    Toast($"{Name(e.Actor)} se sacrifie pour {Name(e.Target)} !", 3f);
+                    Feedback.Word(Slot(e.Actor), Loc.T("word.sacrifice"), bad: true);
+                    Toast(Txt.Of("msg.sacrifice", N(e.Actor), N(e.Target)), 3f);
                     break;
                 case EventType.BrawlTriggered:
-                    Feedback.Word(Slot(e.Actor), "Bagarre +1");
-                    Toast(Who(e.Actor, "Bagarre : +1 dégât !", "Bagarre : {0} frappe plus fort !"));
+                    Feedback.Word(Slot(e.Actor), Loc.T("word.brawl"));
+                    Toast(Who(e.Actor, "msg.brawl.you", "msg.brawl.other"));
                     break;
                 case EventType.Died:
                     FX(IsMe(e.Target) ? FXEventType.OnPlayerDeath : FXEventType.OnOtherPlayerDeath, e.Target);
-                    Toast(Who(e.Target, "Vous êtes mort.", "{0} est mort") + ((Role)e.A == Role.Wendigo ? " C'était le Wendigo !" : " C'était un survivant."), 4f);
+                    Toast(Who(e.Target, "msg.died.you", "msg.died.other", Txt.Of((Role)e.A == Role.Wendigo ? "msg.was_wendigo" : "msg.was_survivor")), 4f);
                     break;
                 case EventType.Ate:
                     Feedback.Resource(Slot(e.Target), Resource.Food, -1);
-                    if (IsMe(e.Target)) { FX(FXEventType.OnEatFood, e.Target); Toast("Vous mangez 1 viande."); }
+                    if (IsMe(e.Target)) { FX(FXEventType.OnEatFood, e.Target); Toast(Txt.Of("msg.ate")); }
                     break;
                 case EventType.Starved:
-                    Feedback.Word(Slot(e.Target), "Affamé", bad: true);
-                    Toast(Who(e.Target, "Rien à manger : vous perdez 1 PV.", "{0} n'a rien à manger"));
+                    Feedback.Word(Slot(e.Target), Loc.T("word.starved"), bad: true);
+                    Toast(Who(e.Target, "msg.starved.you", "msg.starved.other"));
                     break;
                 case EventType.Sabotaged:
-                    Toast($"Sabotage ! Personne ne peut récolter de {CardNames.Of(e.Resource)} pendant une nuit et un jour.", 4f);
+                    Toast(Txt.Of(e.Resource == Resource.Food ? "msg.sabotaged.food" : "msg.sabotaged.wood"), 4f);
                     break;
                 case EventType.SabotageCleared:
-                    Toast($"Le sabotage du {CardNames.Of(e.Resource)} est levé.");
+                    Toast(Txt.Of(e.Resource == Resource.Food ? "msg.sabotage_cleared.food" : "msg.sabotage_cleared.wood"));
                     break;
                 case EventType.TrapsDestroyed:
-                    Toast($"Tous les pièges sont détruits ({e.A}).");
+                    Toast(Txt.Of("msg.traps_destroyed", e.A));
                     break;
                 case EventType.FaceDownExpired:
-                    Toast($"{CardNames.Of(e.Card)} a expiré.");
+                    Toast(Txt.Of("msg.expired", CardNames.Of(e.Card)));
                     break;
                 case EventType.Silenced:
-                    Feedback.Word(Slot(e.Target), "Silence", bad: true);
-                    Toast(Who(e.Target, "Vous êtes réduit au silence pour une journée.", "{0} est réduit au silence pour une journée."), 3f);
+                    Feedback.Word(Slot(e.Target), Loc.T("word.silence"), bad: true);
+                    Toast(Who(e.Target, "msg.silenced.you", "msg.silenced.other"), 3f);
                     break;
                 case EventType.MotivationGained:
-                    Feedback.Word(Slot(e.Actor), "+1 PA");
-                    Toast(Who(e.Actor, "Motivation : +1 point d'action", "{0} gagne 1 point d'action"));
+                    Feedback.Word(Slot(e.Actor), Loc.T("word.plus_ap"));
+                    Toast(Who(e.Actor, "msg.motivation.you", "msg.motivation.other"));
                     break;
                 case EventType.VoteStarted:
-                    Toast(e.Actor < 0
-                        ? "Le village se réunit : vote d'attaque groupée !"
-                        : $"{Name(e.Actor)} lance un vote : {CardNames.Of(e.Card)}", 3f);
+                    Toast(e.Actor < 0 ? Txt.Of("msg.vote_village") : Txt.Of("msg.vote_started", N(e.Actor), CardNames.Of(e.Card)), 3f);
                     break;
                 case EventType.VoteCast:
                     Feedback.Acted(Slot(e.Actor));
                     break;
                 case EventType.VoteResolved:
-                    if (e.Target >= 0) Feedback.Word(Slot(e.Target), "Désigné !", bad: e.Card == CardKind.GroupAttack);
-                    Toast(e.Target < 0 ? "Égalité : le vote n'a aucun effet." : $"Le vote désigne {Name(e.Target)}.", 3f);
+                    if (e.Target >= 0) Feedback.Word(Slot(e.Target), Loc.T("word.designated"), bad: e.Card == CardKind.GroupAttack);
+                    Toast(e.Target < 0 ? Txt.Of("msg.vote_tie") : Txt.Of("msg.vote_result", N(e.Target)), 3f);
                     break;
                 case EventType.DivinationReveal:
-                    AddReveal($"Divination de {Name(e.Actor)}", Name(e.Target), e.Cards);
+                    AddReveal(Loc.T("reveal.divination", Name(e.Actor)), Name(e.Target), e.Cards);
                     break;
                 case EventType.SpyReveal:
-                    AddReveal("Coup d'œil", $"Carte face cachée de {Name(e.Target)}",
+                    AddReveal(CardNames.Of(CardKind.Spy).ToString(), Loc.T("reveal.spy_label", Name(e.Target)),
                         e.Card == CardKind.None ? Array.Empty<byte>() : new[] { (byte)e.Card },
-                        e.Card == CardKind.None ? "Aucune carte face cachée." : null);
+                        e.Card == CardKind.None ? Loc.T("reveal.spy_empty") : null);
                     break;
                 case EventType.NightActionsReveal:
-                    AddReveal("Ruse obscure", $"Actions de {Name(e.Target)} la nuit dernière", e.Cards,
-                        e.Cards.Length == 0 ? "Aucune action." : null);
+                    AddReveal(CardNames.Of(CardKind.DarkTrick).ToString(), Loc.T("reveal.darktrick_label", Name(e.Target)), e.Cards,
+                        e.Cards.Length == 0 ? Loc.T("reveal.darktrick_empty") : null);
                     break;
                 case EventType.DecoyUsed:
-                    Toast($"Leurre : {e.A + e.B} fausse(s) ressource(s) ajoutée(s) au rituel.");
+                    Toast(Txt.Of("msg.decoy_used", e.A + e.B));
                     break;
                 case EventType.GameOver:
                     break;
@@ -923,22 +972,22 @@ namespace Wendogo
             foreach (var t in wendigoNameTexts) if (t != null) t.text = Name(_s.WendigoSeat);
             FX(iAmWendigo ? (survivorsWon ? FXEventType.OnWendogoLose : FXEventType.OnWendogoWin)
                           : (survivorsWon ? FXEventType.OnPlayerWin : FXEventType.OnPlayerLose), _s.Seat);
-            string why = _s.EndReason switch
+            var why = _s.EndReason switch
             {
-                EndReason.RitualCompleted => "Le rituel est accompli.",
-                EndReason.WendigoKilled => "Le Wendigo est mort.",
-                EndReason.SurvivorsKilled => "Tous les survivants sont morts.",
-                EndReason.TimeOut => "Le Wendigo a survécu 6 jours et 6 nuits.",
-                _ => "",
+                EndReason.RitualCompleted => Txt.Of("end.ritual"),
+                EndReason.WendigoKilled => Txt.Of("end.wendigo_killed"),
+                EndReason.SurvivorsKilled => Txt.Of("end.survivors_killed"),
+                EndReason.TimeOut => Txt.Of("end.timeout"),
+                _ => Txt.Literal(""),
             };
-            Toast($"{why} Le Wendigo était {Name(_s.WendigoSeat)}.", 15f);
+            Toast(Txt.Of("msg.game_over", why, N(_s.WendigoSeat)), 15f);
         }
 
         #endregion
 
         #region Toasts and reveals
 
-        public void Toast(string text, float seconds = 2.5f)
+        public void Toast(Txt text, float seconds = 2.5f)
         {
             Debug.Log("[Game] " + text);
             _feed?.Toast(text, seconds);
@@ -970,19 +1019,28 @@ namespace Wendogo
                 foreach (var (label, cards) in rows)
                 {
                     MakeText(_revealRows, label, 30, 900, 50);
-                    var row = new GameObject("Cards", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+                    if (cards.Length == 0) continue;
+                    // Cards side by side, centred; smaller when many rows must fit on the screen.
+                    float cardHeight = rows.Count >= 3 ? 250 : 300;
+                    var row = new GameObject("Cards", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
                     row.transform.SetParent(_revealRows, false);
                     var layout = row.GetComponent<HorizontalLayoutGroup>();
-                    layout.spacing = 20;
+                    layout.spacing = 24;
                     layout.childAlignment = TextAnchor.MiddleCenter;
-                    layout.childControlWidth = layout.childControlHeight = false;
-                    ((RectTransform)row.transform).sizeDelta = new Vector2(900, 280);
+                    layout.childControlWidth = layout.childControlHeight = true;
+                    layout.childForceExpandWidth = layout.childForceExpandHeight = false;
+                    var rowSize = row.GetComponent<LayoutElement>();
+                    rowSize.preferredWidth = 1000;
+                    rowSize.preferredHeight = cardHeight;
                     foreach (var kind in cards)
                     {
-                        var img = new GameObject(kind.ToString(), typeof(RectTransform), typeof(RawImage));
+                        var img = new GameObject(kind.ToString(), typeof(RectTransform), typeof(RawImage), typeof(LayoutElement));
                         img.transform.SetParent(row.transform, false);
-                        ((RectTransform)img.transform).sizeDelta = new Vector2(190, 270);
-                        img.GetComponent<RawImage>().texture = hand.Data(kind)?.CardVisual;
+                        var size = img.GetComponent<LayoutElement>();
+                        size.preferredWidth = cardHeight * 0.7f;
+                        size.preferredHeight = cardHeight;
+                        var data = hand.Data(kind);
+                        img.GetComponent<RawImage>().texture = data != null ? data.CardVisual : null;
                     }
                 }
             _revealPanel.SetActive(true);
@@ -1006,6 +1064,7 @@ namespace Wendogo
             var parent = overlayParent != null ? overlayParent : board.transform.root;
             _revealPanel = new GameObject("RevealPanel", typeof(RectTransform), typeof(Image), typeof(Button), typeof(CanvasGroup), typeof(VerticalLayoutGroup));
             _revealPanel.transform.SetParent(parent, false);
+            AboveCharacters(_revealPanel.transform, RevealOrder);
             var rt = (RectTransform)_revealPanel.transform;
             rt.anchorMin = Vector2.zero;
             rt.anchorMax = Vector2.one;
@@ -1016,27 +1075,32 @@ namespace Wendogo
             var layout = _revealPanel.GetComponent<VerticalLayoutGroup>();
             layout.childAlignment = TextAnchor.MiddleCenter;
             layout.spacing = 16;
-            layout.childControlWidth = layout.childControlHeight = false;
+            layout.childControlWidth = layout.childControlHeight = true;
             layout.childForceExpandWidth = layout.childForceExpandHeight = false;
             _revealTitle = MakeText(_revealPanel.transform, "", 52, 1000, 80);
-            var rows = new GameObject("Rows", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
+            // Every child states its size (LayoutElement) and the groups place them: nothing overlaps.
+            var rows = new GameObject("Rows", typeof(RectTransform), typeof(VerticalLayoutGroup));
             rows.transform.SetParent(_revealPanel.transform, false);
             var rowsLayout = rows.GetComponent<VerticalLayoutGroup>();
             rowsLayout.childAlignment = TextAnchor.MiddleCenter;
-            rowsLayout.spacing = 8;
-            rowsLayout.childControlWidth = rowsLayout.childControlHeight = false;
-            rows.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            ((RectTransform)rows.transform).sizeDelta = new Vector2(1000, 0);
+            rowsLayout.spacing = 10;
+            rowsLayout.childControlWidth = rowsLayout.childControlHeight = true;
+            rowsLayout.childForceExpandWidth = rowsLayout.childForceExpandHeight = false;
             _revealRows = rows.transform;
-            MakeText(_revealPanel.transform, "(toucher pour fermer)", 24, 600, 40).color = new Color(1, 1, 1, 0.6f);
+            var hint = MakeText(_revealPanel.transform, "", 24, 600, 40);
+            hint.color = new Color(1, 1, 1, 0.6f);
+            hint.gameObject.AddComponent<LocalizedText>().Set(Loc.UI, "ui.tap_to_close");
             _revealPanel.SetActive(false);
         }
 
         private TMP_Text MakeText(Transform parent, string text, float size, float width, float height)
         {
-            var go = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
+            var go = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI), typeof(LayoutElement));
             go.transform.SetParent(parent, false);
             ((RectTransform)go.transform).sizeDelta = new Vector2(width, height);
+            var element = go.GetComponent<LayoutElement>();
+            element.preferredWidth = width;
+            element.preferredHeight = height;
             var tmp = go.GetComponent<TextMeshProUGUI>();
             if (popupText != null) tmp.font = popupText.font;
             tmp.text = text;

@@ -1,0 +1,51 @@
+key	fr	en	comment
+card.GroupAttack	Attaque groupée	Group Attack	card name
+card.GroupAttack.effect	Déclenche un vote d'1 minute. Le joueur qui reçoit le plus de voix perd 2 PV. Jouée la nuit, le vote a lieu au début du jour suivant.	Starts a 1-minute vote. The player with the most votes loses 2 HP. Played at night, the vote happens at the start of the next day.	card rules
+card.GroupHeal	Soin de groupe	Group Heal	card name
+card.GroupHeal.effect	Déclenche un vote d'1 minute. Le joueur désigné par la majorité gagne 2 PV. Jouée la nuit, le vote a lieu au début du jour suivant.	Starts a 1-minute vote. The player chosen by the majority gains 2 HP. Played at night, the vote happens at the start of the next day.	card rules
+card.Divination	Divination	Divination	card name
+card.Divination.effect	Les autres joueurs révèlent à tous 2 cartes de leur main, au hasard. Jouée la nuit, la révélation a lieu au début du jour suivant.	The other players reveal 2 random cards from their hand to everyone. Played at night, the reveal happens at the start of the next day.	card rules
+card.Pillage	Pillage	Pillage	card name
+card.Pillage.effect	Choisissez un adversaire et volez-lui une ressource de votre choix. La nuit, le vol reste anonyme.	Choose an opponent and steal one resource of your choice from them. At night, the theft stays anonymous.	card rules
+card.Silence	Silence	Silence	card name
+card.Silence.effect	Le joueur ciblé ne peut ni parler ni voter pendant une journée. Jouée la nuit, l'effet commence le jour suivant.	The target can neither talk nor vote for a day. Played at night, it starts the next day.	card rules
+card.Spy	Coup d'œil	Peek	card name
+card.Spy.effect	Regardez secrètement une carte face cachée d'un autre joueur.	Secretly look at one face-down card of another player.	card rules
+card.FightOrFlight	Fuite ou combat	Fight or Flight	card name
+card.FightOrFlight.effect	Wendigo : infligez 1 dégât à un joueur ciblé.\nSurvivant : vous ignorez les dégâts reçus ce tour.	Wendigo: deal 1 damage to a target player.\nSurvivor: ignore any damage you take this turn.	card rules
+card.Offering	Offrande	Offering	card name
+card.Offering.effect	Choisissez des ressources de votre réserve et ajoutez-les au rituel central (6 viandes et 6 bois).	Choose resources from your stock and add them to the central ritual (6 meat and 6 wood).	card rules
+card.Motivation	Motivation	Motivation	card name
+card.Motivation.effect	Gagnez +1 PA. Cette carte ne coûte aucun PA.	Gain +1 AP. This card costs no AP.	card rules
+card.DarkTrick	Ruse obscure	Dark Trick	card name
+card.DarkTrick.effect	Survivant : découvrez seul les actions de la nuit dernière d'un joueur.\nWendigo : sabotez une ressource, personne ne peut la récolter pendant une nuit et un jour.	Survivor: secretly see a player's actions from last night.\nWendigo: sabotage a resource; nobody can harvest it for a night and a day.	card rules
+card.AntiSabotage	Anti-sabotage	Anti-Sabotage	card name
+card.AntiSabotage.effect	Supprimez le sabotage d'un type de ressource de votre choix.	Remove the sabotage from a resource type of your choice.	card rules
+card.TrapDestruction	Piège détruit	Trap Breaker	card name
+card.TrapDestruction.effect	Détruit toutes les cartes Piège en jeu, y compris les vôtres.	Destroys every Trap card in play, yours included.	card rules
+card.BloodBounty	Prime de sang	Blood Bounty	card name
+card.BloodBounty.effect	Face cachée. Si vous êtes attaqué : +1 dégât, mais vous gagnez 2 ressources de votre choix (pile commune). La carte est ensuite détruite.	Face down. If you are attacked: +1 damage, but you gain 2 resources of your choice (common pile). The card is then destroyed.	card rules
+card.Sacrifice	Sacrifice	Sacrifice	card name
+card.Sacrifice.effect	Face cachée. Désignez un joueur à protéger : s'il est attaqué, vous recevez les dégâts à sa place. La carte est ensuite détruite.	Face down. Choose a player to protect: if they are attacked, you take the damage instead. The card is then destroyed.	card rules
+card.Trap	Piège	Trap	card name
+card.Trap.effect	Face cachée. Réduit de 1 PV les dégâts reçus lors d'une attaque. La carte est détruite après activation.	Face down. Reduces the damage you take from an attack by 1 HP. The card is destroyed once triggered.	card rules
+card.AntiTheft	Anti-vol	Anti-Theft	card name
+card.AntiTheft.effect	Face cachée. Si un joueur tente de vous voler une ressource, la tentative échoue. La carte est ensuite détruite.	Face down. If a player tries to steal a resource from you, the attempt fails. The card is then destroyed.	card rules
+card.DoubleRation	Double ration	Double Ration	card name
+card.DoubleRation.effect	Face cachée. À chaque récolte de viande, gagnez +1 viande. La carte est détruite après 2 tours.	Face down. Each time you harvest meat, gain +1 meat. The card is destroyed after 2 turns.	card rules
+card.BonusWood	Bois bonus	Bonus Wood	card name
+card.BonusWood.effect	Face cachée. À chaque récolte de bois, gagnez +1 bois. La carte est détruite après 2 tours.	Face down. Each time you harvest wood, gain +1 wood. The card is destroyed after 2 turns.	card rules
+card.Brawl	Bagarre	Brawl	card name
+card.Brawl.effect	Face cachée. Lors de votre prochaine attaque (groupée ou du Wendigo), infligez +1 dégât. La carte est détruite après sa première utilisation.	Face down. On your next attack (group or Wendigo), deal +1 damage. The card is destroyed after its first use.	card rules
+card.Wood1	1 bois	1 Wood	card name
+card.Wood1.effect	Récolte 1 unité de bois.	Harvest 1 wood.	card rules
+card.Wood2	2 bois	2 Wood	card name
+card.Wood2.effect	Récolte 2 unités de bois.	Harvest 2 wood.	card rules
+card.Food1	1 viande	1 Meat	card name
+card.Food1.effect	Récolte 1 unité de viande.	Harvest 1 meat.	card rules
+card.Food2	2 viandes	2 Meat	card name
+card.Food2.effect	Récolte 2 unités de viande.	Harvest 2 meat.	card rules
+card.WendigoAttack	Attaque du Wendigo	Wendigo Attack	card name
+card.WendigoAttack.effect	Wendigo, la nuit, une fois par nuit : infligez 1 dégât au joueur de votre choix (vous compris).	Wendigo, at night, once per night: deal 1 damage to the player of your choice (yourself included).	card rules
+card.Decoy	Leurre	Decoy	card name
+card.Decoy.effect	Wendigo, avec exactement 2 ressources : placez 1 ou 2 fausses ressources dans le rituel. Elles ne sont révélées que quand le rituel semble complet.	Wendigo, holding exactly 2 resources: put 1 or 2 fake resources in the ritual. They are only revealed when the ritual looks complete.	card rules

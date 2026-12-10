@@ -1,0 +1,662 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19402, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Subtitles_en
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.ResourceTable
+  m_LocaleCode: en
+  m_SharedData: {fileID: 11400000, guid: e81004656efddb744ac123f97df1a316, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_Entries:
+  - rid: 5749675292040102836
+  - rid: 5749675292040102838
+  - rid: 5749675292040102840
+  - rid: 5749675292040102842
+  - rid: 5749675292040102844
+  - rid: 5749675292040102846
+  - rid: 5749675292040102848
+  - rid: 5749675292040102850
+  - rid: 5749675292040102852
+  - rid: 5749675292040102854
+  - rid: 5749675292040102856
+  - rid: 5749675292040102858
+  - rid: 5749675292040102860
+  - rid: 5749675292040102862
+  - rid: 5749675292040102864
+  - rid: 5749675292040102866
+  - rid: 5749675292040102868
+  - rid: 5749675292040102870
+  - rid: 5749675292040102872
+  - rid: 5749675292040102874
+  - rid: 5749675292040102876
+  - rid: 5749675292040102878
+  - rid: 5749675292040102880
+  - rid: 5749675292040102882
+  - rid: 5749675292040102884
+  - rid: 5749675292040102886
+  - rid: 5749675292040102888
+  - rid: 5749675292040102890
+  - rid: 5749675292040102892
+  - rid: 5749675292040102894
+  - rid: 5749675292040102896
+  - rid: 5749675292040102898
+  - rid: 5749675292040102900
+  - rid: 5749675292040102902
+  - rid: 5749675292040102904
+  - rid: 5749675292040102906
+  - rid: 5749675292040102908
+  - rid: 5749675292040102910
+  - rid: 5749675297204076544
+  - rid: 5749675297204076546
+  - rid: 5749675297204076548
+  - rid: 5749675297204076550
+  - rid: 5749675297204076552
+  - rid: 5749675297204076554
+  - rid: 5749675297204076556
+  - rid: 5749675297204076558
+  - rid: 5749675297204076560
+  - rid: 5749675297204076562
+  - rid: 5749675297204076564
+  - rid: 5749675297204076566
+  - rid: 5749675297204076568
+  - rid: 5749675297204076570
+  - rid: 5749675297204076572
+  - rid: 5749675297204076574
+  - rid: 5749675297204076576
+  - rid: 5749675297204076578
+  - rid: 5749675297204076580
+  - rid: 5749675297204076582
+  - rid: 5749675297204076584
+  - rid: 5749675297204076586
+  - rid: 5749675297204076588
+  - rid: 5749675297204076590
+  - rid: 5749675297204076592
+  - rid: 5749675297204076594
+  - rid: 5749675297204076596
+  - rid: 5749675297204076598
+  - rid: 5749675297204076600
+  - rid: 5749675297204076602
+  - rid: 5749675297204076604
+  - rid: 5749675297204076606
+  - rid: 5749675297204076608
+  - rid: 5749675297204076610
+  - rid: 5749675297204076612
+  - rid: 5749675297204076614
+  - rid: 5749675297204076616
+  - rid: 5749675297204076618
+  - rid: 5749675297204076620
+  - rid: 5749675297204076622
+  - rid: 5749675297204076624
+  - rid: 5749675297204076626
+  references:
+    version: 2
+    RefIds:
+    - rid: 5749675292040102836
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 2963746816
+        m_Metadata:
+          m_Items: []
+        m_Value: It's too quiet. I don't like it too much a lot. I prefer it when it's a bit too more less quiet.
+    - rid: 5749675292040102838
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 4595331072
+        m_Metadata:
+          m_Items: []
+        m_Value: I can feel we're being watched.
+    - rid: 5749675292040102840
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 6314995712
+        m_Metadata:
+          m_Items: []
+        m_Value: Who's going to fall tonight?
+    - rid: 5749675292040102842
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 8194043904
+        m_Metadata:
+          m_Items: []
+        m_Value: Let's hope we all survive.
+    - rid: 5749675292040102844
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 9783685120
+        m_Metadata:
+          m_Items: []
+        m_Value: May luck be with me.
+    - rid: 5749675292040102846
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 11377520640
+        m_Metadata:
+          m_Items: []
+        m_Value: We have to act now.
+    - rid: 5749675292040102848
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 13105573888
+        m_Metadata:
+          m_Items: []
+        m_Value: "Hunger is eating me alive\u2026"
+    - rid: 5749675292040102850
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 14737158144
+        m_Metadata:
+          m_Items: []
+        m_Value: Who survived the night?
+    - rid: 5749675292040102852
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 16343576576
+        m_Metadata:
+          m_Items: []
+        m_Value: We need resources, fast!
+    - rid: 5749675292040102854
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 18306510848
+        m_Metadata:
+          m_Items: []
+        m_Value: I don't trust anyone.
+    - rid: 5749675292040102856
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19904540672
+        m_Metadata:
+          m_Items: []
+        m_Value: Tell me it wasn't you.
+    - rid: 5749675292040102858
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 21540319232
+        m_Metadata:
+          m_Items: []
+        m_Value: If I'm wrong, I'm dead.
+    - rid: 5749675292040102860
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 23146737664
+        m_Metadata:
+          m_Items: []
+        m_Value: No time for doubt. I'll trust my spider-sense, my sixth sense.
+    - rid: 5749675292040102862
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 24757350400
+        m_Metadata:
+          m_Items: []
+        m_Value: Whoever's still alive, calm down!
+    - rid: 5749675292040102864
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 26581872640
+        m_Metadata:
+          m_Items: []
+        m_Value: We have to end this nightmare.
+    - rid: 5749675292040102866
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 28960043008
+        m_Metadata:
+          m_Items: []
+        m_Value: We got him. Finally.
+    - rid: 5749675292040102868
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 30558072832
+        m_Metadata:
+          m_Items: []
+        m_Value: 'As the tribe next door would say: ciao!'
+    - rid: 5749675292040102870
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 32248377344
+        m_Metadata:
+          m_Items: []
+        m_Value: It's over for you.
+    - rid: 5749675292040102872
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 34119036928
+        m_Metadata:
+          m_Items: []
+        m_Value: At last we have enough to feed the ritual.
+    - rid: 5749675292040102874
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 35930976256
+        m_Metadata:
+          m_Items: []
+        m_Value: No more excuses, it's time.
+    - rid: 5749675292040102876
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 37654835200
+        m_Metadata:
+          m_Items: []
+        m_Value: Fed, the fire will speak.
+    - rid: 5749675292040102878
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 39269642240
+        m_Metadata:
+          m_Items: []
+        m_Value: The Wendigo won't be able to hide its fear.
+    - rid: 5749675292040102880
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 40951558144
+        m_Metadata:
+          m_Items: []
+        m_Value: Back to square one.
+    - rid: 5749675292040102882
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 42537005056
+        m_Metadata:
+          m_Items: []
+        m_Value: Oh great, guys! Great job on the ritual! Brilliant!
+    - rid: 5749675292040102884
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 44130840576
+        m_Metadata:
+          m_Items: []
+        m_Value: I love wood. I hope there's still some around in 20 or 30 years.
+    - rid: 5749675292040102886
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 45745647616
+        m_Metadata:
+          m_Items: []
+        m_Value: The fire protects us, for now.
+    - rid: 5749675292040102888
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 47410786304
+        m_Metadata:
+          m_Items: []
+        m_Value: That's it for the wood.
+    - rid: 5749675292040102890
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 49151422464
+        m_Metadata:
+          m_Items: []
+        m_Value: It was him, all along.
+    - rid: 5749675292040102892
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 50883670016
+        m_Metadata:
+          m_Items: []
+        m_Value: Oh no, not like this, not after everything we did!
+    - rid: 5749675292040102894
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 52498477056
+        m_Metadata:
+          m_Items: []
+        m_Value: "He got us\u2026 all of us."
+    - rid: 5749675292040102896
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 54096506880
+        m_Metadata:
+          m_Items: []
+        m_Value: Day breaks. No rest for the living.
+    - rid: 5749675292040102898
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 55753256960
+        m_Metadata:
+          m_Items: []
+        m_Value: Was the night meant for dreams, or for nightmares?
+    - rid: 5749675292040102900
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 57380646912
+        m_Metadata:
+          m_Items: []
+        m_Value: Day breaks, but the threat remains.
+    - rid: 5749675292040102902
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 59066757120
+        m_Metadata:
+          m_Items: []
+        m_Value: A pale light filters through the branches.
+    - rid: 5749675292040102904
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 60748673024
+        m_Metadata:
+          m_Items: []
+        m_Value: A new day. Perhaps the last.
+    - rid: 5749675292040102906
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 62376062976
+        m_Metadata:
+          m_Items: []
+        m_Value: Night brings counsel, but it brings its share of dangers too.
+    - rid: 5749675292040102908
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 64414494720
+        m_Metadata:
+          m_Items: []
+        m_Value: Beware what lurks in the shadows.
+    - rid: 5749675292040102910
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 66088022016
+        m_Metadata:
+          m_Items: []
+        m_Value: The cold is gaining ground, and so is fear.
+    - rid: 5749675297204076544
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 67967070208
+        m_Metadata:
+          m_Items: []
+        m_Value: The forest falls silent. Someone is hiding in it.
+    - rid: 5749675297204076546
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 69711900672
+        m_Metadata:
+          m_Items: []
+        m_Value: The flames flicker. Danger draws near.
+    - rid: 5749675297204076548
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 71586754560
+        m_Metadata:
+          m_Items: []
+        m_Value: "One more night\u2026 or one too many."
+    - rid: 5749675297204076550
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 73402888192
+        m_Metadata:
+          m_Items: []
+        m_Value: "Violence\u2026 what a terrible practice!"
+    - rid: 5749675297204076552
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 75156107264
+        m_Metadata:
+          m_Items: []
+        m_Value: It seems the outcome is not the one hoped for.
+    - rid: 5749675297204076554
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 76804468736
+        m_Metadata:
+          m_Items: []
+        m_Value: Two men and a predator.
+    - rid: 5749675297204076556
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 78419275776
+        m_Metadata:
+          m_Items: []
+        m_Value: Two hearts still beat. Only one is human.
+    - rid: 5749675297204076558
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 80025694208
+        m_Metadata:
+          m_Items: []
+        m_Value: Silence is louder than death.
+    - rid: 5749675297204076560
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 81653084160
+        m_Metadata:
+          m_Items: []
+        m_Value: The ritual is complete. Let the truth come out.
+    - rid: 5749675297204076562
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 83255308288
+        m_Metadata:
+          m_Items: []
+        m_Value: The ancient spirit awakens. The monster is unmasked.
+    - rid: 5749675297204076564
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 84870115328
+        m_Metadata:
+          m_Items: []
+        m_Value: Light pierces the darkness.
+    - rid: 5749675297204076566
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 86501699584
+        m_Metadata:
+          m_Items: []
+        m_Value: "All this food, in a time of famine\u2026"
+    - rid: 5749675297204076568
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 88103923712
+        m_Metadata:
+          m_Items: []
+        m_Value: The ritual's belly is full.
+    - rid: 5749675297204076570
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 89764868096
+        m_Metadata:
+          m_Items: []
+        m_Value: The balance tips. The Wendigo grows restless.
+    - rid: 5749675297204076572
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91832659968
+        m_Metadata:
+          m_Items: []
+        m_Value: The food is offered. May the spirits listen.
+    - rid: 5749675297204076574
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 93694930944
+        m_Metadata:
+          m_Items: []
+        m_Value: Someone has defiled the fire.
+    - rid: 5749675297204076576
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 95553007616
+        m_Metadata:
+          m_Items: []
+        m_Value: The ritual has been corrupted.
+    - rid: 5749675297204076578
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 97473998848
+        m_Metadata:
+          m_Items: []
+        m_Value: The sacred wood is in place. The ritual moves forward.
+    - rid: 5749675297204076580
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 99231412224
+        m_Metadata:
+          m_Items: []
+        m_Value: The wooden totem is complete. The Wendigo trembles.
+    - rid: 5749675297204076582
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 100984631296
+        m_Metadata:
+          m_Items: []
+        m_Value: One step taken, but nothing is over.
+    - rid: 5749675297204076584
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 102557495296
+        m_Metadata:
+          m_Items: []
+        m_Value: It's time to make choices.
+    - rid: 5749675297204076586
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 104172302336
+        m_Metadata:
+          m_Items: []
+        m_Value: One right decision, and fate turns.
+    - rid: 5749675297204076588
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 105795497984
+        m_Metadata:
+          m_Items: []
+        m_Value: A vote, a doubt, a sentence.
+    - rid: 5749675297204076590
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 107464830976
+        m_Metadata:
+          m_Items: []
+        m_Value: The Wendigo has triumphed. The legend lives on.
+    - rid: 5749675297204076592
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 109104803840
+        m_Metadata:
+          m_Items: []
+        m_Value: Too late. The harm is done.
+    - rid: 5749675297204076594
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 110698639360
+        m_Metadata:
+          m_Items: []
+        m_Value: The cold has won.
+    - rid: 5749675297204076596
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 112326029312
+        m_Metadata:
+          m_Items: []
+        m_Value: Winter was already harsh, long before the rifles began to sing.
+    - rid: 5749675297204076598
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 113932447744
+        m_Metadata:
+          m_Items: []
+        m_Value: When the settlers came, some fled to the frozen heart of the forest.
+    - rid: 5749675297204076600
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 115740192768
+        m_Metadata:
+          m_Items: []
+        m_Value: Out there, the cold showed no mercy. Nor did hunger.
+    - rid: 5749675297204076602
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 117522771968
+        m_Metadata:
+          m_Items: []
+        m_Value: Soon there was nothing left to eat.
+    - rid: 5749675297204076604
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 119166939136
+        m_Metadata:
+          m_Items: []
+        m_Value: "Nothing\u2026 except, perhaps, a brother."
+    - rid: 5749675297204076606
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 120861437952
+        m_Metadata:
+          m_Items: []
+        m_Value: But that choice was not without consequences.
+    - rid: 5749675297204076608
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 122648211456
+        m_Metadata:
+          m_Items: []
+        m_Value: The old shamans remembered.
+    - rid: 5749675297204076610
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 124246241280
+        m_Metadata:
+          m_Items: []
+        m_Value: One of them, the one they called Dawn Howler,
+    - rid: 5749675297204076612
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 125890408448
+        m_Metadata:
+          m_Items: []
+        m_Value: told the tale of a spirit born of cold and flesh.
+    - rid: 5749675297204076614
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 127685570560
+        m_Metadata:
+          m_Items: []
+        m_Value: 'It bore an ancient name: Machu Picchu.'
+    - rid: 5749675297204076616
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 129371680768
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Today, the living call it something else:'
+    - rid: 5749675297204076618
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 130982293504
+        m_Metadata:
+          m_Items: []
+        m_Value: the Wendigo. And now it is reborn among those who have already lost everything.
+    - rid: 5749675297204076620
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 132639043584
+        m_Metadata:
+          m_Items: []
+        m_Value: A friendly face may now hide that of a savage beast.
+    - rid: 5749675297204076622
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 134639726592
+        m_Metadata:
+          m_Items: []
+        m_Value: They say it can only be driven back by a forgotten ritual,
+    - rid: 5749675297204076624
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 136338419712
+        m_Metadata:
+          m_Items: []
+        m_Value: fed with wood, fire and faith.
+    - rid: 5749675297204076626
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 138074861568
+        m_Metadata:
+          m_Items: []
+        m_Value: 'But beware: it is watching, and it knows how to lie.'

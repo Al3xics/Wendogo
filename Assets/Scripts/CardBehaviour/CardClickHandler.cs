@@ -185,11 +185,11 @@ namespace Wendogo
 
             if (_cardObjectData != null && _cardImage != null && _cardObjectData.Card != null)
             {
-                // The written version of the card carries its rules. Cards without a correct one show their
-                // picture with the rules text from the card data instead.
+                // In French the written version of the card carries its rules. In other languages the card's
+                // picture gets its name and rules from the Cards table, written over it.
                 var card = _cardObjectData.Card;
-                if (card.EffectVisual != null) _cardImage.texture = card.EffectVisual;
-                else if (!string.IsNullOrWhiteSpace(card.effectDescription)) ShowRulesText(card.effectDescription);
+                if (!Loc.English && card.EffectVisual != null) _cardImage.texture = card.EffectVisual;
+                else CardRulesOverlay.Show(_cardImage.rectTransform, card.Kind);
             }
         }
 
@@ -198,46 +198,6 @@ namespace Wendogo
         {
             if (!_isPreviewing) return;
             ResetPreviewVisuals();
-        }
-
-        private GameObject _rulesTextRoot;
-        private TMPro.TextMeshProUGUI _rulesTextLabel;
-        private Transform _rulesText => _rulesTextRoot != null ? _rulesTextRoot.transform : null;
-
-        /// <summary>A dark band over the lower half of the card with its rules, built once per card.</summary>
-        private void ShowRulesText(string text)
-        {
-            if (_rulesTextRoot == null)
-            {
-                _rulesTextRoot = new GameObject("RulesText", typeof(RectTransform), typeof(Image));
-                var rt = (RectTransform)_rulesTextRoot.transform;
-                rt.SetParent(_cardImage.transform, false);
-                rt.anchorMin = new Vector2(0.1f, 0.12f);
-                rt.anchorMax = new Vector2(0.9f, 0.55f);
-                rt.offsetMin = rt.offsetMax = Vector2.zero;
-                var bg = _rulesTextRoot.GetComponent<Image>();
-                bg.color = new Color(0.17f, 0.1f, 0.07f, 0.92f);
-                bg.raycastTarget = false;
-
-                var label = new GameObject("Label", typeof(RectTransform)).AddComponent<TMPro.TextMeshProUGUI>();
-                var lrt = label.rectTransform;
-                lrt.SetParent(rt, false);
-                lrt.anchorMin = Vector2.zero;
-                lrt.anchorMax = Vector2.one;
-                lrt.offsetMin = lrt.offsetMax = Vector2.zero;
-                label.alignment = TMPro.TextAlignmentOptions.Center;
-                label.color = new Color(0.98f, 0.93f, 0.85f);
-                label.enableAutoSizing = true;
-                label.fontSizeMin = 1;
-                label.fontSizeMax = 200;
-                label.margin = new Vector4(4, 4, 4, 4);
-                label.raycastTarget = false;
-                var font = FindAnyObjectByType<PlayerUI>()?.Font;
-                if (font != null) label.font = font;
-                _rulesTextLabel = label;
-            }
-            _rulesTextLabel.text = text;
-            _rulesTextRoot.SetActive(true);
         }
 
         private void CacheOriginalState()
@@ -274,7 +234,7 @@ namespace Wendogo
             {
                 _cardImage.texture = _cardTexture;
             }
-            if (_rulesText != null) _rulesText.gameObject.SetActive(false);
+            if (_cardImage != null) CardRulesOverlay.Hide(_cardImage.transform);
 
             _isPreviewing = false;
             _pinned = false;

@@ -1,0 +1,218 @@
+key	fr	en	comment
+ui.player_n	Joueur {0}	Player {0}	default name of a player who typed none
+ui.day_n	Jour {0}	Day {0}	
+ui.night_n	Nuit {0}	Night {0}	
+ui.time_left	Temps restant : 	Time left: 	timer row label, the seconds follow
+ui.vote_label	Vote : 	Vote: 	timer row label during a vote
+ui.their_turn_label	Tour de {0} : 	{0}'s turn: 	timer row label
+ui.seconds	{0} s	{0} s	
+ui.end_turn	Fin du tour	End turn	
+ui.end_turn_timer	Fin du tour  ·  {0}	End turn  ·  {0}	end-turn button with the seconds left
+ui.ap	PA	AP	action points badge
+ui.attack	Attaque	Attack	Wendigo attack button
+ui.decoy	Leurre	Decoy	Wendigo decoy button
+ui.trash	Corbeille	Discard	drop zone
+ui.play_card	Jouer Carte	Play card	drop zone
+ui.draw_card	Piochez une carte :	Draw a card:	
+ui.reset	EFFACER	RESET	resource picker
+ui.validate	VALIDER	CONFIRM	resource picker
+ui.turns_left_one	{0} tour restant	{0} turn left	face-down card timer
+ui.turns_left_many	{0} tours restants	{0} turns left	
+ui.play	Jouer	Play	selected card button
+ui.discard	Défausser	Discard	selected card button
+ui.tap_elsewhere	Toucher ailleurs pour revenir à la main	Tap anywhere else to go back to your hand	
+ui.journal	Journal	Log	button
+ui.journal_title	Journal de la partie	Match log	
+ui.tap_outside_to_close	(toucher en dehors pour fermer)	(tap outside to close)	
+ui.tap_to_close	(toucher pour fermer)	(tap to close)	
+zone.play_hot	Jouer !	Play!	drop zone while a card is over it
+zone.discard_hot	Défausser	Discard	
+status.over	Partie terminée	Game over	
+status.vote_heal	Vote : soin de groupe · {0} s	Vote: group heal · {0} s	
+status.vote_attack	Vote : attaque groupée · {0} s	Vote: group attack · {0} s	
+status.your_turn	{0} · À vous de jouer · {1} s	{0} · Your turn · {1} s	{0} = Day 2 / Night 2
+status.their_turn	{0} · Tour de {1} · {2} s	{0} · {1}'s turn · {2} s	
+popup.your_turn	À toi de jouer !	Your turn!	
+popup.their_turn	C'est au tour de {0} !	It's {0}'s turn!	
+sel.not_your_turn	Pas votre tour	Not your turn	
+sel.dead	Vous êtes mort	You are dead	
+sel.wait	Patientez…	Please wait…	
+sel.no_ap	Plus de points d'action	No action points left	
+sel.free	Gratuit	Free	
+sel.cost_one	{0} point d'action	{0} action point	
+sel.cost_many	{0} points d'action	{0} action points	
+sel.discards_one	{0} restante	{0} left	
+sel.discards_many	{0} restantes	{0} left	
+sel.no_discard	Plus de défausse	No discards left	
+show.plays	{0} joue <color=#FFD54D>{1}</color>	{0} plays <color=#FFD54D>{1}</color>	
+show.plays_on	{0} joue <color=#FFD54D>{1}</color> sur {2}	{0} plays <color=#FFD54D>{1}</color> on {2}	
+show.plays_on_you	{0} joue <color=#FFD54D>{1}</color> sur vous	{0} plays <color=#FFD54D>{1}</color> on you	
+show.acts_hidden	{0} agit dans l'ombre…	{0} acts in the shadows…	
+show.facedown	{0} pose une carte face cachée	{0} places a face-down card	
+show.discards	{0} défausse une carte	{0} discards a card	
+log.you_attack	Vous attaquez {0}.	You attack {0}.	
+log.you_play	Vous jouez {0}.	You play {0}.	
+log.you_play_on	Vous jouez {0} sur {1}.	You play {0} on {1}.	
+pick.steal_which	Voler quelle ressource à {0} ?	Steal which resource from {0}?	
+pick.sabotage	Quelle ressource saboter ?	Which resource do you sabotage?	
+pick.unsabotage	Quelle ressource libérer du sabotage ?	Which resource do you free from sabotage?	
+pick.resource_type	{0} (viande ou bois)	{0} (meat or wood)	
+pick.decoy	Leurre : ressources factices à ajouter au rituel	Decoy: fake resources to add to the ritual	
+pick.offering	Offrande : ressources à donner au rituel	Offering: resources to give to the ritual	
+pick.bounty	Prime de sang : 2 ressources gagnées si vous êtes attaqué	Blood Bounty: 2 resources you gain if you are attacked	
+pick.target.Pillage	Pillage : qui voler ?	Pillage: steal from whom?	
+pick.target.Silence	Silence : qui faire taire ?	Silence: who do you silence?	
+pick.target.Spy	Coup d'œil : chez qui regarder ?	Peek: whose card do you look at?	
+pick.target.Sacrifice	Sacrifice : qui protéger ?	Sacrifice: who do you protect?	
+pick.target.DarkTrick	Ruse obscure : quelles actions de nuit révéler ?	Dark Trick: whose night actions do you reveal?	
+pick.target.FightOrFlight	Combat : qui attaquer ?	Fight: who do you attack?	
+pick.target.WendigoAttack	Attaque : quelle victime ?	Attack: who is your victim?	
+pick.target.default	Choisissez un joueur	Choose a player	
+vote.heal_prompt	Soin de groupe : qui soigner ?	Group heal: who gets healed?	
+vote.attack_prompt	Attaque groupée : qui attaquer ?	Group attack: who gets attacked?	
+vote.sent	Vote envoyé contre {0}.	Vote cast against {0}.	
+role.wendigo	Vous êtes le Wendigo	You are the Wendigo	
+role.survivor	Vous êtes un Survivant	You are a Survivor	
+role.wendigo_goal	Tuez les survivants ou empêchez le rituel pendant 6 jours et 6 nuits. Attaquez la nuit.	Kill the survivors, or stop the ritual for 6 days and 6 nights. Attack at night.	
+role.survivor_goal	Complétez le rituel (6 viandes + 6 bois) ou démasquez et tuez le Wendigo.	Complete the ritual (6 meat + 6 wood), or unmask and kill the Wendigo.	
+msg.waiting_players	En attente des autres joueurs...	Waiting for the other players...	
+msg.host_lost	Connexion à l'hôte perdue.	Connection to the host lost.	
+msg.fill_hand	Complétez votre main avant de finir le tour.	Fill your hand before ending your turn.	
+msg.night_falls	La nuit {0} tombe. Vos actions resteront secrètes jusqu'à l'aube.	Night {0} falls. Your actions stay secret until dawn.	
+msg.facedown_placed	{0} posée face cachée.	{0} placed face down.	
+msg.harvest.you	+{1} {2}	+{1} {2}	{0} = player name (unused here)
+msg.harvest.other	{0} récolte {1} {2}	{0} harvests {1} {2}	
+msg.harvest_blocked.you	Récolte de {1} sabotée !	Your {1} harvest was sabotaged!	
+msg.harvest_blocked.other	La récolte de {0} est sabotée !	{0}'s harvest was sabotaged!	
+msg.ritual_night	Cette nuit, {0} {1} ont rejoint le rituel.	Tonight, {0} {1} joined the ritual.	
+msg.offer.you	Vous offrez {1} {2} au rituel	You offer {1} {2} to the ritual	
+msg.offer.other	{0} offre {1} {2} au rituel	{0} offers {1} {2} to the ritual	
+msg.fakes_revealed	Le rituel était truqué ! {0} ressource(s) du Leurre disparaissent.	The ritual was rigged! {0} Decoy resource(s) vanish.	
+msg.stolen_night.you	On vous a volé 1 {1} cette nuit !	Someone stole 1 {1} from you tonight!	
+msg.stolen_night.other	Quelqu'un a volé 1 {1} à {0} cette nuit	Someone stole 1 {1} from {0} tonight	
+msg.stole	{0} vole 1 {2} à {1}	{0} steals 1 {2} from {1}	
+msg.steal_blocked.you	Votre Anti-vol a bloqué un vol !	Your Anti-Theft blocked a theft!	
+msg.steal_blocked.other	L'Anti-vol de {0} bloque un vol !	{0}'s Anti-Theft blocks a theft!	
+msg.steal_failed	{0} n'a pas de {1} : vol raté.	{0} has no {1}: the theft fails.	
+msg.damaged.you	Vous perdez {1} PV !	You lose {1} HP!	
+msg.damaged.other	{0} perd {1} PV	{0} loses {1} HP	
+msg.healed.you	Vous regagnez {1} PV	You recover {1} HP	
+msg.healed.other	{0} regagne {1} PV	{0} recovers {1} HP	
+msg.dodged.you	Vous fuyez : l'attaque vous rate !	You flee: the attack misses you!	
+msg.dodged.other	{0} fuit : l'attaque le rate !	{0} flees: the attack misses!	
+msg.trap.you	Votre Piège réduit les dégâts !	Your Trap reduces the damage!	
+msg.trap.other	Un Piège protège {0} !	A Trap protects {0}!	
+msg.bounty.you	Prime de sang : +{1} viande, +{2} bois (et +1 dégât)	Blood Bounty: +{1} meat, +{2} wood (and +1 damage)	
+msg.bounty.other	La Prime de sang de {0} se déclenche	{0}'s Blood Bounty triggers	
+msg.sacrifice	{0} se sacrifie pour {1} !	{0} sacrifices themselves for {1}!	
+msg.brawl.you	Bagarre : +1 dégât !	Brawl: +1 damage!	
+msg.brawl.other	Bagarre : {0} frappe plus fort !	Brawl: {0} hits harder!	
+msg.died.you	Vous êtes mort. {1}	You are dead. {1}	
+msg.died.other	{0} est mort. {1}	{0} is dead. {1}	
+msg.was_wendigo	C'était le Wendigo !	It was the Wendigo!	
+msg.was_survivor	C'était un survivant.	It was a survivor.	
+msg.ate	Vous mangez 1 viande.	You eat 1 meat.	
+msg.starved.you	Rien à manger : vous perdez 1 PV.	Nothing to eat: you lose 1 HP.	
+msg.starved.other	{0} n'a rien à manger	{0} has nothing to eat	
+msg.sabotaged.food	Sabotage ! Personne ne peut récolter de viande pendant une nuit et un jour.	Sabotage! Nobody can harvest meat for a night and a day.	
+msg.sabotaged.wood	Sabotage ! Personne ne peut récolter de bois pendant une nuit et un jour.	Sabotage! Nobody can harvest wood for a night and a day.	
+msg.sabotage_cleared.food	Le sabotage de la viande est levé.	The meat sabotage is lifted.	
+msg.sabotage_cleared.wood	Le sabotage du bois est levé.	The wood sabotage is lifted.	
+msg.traps_destroyed	Tous les pièges sont détruits ({0}).	Every trap is destroyed ({0}).	
+msg.expired	{0} a expiré.	{0} has expired.	
+msg.silenced.you	Vous êtes réduit au silence pour une journée.	You are silenced for a day.	
+msg.silenced.other	{0} est réduit au silence pour une journée.	{0} is silenced for a day.	
+msg.motivation.you	Motivation : +1 point d'action	Motivation: +1 action point	
+msg.motivation.other	{0} gagne 1 point d'action	{0} gains 1 action point	
+msg.vote_village	Le village se réunit : vote d'attaque groupée !	The village gathers: group attack vote!	
+msg.vote_started	{0} lance un vote : {1}	{0} calls a vote: {1}	
+msg.vote_tie	Égalité : le vote n'a aucun effet.	Tie: the vote has no effect.	
+msg.vote_result	Le vote désigne {0}.	The vote falls on {0}.	
+msg.decoy_used	Leurre : {0} fausse(s) ressource(s) ajoutée(s) au rituel.	Decoy: {0} fake resource(s) added to the ritual.	
+msg.game_over	{0} Le Wendigo était {1}.	{0} The Wendigo was {1}.	
+end.ritual	Le rituel est accompli.	The ritual is complete.	
+end.wendigo_killed	Le Wendigo est mort.	The Wendigo is dead.	
+end.survivors_killed	Tous les survivants sont morts.	Every survivor is dead.	
+end.timeout	Le Wendigo a survécu 6 jours et 6 nuits.	The Wendigo survived 6 days and 6 nights.	
+end.panel_massacre	Massacre réussi !	Massacre complete!	
+end.panel_failed_hunt	Vous avez échoué à chasser les survivants...	You failed to hunt down the survivors...	
+end.panel_total_failure	Échec complet...	Total failure...	
+end.panel_mission_done	Mission accomplie !	Mission accomplished!	
+word.sabotaged	Saboté !	Sabotaged!	
+word.antitheft	Anti-vol !	Anti-Theft!	
+word.dodge	Esquive !	Dodged!	
+word.trap	Piège !	Trap!	
+word.sacrifice	Sacrifice !	Sacrifice!	
+word.brawl	Bagarre +1	Brawl +1	
+word.starved	Affamé	Starving	
+word.silence	Silence	Silenced	
+word.plus_ap	+1 PA	+1 AP	
+word.designated	Désigné !	Chosen!	
+reveal.divination	Divination de {0}	{0}'s Divination	
+reveal.spy_label	Carte face cachée de {0}	{0}'s face-down card	
+reveal.spy_empty	Aucune carte face cachée.	No face-down card.	
+reveal.darktrick_label	Actions de {0} la nuit dernière	{0}'s actions last night	
+reveal.darktrick_empty	Aucune action.	No action.	
+res.food.one	viande	meat	
+res.food.many	viandes	meat	
+res.wood.one	bois	wood	
+res.wood.many	bois	wood	
+reject.not_in_hand	Cette carte n'est plus dans votre main.	That card is no longer in your hand.	host refusal
+reject.no_ap	Plus assez de points d'action.	Not enough action points.	host refusal
+reject.wendigo_only	Seul le Wendigo a ces actions.	Only the Wendigo has these actions.	host refusal
+reject.not_wendigo_action	Ce n'est pas une action du Wendigo.	That is not a Wendigo action.	host refusal
+reject.attack_night_only	Le Wendigo n'attaque que la nuit.	The Wendigo only attacks at night.	host refusal
+reject.already_attacked	Vous avez déjà attaqué cette nuit.	You already attacked tonight.	host refusal
+reject.no_discards	Plus de défausse possible ce tour-ci.	No discards left this turn.	host refusal
+reject.hand_full	Votre main est pleine.	Your hand is full.	host refusal
+reject.decks_empty	Les deux pioches sont vides.	Both decks are empty.	host refusal
+reject.no_vote	Aucun vote en cours.	No vote in progress.	host refusal
+reject.dead_vote	Les morts ne votent pas.	Dead players cannot vote.	host refusal
+reject.silenced_vote	Vous êtes réduit au silence : pas de vote.	You are silenced: you cannot vote.	host refusal
+reject.already_voted	Vous avez déjà voté.	You already voted.	host refusal
+reject.bad_vote_target	Ce joueur ne peut pas être désigné.	That player cannot be chosen.	host refusal
+reject.vote_in_progress	Un vote est en cours.	A vote is in progress.	host refusal
+reject.not_running	La partie n'est pas en cours.	The match is not running.	host refusal
+reject.not_your_turn	Ce n'est pas votre tour.	It is not your turn.	host refusal
+reject.pick_other	Choisissez un autre joueur vivant.	Choose another living player.	host refusal
+reject.pick_living	Choisissez un joueur vivant.	Choose a living player.	host refusal
+reject.pick_one_resource	Choisissez au moins une ressource.	Choose at least one resource.	host refusal
+reject.no_resources	Pas assez de ressources.	Not enough resources.	host refusal
+reject.decoy_two	Le Leurre demande d'avoir exactement 2 ressources.	The Decoy needs exactly 2 resources.	host refusal
+reject.decoy_one_or_two	Le Leurre ajoute une ou deux ressources.	The Decoy adds one or two resources.	host refusal
+reject.pick_two	Choisissez deux ressources.	Choose two resources.	host refusal
+menu.create	Créer	Create	
+menu.join	Rejoindre	Join	
+menu.cinematic	Cinématique	Cutscene	
+menu.cards	Cartes	Cards	
+menu.ready	Prêt	Ready	
+menu.start_game	Lancer la partie	Start game	
+menu.enter_name	Entrer son nom...	Enter your name...	
+menu.session_name	Nom de la session	Session name	
+menu.session_name_placeholder	Nom de la session...	Session name...	
+menu.session_code_placeholder	Code de la session...	Session code...	
+menu.player_name	Nom du joueur	Player name	
+menu.back	Retour au menu	Back to menu	
+menu.paste	Coller	Paste	
+menu.copy	Copier	Copy	
+menu.kick	Exclure	Kick	
+cards.actions	Cartes Actions	Action cards	
+cards.resources	Cartes Ressources	Resource cards	
+cards.passives	Cartes Passives	Face-down cards	
+cards.wendigo	CARTES WENDIGO	WENDIGO CARDS	
+settings.title	RÉGLAGES	SETTINGS	
+settings.master	Général	Master	
+settings.music	Musique	Music	
+settings.sfx	Effets	Effects	
+settings.voice	Voix	Voices	
+settings.language	Langue	Language	
+settings.subtitles	Sous-titres	Subtitles	
+android.mic_title	Micro requis	Microphone needed	
+android.mic_body	Cette application a besoin du micro pour fonctionner correctement.	This app needs the microphone to work properly.	
+android.mic_blocked_title	Permission bloquée	Permission blocked	
+android.mic_blocked_body	Veuillez activer manuellement le micro dans les paramètres.	Please turn on the microphone in the settings.	
+settings.on	Activés	On	subtitles button
+settings.off	Désactivés	Off	subtitles button
+settings.french	Français	Français	language button: always in its own language
+settings.english	English	English	language button: always in its own language
+ui.skip	Passer	Skip	cutscene button

@@ -1,0 +1,1758 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19402, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: UI_fr
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.ResourceTable
+  m_LocaleCode: fr
+  m_SharedData: {fileID: 11400000, guid: 738f440d37bd04940a3334d598c78918, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_Entries:
+  - rid: 5749675297204076627
+  - rid: 5749675297204076629
+  - rid: 5749675297204076631
+  - rid: 5749675297204076633
+  - rid: 5749675297204076635
+  - rid: 5749675297204076637
+  - rid: 5749675297204076639
+  - rid: 5749675297204076641
+  - rid: 5749675297204076643
+  - rid: 5749675297204076645
+  - rid: 5749675297204076647
+  - rid: 5749675297204076649
+  - rid: 5749675297204076651
+  - rid: 5749675297204076653
+  - rid: 5749675297204076655
+  - rid: 5749675297204076657
+  - rid: 5749675297204076659
+  - rid: 5749675297204076661
+  - rid: 5749675297204076663
+  - rid: 5749675297204076665
+  - rid: 5749675297204076667
+  - rid: 5749675297204076669
+  - rid: 5749675297204076671
+  - rid: 5749675297204076673
+  - rid: 5749675297204076675
+  - rid: 5749675297204076677
+  - rid: 5749675297204076679
+  - rid: 5749675297204076681
+  - rid: 5749675297204076683
+  - rid: 5749675297204076685
+  - rid: 5749675297204076687
+  - rid: 5749675297204076689
+  - rid: 5749675297204076691
+  - rid: 5749675297204076693
+  - rid: 5749675297204076695
+  - rid: 5749675297204076697
+  - rid: 5749675297204076699
+  - rid: 5749675297204076701
+  - rid: 5749675297204076703
+  - rid: 5749675297204076705
+  - rid: 5749675297204076707
+  - rid: 5749675297204076709
+  - rid: 5749675297204076711
+  - rid: 5749675297204076713
+  - rid: 5749675297204076715
+  - rid: 5749675297204076717
+  - rid: 5749675297204076719
+  - rid: 5749675297204076721
+  - rid: 5749675297204076723
+  - rid: 5749675297204076725
+  - rid: 5749675297204076727
+  - rid: 5749675297204076729
+  - rid: 5749675297204076731
+  - rid: 5749675297204076733
+  - rid: 5749675297204076735
+  - rid: 5749675297204076737
+  - rid: 5749675297204076739
+  - rid: 5749675297204076741
+  - rid: 5749675297204076743
+  - rid: 5749675297204076745
+  - rid: 5749675297204076747
+  - rid: 5749675297204076749
+  - rid: 5749675297204076751
+  - rid: 5749675297204076753
+  - rid: 5749675297204076755
+  - rid: 5749675297204076757
+  - rid: 5749675297204076759
+  - rid: 5749675297204076761
+  - rid: 5749675297204076763
+  - rid: 5749675297204076765
+  - rid: 5749675297204076767
+  - rid: 5749675297204076769
+  - rid: 5749675297204076771
+  - rid: 5749675297204076773
+  - rid: 5749675297204076775
+  - rid: 5749675297204076777
+  - rid: 5749675297204076779
+  - rid: 5749675297204076781
+  - rid: 5749675297204076783
+  - rid: 5749675297204076785
+  - rid: 5749675297204076787
+  - rid: 5749675297204076789
+  - rid: 5749675297204076791
+  - rid: 5749675297204076793
+  - rid: 5749675297204076795
+  - rid: 5749675297204076797
+  - rid: 5749675297204076799
+  - rid: 5749675297204076801
+  - rid: 5749675297204076803
+  - rid: 5749675297204076805
+  - rid: 5749675297204076807
+  - rid: 5749675297204076809
+  - rid: 5749675297204076811
+  - rid: 5749675297204076813
+  - rid: 5749675297204076815
+  - rid: 5749675297204076817
+  - rid: 5749675297204076819
+  - rid: 5749675297204076821
+  - rid: 5749675297204076823
+  - rid: 5749675297204076825
+  - rid: 5749675297204076827
+  - rid: 5749675297204076829
+  - rid: 5749675297204076831
+  - rid: 5749675297204076833
+  - rid: 5749675297204076835
+  - rid: 5749675297204076837
+  - rid: 5749675297204076839
+  - rid: 5749675297204076841
+  - rid: 5749675297204076843
+  - rid: 5749675297204076845
+  - rid: 5749675297204076847
+  - rid: 5749675297204076849
+  - rid: 5749675297204076851
+  - rid: 5749675297204076853
+  - rid: 5749675297204076855
+  - rid: 5749675297204076857
+  - rid: 5749675297204076859
+  - rid: 5749675297204076861
+  - rid: 5749675297204076863
+  - rid: 5749675297204076865
+  - rid: 5749675297204076867
+  - rid: 5749675297204076869
+  - rid: 5749675297204076871
+  - rid: 5749675297204076873
+  - rid: 5749675297204076875
+  - rid: 5749675297204076877
+  - rid: 5749675297204076879
+  - rid: 5749675297204076881
+  - rid: 5749675297204076883
+  - rid: 5749675297204076885
+  - rid: 5749675297204076887
+  - rid: 5749675297204076889
+  - rid: 5749675297204076891
+  - rid: 5749675297204076893
+  - rid: 5749675297204076895
+  - rid: 5749675297204076897
+  - rid: 5749675297204076899
+  - rid: 5749675297204076901
+  - rid: 5749675297204076903
+  - rid: 5749675297204076905
+  - rid: 5749675297204076907
+  - rid: 5749675297204076909
+  - rid: 5749675297204076911
+  - rid: 5749675297204076913
+  - rid: 5749675297204076915
+  - rid: 5749675297204076917
+  - rid: 5749675297204076919
+  - rid: 5749675297204076921
+  - rid: 5749675297204076923
+  - rid: 5749675297204076925
+  - rid: 5749675297204076927
+  - rid: 5749675297204076929
+  - rid: 5749675297204076931
+  - rid: 5749675297204076933
+  - rid: 5749675297204076935
+  - rid: 5749675297204076937
+  - rid: 5749675297204076939
+  - rid: 5749675297204076941
+  - rid: 5749675297204076943
+  - rid: 5749675297204076945
+  - rid: 5749675297204076947
+  - rid: 5749675297204076949
+  - rid: 5749675297204076951
+  - rid: 5749675297204076953
+  - rid: 5749675297204076955
+  - rid: 5749675297204076957
+  - rid: 5749675297204076959
+  - rid: 5749675297204076961
+  - rid: 5749675297204076963
+  - rid: 5749675297204076965
+  - rid: 5749675297204076967
+  - rid: 5749675297204076969
+  - rid: 5749675297204076971
+  - rid: 5749675297204076973
+  - rid: 5749675297204076975
+  - rid: 5749675297204076977
+  - rid: 5749675297204076979
+  - rid: 5749675297204076981
+  - rid: 5749675297204076983
+  - rid: 5749675297204076985
+  - rid: 5749675297204076987
+  - rid: 5749675297204076989
+  - rid: 5749675297204076991
+  - rid: 5749675297204076993
+  - rid: 5749675297204076995
+  - rid: 5749675297204076997
+  - rid: 5749675297204076999
+  - rid: 5749675297204077001
+  - rid: 5749675297204077003
+  - rid: 5749675297204077005
+  - rid: 5749675297204077007
+  - rid: 5749675297204077009
+  - rid: 5749675297204077011
+  - rid: 5749675297204077013
+  - rid: 5749675297204077015
+  - rid: 5749675297204077017
+  - rid: 5749675297204077019
+  - rid: 5749675297204077021
+  - rid: 5749675297204077023
+  - rid: 5749675297204077025
+  - rid: 5749675297204077027
+  - rid: 5749675297204077029
+  - rid: 5749675297204077031
+  - rid: 5749675297204077033
+  - rid: 5749675297204077035
+  - rid: 5749675297204077037
+  - rid: 5749675297204077039
+  - rid: 5749675297204077041
+  - rid: 5749675297204077043
+  - rid: 5749675297204077045
+  - rid: 5749675297204077047
+  - rid: 5749675297204077049
+  - rid: 5749675297204077051
+  - rid: 5749675297204077053
+  - rid: 5749675297204077055
+  - rid: 5749675297204077057
+  - rid: 5749675297204077059
+  references:
+    version: 2
+    RefIds:
+    - rid: 5749675297204076627
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5168328814592
+        m_Metadata:
+          m_Items: []
+        m_Value: Joueur {0}
+    - rid: 5749675297204076629
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5169721323520
+        m_Metadata:
+          m_Items: []
+        m_Value: Jour {0}
+    - rid: 5749675297204076631
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5171604566016
+        m_Metadata:
+          m_Items: []
+        m_Value: Nuit {0}
+    - rid: 5749675297204076633
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5173462642688
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Temps restant : '
+    - rid: 5749675297204076635
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5175324913664
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Vote : '
+    - rid: 5749675297204076637
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5176981663744
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Tour de {0} : '
+    - rid: 5749675297204076639
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5178680356864
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} s'
+    - rid: 5749675297204076641
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5180576182272
+        m_Metadata:
+          m_Items: []
+        m_Value: Fin du tour
+    - rid: 5749675297204076643
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5182820134912
+        m_Metadata:
+          m_Items: []
+        m_Value: "Fin du tour  \xB7  {0}"
+    - rid: 5749675297204076645
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5184741126144
+        m_Metadata:
+          m_Items: []
+        m_Value: PA
+    - rid: 5749675297204076647
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5186485956608
+        m_Metadata:
+          m_Items: []
+        m_Value: Attaque
+    - rid: 5749675297204076649
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5188335644672
+        m_Metadata:
+          m_Items: []
+        m_Value: Leurre
+    - rid: 5749675297204076651
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5190302773248
+        m_Metadata:
+          m_Items: []
+        m_Value: Corbeille
+    - rid: 5749675297204076653
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5191900803072
+        m_Metadata:
+          m_Items: []
+        m_Value: Jouer Carte
+    - rid: 5749675297204076655
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5193498832896
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Piochez une carte :'
+    - rid: 5749675297204076657
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5195138805760
+        m_Metadata:
+          m_Items: []
+        m_Value: EFFACER
+    - rid: 5749675297204076659
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5196762001408
+        m_Metadata:
+          m_Items: []
+        m_Value: VALIDER
+    - rid: 5749675297204076661
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5198406168576
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} tour restant'
+    - rid: 5749675297204076663
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5200079695872
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} tours restants'
+    - rid: 5749675297204076665
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5201908412416
+        m_Metadata:
+          m_Items: []
+        m_Value: Jouer
+    - rid: 5749675297204076667
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5203539996672
+        m_Metadata:
+          m_Items: []
+        m_Value: "D\xE9fausser"
+    - rid: 5749675297204076669
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5205289021440
+        m_Metadata:
+          m_Items: []
+        m_Value: "Toucher ailleurs pour revenir \xE0 la main"
+    - rid: 5749675297204076671
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5206983520256
+        m_Metadata:
+          m_Items: []
+        m_Value: Journal
+    - rid: 5749675297204076673
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5208610910208
+        m_Metadata:
+          m_Items: []
+        m_Value: Journal de la partie
+    - rid: 5749675297204076675
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5210234105856
+        m_Metadata:
+          m_Items: []
+        m_Value: (toucher en dehors pour fermer)
+    - rid: 5749675297204076677
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5211903438848
+        m_Metadata:
+          m_Items: []
+        m_Value: (toucher pour fermer)
+    - rid: 5749675297204076679
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5213505662976
+        m_Metadata:
+          m_Items: []
+        m_Value: Jouer !
+    - rid: 5749675297204076681
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5215137247232
+        m_Metadata:
+          m_Items: []
+        m_Value: "D\xE9fausser"
+    - rid: 5749675297204076683
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5216747859968
+        m_Metadata:
+          m_Items: []
+        m_Value: "Partie termin\xE9e"
+    - rid: 5749675297204076685
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5218475913216
+        m_Metadata:
+          m_Items: []
+        m_Value: "Vote : soin de groupe \xB7 {0} s"
+    - rid: 5749675297204076687
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5220111691776
+        m_Metadata:
+          m_Items: []
+        m_Value: "Vote : attaque group\xE9e \xB7 {0} s"
+    - rid: 5749675297204076689
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5221919436800
+        m_Metadata:
+          m_Items: []
+        m_Value: "{0} \xB7 \xC0 vous de jouer \xB7 {1} s"
+    - rid: 5749675297204076691
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5223592964096
+        m_Metadata:
+          m_Items: []
+        m_Value: "{0} \xB7 Tour de {1} \xB7 {2} s"
+    - rid: 5749675297204076693
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5225304240128
+        m_Metadata:
+          m_Items: []
+        m_Value: "\xC0 toi de jouer !"
+    - rid: 5749675297204076695
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5227044876288
+        m_Metadata:
+          m_Items: []
+        m_Value: C'est au tour de {0} !
+    - rid: 5749675297204076697
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5228768735232
+        m_Metadata:
+          m_Items: []
+        m_Value: Pas votre tour
+    - rid: 5749675297204076699
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5230404513792
+        m_Metadata:
+          m_Items: []
+        m_Value: "Vous \xEAtes mort"
+    - rid: 5749675297204076701
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5232002543616
+        m_Metadata:
+          m_Items: []
+        m_Value: "Patientez\u2026"
+    - rid: 5749675297204076703
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5233730596864
+        m_Metadata:
+          m_Items: []
+        m_Value: Plus de points d'action
+    - rid: 5749675297204076705
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5235416707072
+        m_Metadata:
+          m_Items: []
+        m_Value: Gratuit
+    - rid: 5749675297204076707
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5236993765376
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} point d''action'
+    - rid: 5749675297204076709
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5238600183808
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} points d''action'
+    - rid: 5749675297204076711
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5240240156672
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} restante'
+    - rid: 5749675297204076713
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5241892712448
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} restantes'
+    - rid: 5749675297204076715
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5243557851136
+        m_Metadata:
+          m_Items: []
+        m_Value: "Plus de d\xE9fausse"
+    - rid: 5749675297204076717
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5245407539200
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} joue <color=#FFD54D>{1}</color>'
+    - rid: 5749675297204076719
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5247387250688
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} joue <color=#FFD54D>{1}</color> sur {2}'
+    - rid: 5749675297204076721
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5249182412800
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} joue <color=#FFD54D>{1}</color> sur vous'
+    - rid: 5749675297204076723
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5250973380608
+        m_Metadata:
+          m_Items: []
+        m_Value: "{0} agit dans l'ombre\u2026"
+    - rid: 5749675297204076725
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5252672073728
+        m_Metadata:
+          m_Items: []
+        m_Value: "{0} pose une carte face cach\xE9e"
+    - rid: 5749675297204076727
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5254500790272
+        m_Metadata:
+          m_Items: []
+        m_Value: "{0} d\xE9fausse une carte"
+    - rid: 5749675297204076729
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5256119791616
+        m_Metadata:
+          m_Items: []
+        m_Value: Vous attaquez {0}.
+    - rid: 5749675297204076731
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5257730404352
+        m_Metadata:
+          m_Items: []
+        m_Value: Vous jouez {0}.
+    - rid: 5749675297204076733
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5259370377216
+        m_Metadata:
+          m_Items: []
+        m_Value: Vous jouez {0} sur {1}.
+    - rid: 5749675297204076735
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5260989378560
+        m_Metadata:
+          m_Items: []
+        m_Value: "Voler quelle ressource \xE0 {0} ?"
+    - rid: 5749675297204076737
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5262604185600
+        m_Metadata:
+          m_Items: []
+        m_Value: Quelle ressource saboter ?
+    - rid: 5749675297204076739
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5264260935680
+        m_Metadata:
+          m_Items: []
+        m_Value: "Quelle ressource lib\xE9rer du sabotage ?"
+    - rid: 5749675297204076741
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5266009960448
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} (viande ou bois)'
+    - rid: 5749675297204076743
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5267712847872
+        m_Metadata:
+          m_Items: []
+        m_Value: "Leurre : ressources factices \xE0 ajouter au rituel"
+    - rid: 5749675297204076745
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5269596090368
+        m_Metadata:
+          m_Items: []
+        m_Value: "Offrande : ressources \xE0 donner au rituel"
+    - rid: 5749675297204076747
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5271638716416
+        m_Metadata:
+          m_Items: []
+        m_Value: "Prime de sang : 2 ressources gagn\xE9es si vous \xEAtes attaqu\xE9"
+    - rid: 5749675297204076749
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5273576484864
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Pillage : qui voler ?'
+    - rid: 5749675297204076751
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5275514253312
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Silence : qui faire taire ?'
+    - rid: 5749675297204076753
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5277422661632
+        m_Metadata:
+          m_Items: []
+        m_Value: "Coup d'\u0153il : chez qui regarder ?"
+    - rid: 5749675297204076755
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5279196852224
+        m_Metadata:
+          m_Items: []
+        m_Value: "Sacrifice : qui prot\xE9ger ?"
+    - rid: 5749675297204076757
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5281071706112
+        m_Metadata:
+          m_Items: []
+        m_Value: "Ruse obscure : quelles actions de nuit r\xE9v\xE9ler ?"
+    - rid: 5749675297204076759
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5282896228352
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Combat : qui attaquer ?'
+    - rid: 5749675297204076761
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5285169541120
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Attaque : quelle victime ?'
+    - rid: 5749675297204076763
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5286952120320
+        m_Metadata:
+          m_Items: []
+        m_Value: Choisissez un joueur
+    - rid: 5749675297204076765
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5288667590656
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Soin de groupe : qui soigner ?'
+    - rid: 5749675297204076767
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5290387255296
+        m_Metadata:
+          m_Items: []
+        m_Value: "Attaque group\xE9e : qui attaquer ?"
+    - rid: 5749675297204076769
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5292182417408
+        m_Metadata:
+          m_Items: []
+        m_Value: "Vote envoy\xE9 contre {0}."
+    - rid: 5749675297204076771
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5294157934592
+        m_Metadata:
+          m_Items: []
+        m_Value: "Vous \xEAtes le Wendigo"
+    - rid: 5749675297204076773
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5295789518848
+        m_Metadata:
+          m_Items: []
+        m_Value: "Vous \xEAtes un Survivant"
+    - rid: 5749675297204076775
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5297534349312
+        m_Metadata:
+          m_Items: []
+        m_Value: "Tuez les survivants ou emp\xEAchez le rituel pendant 6 jours et 6 nuits. Attaquez la nuit."
+    - rid: 5749675297204076777
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5299182710784
+        m_Metadata:
+          m_Items: []
+        m_Value: "Compl\xE9tez le rituel (6 viandes + 6 bois) ou d\xE9masquez et tuez le Wendigo."
+    - rid: 5749675297204076779
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5300839460864
+        m_Metadata:
+          m_Items: []
+        m_Value: En attente des autres joueurs...
+    - rid: 5749675297204076781
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5302466850816
+        m_Metadata:
+          m_Items: []
+        m_Value: "Connexion \xE0 l'h\xF4te perdue."
+    - rid: 5749675297204076783
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5304081657856
+        m_Metadata:
+          m_Items: []
+        m_Value: "Compl\xE9tez votre main avant de finir le tour."
+    - rid: 5749675297204076785
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5305725825024
+        m_Metadata:
+          m_Items: []
+        m_Value: "La nuit {0} tombe. Vos actions resteront secr\xE8tes jusqu'\xE0 l'aube."
+    - rid: 5749675297204076787
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5307403546624
+        m_Metadata:
+          m_Items: []
+        m_Value: "{0} pos\xE9e face cach\xE9e."
+    - rid: 5749675297204076789
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5309471338496
+        m_Metadata:
+          m_Items: []
+        m_Value: +{1} {2}
+    - rid: 5749675297204076791
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5311358775296
+        m_Metadata:
+          m_Items: []
+        m_Value: "{0} r\xE9colte {1} {2}"
+    - rid: 5749675297204076793
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5313279766528
+        m_Metadata:
+          m_Items: []
+        m_Value: "R\xE9colte de {1} sabot\xE9e !"
+    - rid: 5749675297204076795
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5315272060928
+        m_Metadata:
+          m_Items: []
+        m_Value: "La r\xE9colte de {0} est sabot\xE9e !"
+    - rid: 5749675297204076797
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5316886867968
+        m_Metadata:
+          m_Items: []
+        m_Value: Cette nuit, {0} {1} ont rejoint le rituel.
+    - rid: 5749675297204076799
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5318484897792
+        m_Metadata:
+          m_Items: []
+        m_Value: Vous offrez {1} {2} au rituel
+    - rid: 5749675297204076801
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5320133259264
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} offre {1} {2} au rituel'
+    - rid: 5749675297204076803
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5322003918848
+        m_Metadata:
+          m_Items: []
+        m_Value: "Le rituel \xE9tait truqu\xE9 ! {0} ressource(s) du Leurre disparaissent."
+    - rid: 5749675297204076805
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5323677446144
+        m_Metadata:
+          m_Items: []
+        m_Value: "On vous a vol\xE9 1 {1} cette nuit !"
+    - rid: 5749675297204076807
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5325321613312
+        m_Metadata:
+          m_Items: []
+        m_Value: "Quelqu'un a vol\xE9 1 {1} \xE0 {0} cette nuit"
+    - rid: 5749675297204076809
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5326957391872
+        m_Metadata:
+          m_Items: []
+        m_Value: "{0} vole 1 {2} \xE0 {1}"
+    - rid: 5749675297204076811
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5328597364736
+        m_Metadata:
+          m_Items: []
+        m_Value: "Votre Anti-vol a bloqu\xE9 un vol !"
+    - rid: 5749675297204076813
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5330233143296
+        m_Metadata:
+          m_Items: []
+        m_Value: L'Anti-vol de {0} bloque un vol !
+    - rid: 5749675297204076815
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5331873116160
+        m_Metadata:
+          m_Items: []
+        m_Value: "{0} n'a pas de {1} : vol rat\xE9."
+    - rid: 5749675297204076817
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5333659889664
+        m_Metadata:
+          m_Items: []
+        m_Value: Vous perdez {1} PV !
+    - rid: 5749675297204076819
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5335287279616
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} perd {1} PV'
+    - rid: 5749675297204076821
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5336927252480
+        m_Metadata:
+          m_Items: []
+        m_Value: Vous regagnez {1} PV
+    - rid: 5749675297204076823
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5338617556992
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} regagne {1} PV'
+    - rid: 5749675297204076825
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5340228169728
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Vous fuyez : l''attaque vous rate !'
+    - rid: 5749675297204076827
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5341901697024
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} fuit : l''attaque le rate !'
+    - rid: 5749675297204076829
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5343847854080
+        m_Metadata:
+          m_Items: []
+        m_Value: "Votre Pi\xE8ge r\xE9duit les d\xE9g\xE2ts !"
+    - rid: 5749675297204076831
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5345466855424
+        m_Metadata:
+          m_Items: []
+        m_Value: "Un Pi\xE8ge prot\xE8ge {0} !"
+    - rid: 5749675297204076833
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5347182325760
+        m_Metadata:
+          m_Items: []
+        m_Value: "Prime de sang : +{1} viande, +{2} bois (et +1 d\xE9g\xE2t)"
+    - rid: 5749675297204076835
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5348943933440
+        m_Metadata:
+          m_Items: []
+        m_Value: "La Prime de sang de {0} se d\xE9clenche"
+    - rid: 5749675297204076837
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5350978170880
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} se sacrifie pour {1} !'
+    - rid: 5749675297204076839
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5352702029824
+        m_Metadata:
+          m_Items: []
+        m_Value: "Bagarre : +1 d\xE9g\xE2t !"
+    - rid: 5749675297204076841
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5354316836864
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Bagarre : {0} frappe plus fort !'
+    - rid: 5749675297204076843
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5355973586944
+        m_Metadata:
+          m_Items: []
+        m_Value: "Vous \xEAtes mort. {1}"
+    - rid: 5749675297204076845
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5357634531328
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} est mort. {1}'
+    - rid: 5749675297204076847
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5359253532672
+        m_Metadata:
+          m_Items: []
+        m_Value: "C'\xE9tait le Wendigo !"
+    - rid: 5749675297204076849
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5360952225792
+        m_Metadata:
+          m_Items: []
+        m_Value: "C'\xE9tait un survivant."
+    - rid: 5749675297204076851
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5362571227136
+        m_Metadata:
+          m_Items: []
+        m_Value: Vous mangez 1 viande.
+    - rid: 5749675297204076853
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5364173451264
+        m_Metadata:
+          m_Items: []
+        m_Value: "Rien \xE0 manger : vous perdez 1 PV."
+    - rid: 5749675297204076855
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5365922476032
+        m_Metadata:
+          m_Items: []
+        m_Value: "{0} n'a rien \xE0 manger"
+    - rid: 5749675297204076857
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5367587614720
+        m_Metadata:
+          m_Items: []
+        m_Value: "Sabotage ! Personne ne peut r\xE9colter de viande pendant une nuit et un jour."
+    - rid: 5749675297204076859
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5369240170496
+        m_Metadata:
+          m_Items: []
+        m_Value: "Sabotage ! Personne ne peut r\xE9colter de bois pendant une nuit et un jour."
+    - rid: 5749675297204076861
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5371064692736
+        m_Metadata:
+          m_Items: []
+        m_Value: "Le sabotage de la viande est lev\xE9."
+    - rid: 5749675297204076863
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5372985683968
+        m_Metadata:
+          m_Items: []
+        m_Value: "Le sabotage du bois est lev\xE9."
+    - rid: 5749675297204076865
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5374877315072
+        m_Metadata:
+          m_Items: []
+        m_Value: "Tous les pi\xE8ges sont d\xE9truits ({0})."
+    - rid: 5749675297204076867
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5376815083520
+        m_Metadata:
+          m_Items: []
+        m_Value: "{0} a expir\xE9."
+    - rid: 5749675297204076869
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5378736074752
+        m_Metadata:
+          m_Items: []
+        m_Value: "Vous \xEAtes r\xE9duit au silence pour une journ\xE9e."
+    - rid: 5749675297204076871
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5380480905216
+        m_Metadata:
+          m_Items: []
+        m_Value: "{0} est r\xE9duit au silence pour une journ\xE9e."
+    - rid: 5749675297204076873
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5382297038848
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Motivation : +1 point d''action'
+    - rid: 5749675297204076875
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5383953788928
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} gagne 1 point d''action'
+    - rid: 5749675297204076877
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5385585373184
+        m_Metadata:
+          m_Items: []
+        m_Value: "Le village se r\xE9unit : vote d'attaque group\xE9e !"
+    - rid: 5749675297204076879
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5387229540352
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} lance un vote : {1}'
+    - rid: 5749675297204076881
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5388882096128
+        m_Metadata:
+          m_Items: []
+        m_Value: "\xC9galit\xE9 : le vote n'a aucun effet."
+    - rid: 5749675297204076883
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5390564012032
+        m_Metadata:
+          m_Items: []
+        m_Value: "Le vote d\xE9signe {0}."
+    - rid: 5749675297204076885
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5392183013376
+        m_Metadata:
+          m_Items: []
+        m_Value: "Leurre : {0} fausse(s) ressource(s) ajout\xE9e(s) au rituel."
+    - rid: 5749675297204076887
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5393810403328
+        m_Metadata:
+          m_Items: []
+        m_Value: "{0} Le Wendigo \xE9tait {1}."
+    - rid: 5749675297204076889
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5395441987584
+        m_Metadata:
+          m_Items: []
+        m_Value: Le rituel est accompli.
+    - rid: 5749675297204076891
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5397115514880
+        m_Metadata:
+          m_Items: []
+        m_Value: Le Wendigo est mort.
+    - rid: 5749675297204076893
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5398747099136
+        m_Metadata:
+          m_Items: []
+        m_Value: Tous les survivants sont morts.
+    - rid: 5749675297204076895
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5400433209344
+        m_Metadata:
+          m_Items: []
+        m_Value: "Le Wendigo a surv\xE9cu 6 jours et 6 nuits."
+    - rid: 5749675297204076897
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5402119319552
+        m_Metadata:
+          m_Items: []
+        m_Value: "Massacre r\xE9ussi !"
+    - rid: 5749675297204076899
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5403755098112
+        m_Metadata:
+          m_Items: []
+        m_Value: "Vous avez \xE9chou\xE9 \xE0 chasser les survivants..."
+    - rid: 5749675297204076901
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5405386682368
+        m_Metadata:
+          m_Items: []
+        m_Value: "\xC9chec complet..."
+    - rid: 5749675297204076903
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5407043432448
+        m_Metadata:
+          m_Items: []
+        m_Value: Mission accomplie !
+    - rid: 5749675297204076905
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5408746319872
+        m_Metadata:
+          m_Items: []
+        m_Value: "Sabot\xE9 !"
+    - rid: 5749675297204076907
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5410671505408
+        m_Metadata:
+          m_Items: []
+        m_Value: Anti-vol !
+    - rid: 5749675297204076909
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5412768657408
+        m_Metadata:
+          m_Items: []
+        m_Value: Esquive !
+    - rid: 5749675297204076911
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5414454767616
+        m_Metadata:
+          m_Items: []
+        m_Value: "Pi\xE8ge !"
+    - rid: 5749675297204076913
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5416086351872
+        m_Metadata:
+          m_Items: []
+        m_Value: Sacrifice !
+    - rid: 5749675297204076915
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5417793433600
+        m_Metadata:
+          m_Items: []
+        m_Value: Bagarre +1
+    - rid: 5749675297204076917
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5419466960896
+        m_Metadata:
+          m_Items: []
+        m_Value: "Affam\xE9"
+    - rid: 5749675297204076919
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5421102739456
+        m_Metadata:
+          m_Items: []
+        m_Value: Silence
+    - rid: 5749675297204076921
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5422788849664
+        m_Metadata:
+          m_Items: []
+        m_Value: +1 PA
+    - rid: 5749675297204076923
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5424441405440
+        m_Metadata:
+          m_Items: []
+        m_Value: "D\xE9sign\xE9 !"
+    - rid: 5749675297204076925
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5426064601088
+        m_Metadata:
+          m_Items: []
+        m_Value: Divination de {0}
+    - rid: 5749675297204076927
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5427704573952
+        m_Metadata:
+          m_Items: []
+        m_Value: "Carte face cach\xE9e de {0}"
+    - rid: 5749675297204076929
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5429344546816
+        m_Metadata:
+          m_Items: []
+        m_Value: "Aucune carte face cach\xE9e."
+    - rid: 5749675297204076931
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5430967742464
+        m_Metadata:
+          m_Items: []
+        m_Value: "Actions de {0} la nuit derni\xE8re"
+    - rid: 5749675297204076933
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5432649658368
+        m_Metadata:
+          m_Items: []
+        m_Value: Aucune action.
+    - rid: 5749675297204076935
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5434574843904
+        m_Metadata:
+          m_Items: []
+        m_Value: viande
+    - rid: 5749675297204076937
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5436395171840
+        m_Metadata:
+          m_Items: []
+        m_Value: viandes
+    - rid: 5749675297204076939
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5438328745984
+        m_Metadata:
+          m_Items: []
+        m_Value: bois
+    - rid: 5749675297204076941
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5440388149248
+        m_Metadata:
+          m_Items: []
+        m_Value: bois
+    - rid: 5749675297204076943
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5442208477184
+        m_Metadata:
+          m_Items: []
+        m_Value: Cette carte n'est plus dans votre main.
+    - rid: 5749675297204076945
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5443928141824
+        m_Metadata:
+          m_Items: []
+        m_Value: Plus assez de points d'action.
+    - rid: 5749675297204076947
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5445865910272
+        m_Metadata:
+          m_Items: []
+        m_Value: Seul le Wendigo a ces actions.
+    - rid: 5749675297204076949
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5448126640128
+        m_Metadata:
+          m_Items: []
+        m_Value: Ce n'est pas une action du Wendigo.
+    - rid: 5749675297204076951
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5449783390208
+        m_Metadata:
+          m_Items: []
+        m_Value: Le Wendigo n'attaque que la nuit.
+    - rid: 5749675297204076953
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5451456917504
+        m_Metadata:
+          m_Items: []
+        m_Value: "Vous avez d\xE9j\xE0 attaqu\xE9 cette nuit."
+    - rid: 5749675297204076955
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5453168193536
+        m_Metadata:
+          m_Items: []
+        m_Value: "Plus de d\xE9fausse possible ce tour-ci."
+    - rid: 5749675297204076957
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5454946578432
+        m_Metadata:
+          m_Items: []
+        m_Value: Votre main est pleine.
+    - rid: 5749675297204076959
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5456662048768
+        m_Metadata:
+          m_Items: []
+        m_Value: Les deux pioches sont vides.
+    - rid: 5749675297204076961
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5458327187456
+        m_Metadata:
+          m_Items: []
+        m_Value: Aucun vote en cours.
+    - rid: 5749675297204076963
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5460063629312
+        m_Metadata:
+          m_Items: []
+        m_Value: Les morts ne votent pas.
+    - rid: 5749675297204076965
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5461800071168
+        m_Metadata:
+          m_Items: []
+        m_Value: "Vous \xEAtes r\xE9duit au silence : pas de vote."
+    - rid: 5749675297204076967
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5463494569984
+        m_Metadata:
+          m_Items: []
+        m_Value: "Vous avez d\xE9j\xE0 vot\xE9."
+    - rid: 5749675297204076969
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5465184874496
+        m_Metadata:
+          m_Items: []
+        m_Value: "Ce joueur ne peut pas \xEAtre d\xE9sign\xE9."
+    - rid: 5749675297204076971
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5466820653056
+        m_Metadata:
+          m_Items: []
+        m_Value: Un vote est en cours.
+    - rid: 5749675297204076973
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5468469014528
+        m_Metadata:
+          m_Items: []
+        m_Value: La partie n'est pas en cours.
+    - rid: 5749675297204076975
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5470184484864
+        m_Metadata:
+          m_Items: []
+        m_Value: Ce n'est pas votre tour.
+    - rid: 5749675297204076977
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5471824457728
+        m_Metadata:
+          m_Items: []
+        m_Value: Choisissez un autre joueur vivant.
+    - rid: 5749675297204076979
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5473544122368
+        m_Metadata:
+          m_Items: []
+        m_Value: Choisissez un joueur vivant.
+    - rid: 5749675297204076981
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5475368644608
+        m_Metadata:
+          m_Items: []
+        m_Value: Choisissez au moins une ressource.
+    - rid: 5749675297204076983
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5477096697856
+        m_Metadata:
+          m_Items: []
+        m_Value: Pas assez de ressources.
+    - rid: 5749675297204076985
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5478807973888
+        m_Metadata:
+          m_Items: []
+        m_Value: Le Leurre demande d'avoir exactement 2 ressources.
+    - rid: 5749675297204076987
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5480603136000
+        m_Metadata:
+          m_Items: []
+        m_Value: Le Leurre ajoute une ou deux ressources.
+    - rid: 5749675297204076989
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5482406686720
+        m_Metadata:
+          m_Items: []
+        m_Value: Choisissez deux ressources.
+    - rid: 5749675297204076991
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5484092796928
+        m_Metadata:
+          m_Items: []
+        m_Value: "Cr\xE9er"
+    - rid: 5749675297204076993
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5485778907136
+        m_Metadata:
+          m_Items: []
+        m_Value: Rejoindre
+    - rid: 5749675297204076995
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5487431462912
+        m_Metadata:
+          m_Items: []
+        m_Value: "Cin\xE9matique"
+    - rid: 5749675297204076997
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5489058852864
+        m_Metadata:
+          m_Items: []
+        m_Value: Cartes
+    - rid: 5749675297204076999
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5490686242816
+        m_Metadata:
+          m_Items: []
+        m_Value: "Pr\xEAt"
+    - rid: 5749675297204077001
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5492384935936
+        m_Metadata:
+          m_Items: []
+        m_Value: Lancer la partie
+    - rid: 5749675297204077003
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5494016520192
+        m_Metadata:
+          m_Items: []
+        m_Value: Entrer son nom...
+    - rid: 5749675297204077005
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5495685853184
+        m_Metadata:
+          m_Items: []
+        m_Value: Nom de la session
+    - rid: 5749675297204077007
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5497611038720
+        m_Metadata:
+          m_Items: []
+        m_Value: Nom de la session...
+    - rid: 5749675297204077009
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5499569778688
+        m_Metadata:
+          m_Items: []
+        m_Value: Code de la session...
+    - rid: 5749675297204077011
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5501385912320
+        m_Metadata:
+          m_Items: []
+        m_Value: Nom du joueur
+    - rid: 5749675297204077013
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5503273349120
+        m_Metadata:
+          m_Items: []
+        m_Value: Retour au menu
+    - rid: 5749675297204077015
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5505190146048
+        m_Metadata:
+          m_Items: []
+        m_Value: Coller
+    - rid: 5749675297204077017
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5506880450560
+        m_Metadata:
+          m_Items: []
+        m_Value: Copier
+    - rid: 5749675297204077019
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5508524617728
+        m_Metadata:
+          m_Items: []
+        m_Value: Exclure
+    - rid: 5749675297204077021
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5510189756416
+        m_Metadata:
+          m_Items: []
+        m_Value: Cartes Actions
+    - rid: 5749675297204077023
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5511913615360
+        m_Metadata:
+          m_Items: []
+        m_Value: Cartes Ressources
+    - rid: 5749675297204077025
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5513591336960
+        m_Metadata:
+          m_Items: []
+        m_Value: Cartes Passives
+    - rid: 5749675297204077027
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5515361333248
+        m_Metadata:
+          m_Items: []
+        m_Value: CARTES WENDIGO
+    - rid: 5749675297204077029
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5517131329536
+        m_Metadata:
+          m_Items: []
+        m_Value: "R\xC9GLAGES"
+    - rid: 5749675297204077031
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5518989406208
+        m_Metadata:
+          m_Items: []
+        m_Value: "G\xE9n\xE9ral"
+    - rid: 5749675297204077033
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5520704876544
+        m_Metadata:
+          m_Items: []
+        m_Value: Musique
+    - rid: 5749675297204077035
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5522361626624
+        m_Metadata:
+          m_Items: []
+        m_Value: Effets
+    - rid: 5749675297204077037
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5524026765312
+        m_Metadata:
+          m_Items: []
+        m_Value: Voix
+    - rid: 5749675297204077039
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5525683515392
+        m_Metadata:
+          m_Items: []
+        m_Value: Langue
+    - rid: 5749675297204077041
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5527533203456
+        m_Metadata:
+          m_Items: []
+        m_Value: Sous-titres
+    - rid: 5749675297204077043
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5529248673792
+        m_Metadata:
+          m_Items: []
+        m_Value: Micro requis
+    - rid: 5749675297204077045
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5530876063744
+        m_Metadata:
+          m_Items: []
+        m_Value: Cette application a besoin du micro pour fonctionner correctement.
+    - rid: 5749675297204077047
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5532553785344
+        m_Metadata:
+          m_Items: []
+        m_Value: "Permission bloqu\xE9e"
+    - rid: 5749675297204077049
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5534202146816
+        m_Metadata:
+          m_Items: []
+        m_Value: "Veuillez activer manuellement le micro dans les param\xE8tres."
+    - rid: 5749675297204077051
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5535921811456
+        m_Metadata:
+          m_Items: []
+        m_Value: "Activ\xE9s"
+    - rid: 5749675297204077053
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5537683419136
+        m_Metadata:
+          m_Items: []
+        m_Value: "D\xE9sactiv\xE9s"
+    - rid: 5749675297204077055
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5539495358464
+        m_Metadata:
+          m_Items: []
+        m_Value: "Fran\xE7ais"
+    - rid: 5749675297204077057
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5541168885760
+        m_Metadata:
+          m_Items: []
+        m_Value: English
+    - rid: 5749675297204077059
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5542985019392
+        m_Metadata:
+          m_Items: []
+        m_Value: Passer

@@ -436,6 +436,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2499663704193919772, guid: 09f1b3889c2b9314eb64cd88d9a5a395, type: 3}
       insertIndex: -1
       addedObject: {fileID: 112200154}
+    - targetCorrespondingSourceObject: {fileID: 2238026052043663111, guid: 09f1b3889c2b9314eb64cd88d9a5a395, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 112200156}
   m_SourcePrefab: {fileID: 100100000, guid: 09f1b3889c2b9314eb64cd88d9a5a395, type: 3}
 --- !u!224 &112200152 stripped
 RectTransform:
@@ -461,6 +464,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   videoCanvas: {fileID: 1627601715}
   audioSource: {fileID: 1721544586}
+--- !u!1 &112200155 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2238026052043663111, guid: 09f1b3889c2b9314eb64cd88d9a5a395, type: 3}
+  m_PrefabInstance: {fileID: 112200151}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &112200156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 112200155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: menu.cinematic
 --- !u!114 &237855274 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7348976467278111055, guid: 6632143f5ca36ef489231b137101b9e5, type: 3}
@@ -1120,6 +1142,7 @@ GameObject:
   - component: {fileID: 1627601717}
   - component: {fileID: 1627601716}
   - component: {fileID: 1627601720}
+  - component: {fileID: 1627601721}
   m_Layer: 5
   m_Name: Video Canvas
   m_TagString: Untagged
@@ -1236,6 +1259,67 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1627601721
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1627601715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc9b0321df480494b8b2efafcea7617a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Menu.CutsceneView
+  lines:
+  - start: 0
+    end: 6.8
+    key: cutscene.01
+  - start: 7.52
+    end: 14.2
+    key: cutscene.02
+  - start: 14.76
+    end: 20.2
+    key: cutscene.03
+  - start: 20.76
+    end: 24.2
+    key: cutscene.04
+  - start: 24.6
+    end: 28.6
+    key: cutscene.05
+  - start: 29
+    end: 31.9
+    key: cutscene.06
+  - start: 31.96
+    end: 35
+    key: cutscene.07
+  - start: 35.44
+    end: 38.4
+    key: cutscene.08
+  - start: 38.56
+    end: 43.3
+    key: cutscene.09
+  - start: 43.52
+    end: 47.7
+    key: cutscene.10
+  - start: 48
+    end: 51
+    key: cutscene.11
+  - start: 51.36
+    end: 58
+    key: cutscene.12
+  - start: 58.44
+    end: 64
+    key: cutscene.13
+  - start: 64.44
+    end: 68.8
+    key: cutscene.14
+  - start: 68.92
+    end: 73
+    key: cutscene.15
+  - start: 73.56
+    end: 80
+    key: cutscene.16
 --- !u!1 &1637819668
 GameObject:
   m_ObjectHideFlags: 0

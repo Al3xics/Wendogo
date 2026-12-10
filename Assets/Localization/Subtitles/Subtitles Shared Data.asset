@@ -1,0 +1,428 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19403, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: Subtitles Shared Data
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.SharedTableData
+  m_TableCollectionName: Subtitles
+  m_TableCollectionNameGuid: bd082e0f2372d1641b2ab4d83b75d484
+  m_KeyGenerator:
+    rid: 5749675292040102834
+  m_Entries:
+  - m_Id: 2963746816
+    m_Key: voice.Cycle_Night_Start_1_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4595331072
+    m_Key: voice.Cycle_Night_Start_2_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6314995712
+    m_Key: voice.Cycle_Night_Start_3_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8194043904
+    m_Key: voice.Cycle_Night_Start_4_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9783685120
+    m_Key: voice.Cycle_Night_Start_5_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11377520640
+    m_Key: voice.Cycle_Day_Start_1_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13105573888
+    m_Key: voice.Cycle_Day_Start_2_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14737158144
+    m_Key: voice.Cycle_Day_Start_3_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16343576576
+    m_Key: voice.Cycle_Day_Start_4_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18306510848
+    m_Key: voice.Cycle_Day_Start_5_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19904540672
+    m_Key: voice.When_Player_Die_1_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21540319232
+    m_Key: voice.When_Player_Die_2_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23146737664
+    m_Key: voice.When_Player_Die_3_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24757350400
+    m_Key: voice.When_Player_Die_4_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26581872640
+    m_Key: voice.When_Player_Die_5_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28960043008
+    m_Key: voice.All_Rituel_Completed_1_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30558072832
+    m_Key: voice.All_Rituel_Completed_2_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32248377344
+    m_Key: voice.All_Rituel_Completed_3_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34119036928
+    m_Key: voice.Rituel_Food_Complet_1_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35930976256
+    m_Key: voice.Rituel_Food_Complet_2_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37654835200
+    m_Key: voice.Rituel_Food_Complet_3_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39269642240
+    m_Key: voice.Rituel_Food_Complet_4_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40951558144
+    m_Key: voice.Rituel_Sabotage_1_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42537005056
+    m_Key: voice.Rituel_Sabotage_2_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44130840576
+    m_Key: voice.Rituel_Wood_Complet_1_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45745647616
+    m_Key: voice.Rituel_Wood_Complet_2_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47410786304
+    m_Key: voice.Rituel_Wood_Complet_3_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49151422464
+    m_Key: voice.Wendigo_Wins_1_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50883670016
+    m_Key: voice.Wendigo_Wins_2_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52498477056
+    m_Key: voice.Wendigo_Wins_3_D
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54096506880
+    m_Key: voice.Cycle_Day_Start_1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55753256960
+    m_Key: voice.Cycle_Day_Start_2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57380646912
+    m_Key: voice.Cycle_Day_Start_3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59066757120
+    m_Key: voice.Cycle_Day_Start_4
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60748673024
+    m_Key: voice.Cycle_Day_Start_5
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62376062976
+    m_Key: voice.Cycle_Night_Start_1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64414494720
+    m_Key: voice.Cycle_Night_Start_2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 66088022016
+    m_Key: voice.Cycle_Night_Start_3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67967070208
+    m_Key: voice.Cycle_Night_Start_4
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 69711900672
+    m_Key: voice.Cycle_Night_Start_5
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71586754560
+    m_Key: voice.Cycle_Night_Start_6
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73402888192
+    m_Key: voice.When_Player_Die_1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 75156107264
+    m_Key: voice.When_Player_Die_2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 76804468736
+    m_Key: voice.When_Player_Die_3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78419275776
+    m_Key: voice.When_Player_Die_4
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80025694208
+    m_Key: voice.When_Player_Die_5
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81653084160
+    m_Key: voice.All_Rituel_Completed_1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83255308288
+    m_Key: voice.All_Rituel_Completed_2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84870115328
+    m_Key: voice.All_Rituel_Completed_3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86501699584
+    m_Key: voice.Rituel_Food_Complet_1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88103923712
+    m_Key: voice.Rituel_Food_Complet_2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89764868096
+    m_Key: voice.Rituel_Food_Complet_3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91832659968
+    m_Key: voice.Rituel_Food_Complet_4
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93694930944
+    m_Key: voice.Rituel_Sabotage_1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95553007616
+    m_Key: voice.Rituel_Sabotage_2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 97473998848
+    m_Key: voice.Rituel_Wood_Completed_1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 99231412224
+    m_Key: voice.Rituel_Wood_Completed_2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 100984631296
+    m_Key: voice.Rituel_Wood_Completed_3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 102557495296
+    m_Key: voice.Vote_Triggers_1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 104172302336
+    m_Key: voice.Vote_Triggers_2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 105795497984
+    m_Key: voice.Vote_Triggers_3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107464830976
+    m_Key: voice.Wendigo_Wins_1
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109104803840
+    m_Key: voice.Wendigo_Wins_2
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110698639360
+    m_Key: voice.Wendigo_Wins_3
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112326029312
+    m_Key: cutscene.01
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 113932447744
+    m_Key: cutscene.02
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115740192768
+    m_Key: cutscene.03
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 117522771968
+    m_Key: cutscene.04
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119166939136
+    m_Key: cutscene.05
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 120861437952
+    m_Key: cutscene.06
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 122648211456
+    m_Key: cutscene.07
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124246241280
+    m_Key: cutscene.08
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 125890408448
+    m_Key: cutscene.09
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127685570560
+    m_Key: cutscene.10
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 129371680768
+    m_Key: cutscene.11
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130982293504
+    m_Key: cutscene.12
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132639043584
+    m_Key: cutscene.13
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 134639726592
+    m_Key: cutscene.14
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136338419712
+    m_Key: cutscene.15
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138074861568
+    m_Key: cutscene.16
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5749675292040102834
+      type: {class: DistributedUIDGenerator, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_CustomEpoch: 1796918364260

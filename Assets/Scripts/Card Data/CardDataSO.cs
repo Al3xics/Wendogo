@@ -17,5 +17,5 @@ public class CardDataSO : ScriptableObject
     public int ID;
     [Tooltip("Analytics event recorded when this card is played. Empty: none.")]
     public string analyticsEvent;
-    [TextArea(2, 6)] public string effectDescription;
+    // The card's name and rules text are in the Cards string table: card.{Kind} and card.{Kind}.effect.
 }

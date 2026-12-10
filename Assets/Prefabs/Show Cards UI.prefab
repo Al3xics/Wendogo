@@ -136,6 +136,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 740193589ea7d634699c487a66fa0497, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 21
+  hasKind: 1
 --- !u!1 &900979585192206991
 GameObject:
   m_ObjectHideFlags: 0
@@ -272,6 +274,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 2bbaad6ec4dd038498dda3ffe5f2e7a2, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 23
+  hasKind: 1
 --- !u!1 &952676682429278576
 GameObject:
   m_ObjectHideFlags: 0
@@ -408,6 +412,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: eb61eb1c255aab546bfcc07820440c69, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 8
+  hasKind: 1
 --- !u!1 &1244982310399385832
 GameObject:
   m_ObjectHideFlags: 0
@@ -419,6 +425,7 @@ GameObject:
   - component: {fileID: 3418133219000636052}
   - component: {fileID: 5806983783403741537}
   - component: {fileID: 2933655239432335893}
+  - component: {fileID: 6125733865216352485}
   m_Layer: 5
   m_Name: Cartes Actions Titre Shadow
   m_TagString: Untagged
@@ -547,6 +554,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &6125733865216352485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1244982310399385832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: cards.actions
 --- !u!1 &1409111697222393034
 GameObject:
   m_ObjectHideFlags: 0
@@ -759,6 +780,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: fa4961fd22d18b848bcfd7efdee88bae, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 20
+  hasKind: 1
 --- !u!1 &1807852901184088594
 GameObject:
   m_ObjectHideFlags: 0
@@ -942,6 +965,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: deed605faafcf22449f73113cf54d6a2, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 15
+  hasKind: 1
 --- !u!1 &1858646776224467800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1078,6 +1103,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 9fdd63ea6401f3845a4a6755fdfb8618, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 4
+  hasKind: 1
 --- !u!1 &2222291855717094035
 GameObject:
   m_ObjectHideFlags: 0
@@ -1325,7 +1352,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6778046669355387713
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1442,6 +1469,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 35c8cbc6d2674e14e9fd415b98c8a01c, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 0
+  hasKind: 0
 --- !u!1 &2747501007630243985
 GameObject:
   m_ObjectHideFlags: 0
@@ -1578,6 +1607,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 5524ef815d1c6c142b20c55dc6cbcff4, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 7
+  hasKind: 1
 --- !u!1 &2779979458704232748
 GameObject:
   m_ObjectHideFlags: 0
@@ -1714,6 +1745,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 00716a5278acca04e80c06a28dbd6b9b, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 1
+  hasKind: 1
 --- !u!1 &2916150395063967123
 GameObject:
   m_ObjectHideFlags: 0
@@ -1850,6 +1883,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: b6a20ab16018209488333f16cbb019f9, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 19
+  hasKind: 1
 --- !u!1 &3139540529927947080
 GameObject:
   m_ObjectHideFlags: 0
@@ -1861,6 +1896,7 @@ GameObject:
   - component: {fileID: 101529987249368228}
   - component: {fileID: 7828062009849070707}
   - component: {fileID: 1496133796142080690}
+  - component: {fileID: 6156390965704812733}
   m_Layer: 5
   m_Name: Cartes Ressources Titre Shadow
   m_TagString: Untagged
@@ -1989,6 +2025,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &6156390965704812733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3139540529927947080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: cards.resources
 --- !u!1 &3239655395899422708
 GameObject:
   m_ObjectHideFlags: 0
@@ -2201,6 +2251,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 6a7d0e58980a0cf45801a942a87f230c, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 11
+  hasKind: 1
 --- !u!1 &3512369972791628524
 GameObject:
   m_ObjectHideFlags: 0
@@ -2337,6 +2389,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 4b792f257b432a7438b5c11c1fdc83ad, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 14
+  hasKind: 1
 --- !u!1 &3539623662969653525
 GameObject:
   m_ObjectHideFlags: 0
@@ -2424,6 +2478,7 @@ GameObject:
   - component: {fileID: 6651576830651783620}
   - component: {fileID: 3180619314827061664}
   - component: {fileID: 8018154697368680674}
+  - component: {fileID: 654175155000232081}
   m_Layer: 5
   m_Name: Cartes Passive Titre
   m_TagString: Untagged
@@ -2552,6 +2607,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &654175155000232081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3677927074170109616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: cards.passives
 --- !u!1 &4339736346611471730
 GameObject:
   m_ObjectHideFlags: 0
@@ -2809,6 +2878,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 56052989361f1b74ab8cf7847a994a00, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 6
+  hasKind: 1
 --- !u!1 &4883664789811991216
 GameObject:
   m_ObjectHideFlags: 0
@@ -2820,6 +2891,7 @@ GameObject:
   - component: {fileID: 9043527981237671479}
   - component: {fileID: 3771643240456639395}
   - component: {fileID: 4258590944561430300}
+  - component: {fileID: 4163736438298382067}
   m_Layer: 5
   m_Name: Cartes Actions Titre
   m_TagString: Untagged
@@ -2948,6 +3020,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &4163736438298382067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4883664789811991216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: cards.actions
 --- !u!1 &4964077943530614588
 GameObject:
   m_ObjectHideFlags: 0
@@ -3084,6 +3170,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 86344ff0b07c5634ab2e0daf0770d7d0, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 18
+  hasKind: 1
 --- !u!1 &5025608246673744778
 GameObject:
   m_ObjectHideFlags: 0
@@ -3095,6 +3183,7 @@ GameObject:
   - component: {fileID: 6746411371207883921}
   - component: {fileID: 6372491970085557339}
   - component: {fileID: 5732101941996166604}
+  - component: {fileID: 628558821707595565}
   m_Layer: 5
   m_Name: Cartes Ressources Titre
   m_TagString: Untagged
@@ -3223,6 +3312,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &628558821707595565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5025608246673744778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: cards.resources
 --- !u!1 &5204832188560076541
 GameObject:
   m_ObjectHideFlags: 0
@@ -3359,6 +3462,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 030e3dda17976df41b20977a82e91d85, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 3
+  hasKind: 1
 --- !u!1 &5687353561040616925
 GameObject:
   m_ObjectHideFlags: 0
@@ -3495,6 +3600,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 1cbac6a116f351f40a8e02864f394e38, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 12
+  hasKind: 1
 --- !u!1 &5884567968891466269
 GameObject:
   m_ObjectHideFlags: 0
@@ -3506,6 +3613,7 @@ GameObject:
   - component: {fileID: 5007054387349182983}
   - component: {fileID: 5860210556550270046}
   - component: {fileID: 8429604277674722967}
+  - component: {fileID: 2158286757810729665}
   m_Layer: 5
   m_Name: Titre carte wendogo Shadow
   m_TagString: Untagged
@@ -3634,6 +3742,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2158286757810729665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5884567968891466269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: cards.wendigo
 --- !u!1 &6132205184936752966
 GameObject:
   m_ObjectHideFlags: 0
@@ -3824,6 +3946,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 2ecb3f810cb79d74fa99821062014ea8, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 9
+  hasKind: 1
 --- !u!1 &7303408960574335352
 GameObject:
   m_ObjectHideFlags: 0
@@ -3835,6 +3959,7 @@ GameObject:
   - component: {fileID: 5725769921872577291}
   - component: {fileID: 6981193447213428990}
   - component: {fileID: 3950485895356522679}
+  - component: {fileID: 3293196082021932856}
   m_Layer: 5
   m_Name: Cartes Passive Titre Shadow
   m_TagString: Untagged
@@ -3963,6 +4088,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3293196082021932856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7303408960574335352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: cards.passives
 --- !u!1 &7360781084066548826
 GameObject:
   m_ObjectHideFlags: 0
@@ -4145,6 +4284,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 2a528ddff5f95784eb8dc42700dda2fe, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 10
+  hasKind: 1
 --- !u!1 &7661306235670327413
 GameObject:
   m_ObjectHideFlags: 0
@@ -4326,6 +4467,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 5bd096f84c193094d8a857a433e7e486, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 16
+  hasKind: 1
 --- !u!1 &7881131961747214678
 GameObject:
   m_ObjectHideFlags: 0
@@ -4626,6 +4769,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 4252de7dc92844d43bdd23ac03b42cfb, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 5
+  hasKind: 1
 --- !u!1 &8298286929834976683
 GameObject:
   m_ObjectHideFlags: 0
@@ -4762,6 +4907,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 52f5145101d1b3f43842253aa2be70c4, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 13
+  hasKind: 1
 --- !u!1 &8306451066804315491
 GameObject:
   m_ObjectHideFlags: 0
@@ -4898,6 +5045,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: d4d0917cec119ee46ab2a7438d53d5ea, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 24
+  hasKind: 1
 --- !u!1 &8836827570321155769
 GameObject:
   m_ObjectHideFlags: 0
@@ -5034,6 +5183,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: ae54487b0eff6b34f8e6e4c7d7427f7f, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 22
+  hasKind: 1
 --- !u!1 &8882802879153238957
 GameObject:
   m_ObjectHideFlags: 0
@@ -5045,6 +5196,7 @@ GameObject:
   - component: {fileID: 7362614527924792907}
   - component: {fileID: 5218123000824716803}
   - component: {fileID: 9098820256470781285}
+  - component: {fileID: 8601816379961642951}
   m_Layer: 5
   m_Name: Titre carte wendogo
   m_TagString: Untagged
@@ -5173,6 +5325,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8601816379961642951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8882802879153238957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cc388e44401e14fac5eccdc1cb1a66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wendogo.LocalizedText
+  table: UI
+  key: cards.wendigo
 --- !u!1 &8920771063919822013
 GameObject:
   m_ObjectHideFlags: 0
@@ -5414,6 +5580,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 75e40e96a1d3e3843954dd1376f7769e, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 2
+  hasKind: 1
 --- !u!1 &9117172143973461501
 GameObject:
   m_ObjectHideFlags: 0
@@ -5550,6 +5718,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: 45347db28ec209740aa8398c70ea283f, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 25
+  hasKind: 1
 --- !u!1 &9192278484421710505
 GameObject:
   m_ObjectHideFlags: 0
@@ -5686,6 +5856,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   imageWithText: {fileID: 21300000, guid: bad1f2b39bcb00a43bc99d544c0daff7, type: 3}
   panel: {fileID: 1807852901184088594}
+  kind: 17
+  hasKind: 1
 --- !u!1001 &8317489535871921248
 PrefabInstance:
   m_ObjectHideFlags: 0

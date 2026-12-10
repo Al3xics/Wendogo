@@ -177,6 +177,9 @@ namespace Wendogo
         // FX sounds are voice lines. They never overlap: each one waits for the previous one to finish,
         // and a line that would wait too long (several events in the same update) is dropped.
         private const float VoiceGap = 0.15f;
+
+        /// <summary>A voice line starts playing (subtitles follow it).</summary>
+        public static event Action<AudioClip> VoiceLineStarted;
         private const float MaxVoiceWait = 6f;
         private float _voiceFreeAt;
 
@@ -203,6 +206,7 @@ namespace Wendogo
             clipPlayable.SetDuration(clip.length);
 
             graph.Play();
+            VoiceLineStarted?.Invoke(clip);
 
             if (fx.waitForSoundEnd)
             {

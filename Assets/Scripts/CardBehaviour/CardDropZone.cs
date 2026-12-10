@@ -97,7 +97,8 @@ namespace Wendogo
             transform.localScale = _idleScale;
             if (_image != null) _image.color = hot ? _idleColor * HotTint : _idleColor;
             if (_label != null && _idleText != null)
-                _label.text = hot ? (isBurning ? "Défausser" : "Jouer !") : _idleText;
+                _label.text = hot ? Loc.T(isBurning ? "zone.discard_hot" : "zone.play_hot")
+                    : _label.TryGetComponent<LocalizedText>(out var idle) ? idle.Value : _idleText;
             if (hot) _pulse = LMotion.Create(_idleScale, _idleScale * 1.06f, 0.35f).WithEase(Ease.InOutSine)
                 .WithLoops(-1, LoopType.Yoyo).BindToLocalScale(transform).AddTo(this);
             else if (armed) _pulse = LMotion.Create(_idleScale, _idleScale * 1.02f, 0.6f).WithEase(Ease.InOutSine)

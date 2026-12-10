@@ -85,7 +85,7 @@ namespace Wendogo
                 if (_seatOf.ContainsKey(id)) { NamesRpc(string.Join("\n", _clientOf.Select(c => _hello[c]))); SendSnapshot(id, new List<MatchEvent>()); }
                 return;
             }
-            _hello[id] = string.IsNullOrWhiteSpace(playerName) ? $"Joueur {_hello.Count + 1}" : playerName.Trim();
+            _hello[id] = string.IsNullOrWhiteSpace(playerName) ? "" : playerName.Trim(); // blank: clients show "Player N"
             TryStartMatch();
         }
 

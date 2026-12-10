@@ -25,8 +25,8 @@ public class NativeMicrophonePermission : MonoBehaviour
 
             ShowExplanationDialog(
                 activity,
-                "Micro requis",
-                "Cette application a besoin du micro pour fonctionner correctement.",
+                Wendogo.Loc.T("android.mic_title"),
+                Wendogo.Loc.T("android.mic_body"),
                 onOk: () =>
                 {
                     // Demander la permission Android
@@ -42,8 +42,8 @@ public class NativeMicrophonePermission : MonoBehaviour
                         // Après refus → rediriger vers paramètres
                         ShowExplanationDialog(
                             activity,
-                            "Permission bloquée",
-                            "Veuillez activer manuellement le micro dans les paramètres.",
+                            Wendogo.Loc.T("android.mic_blocked_title"),
+                            Wendogo.Loc.T("android.mic_blocked_body"),
                             () => OpenAppSettings(activity),
                             () => Application.Quit()
                         );

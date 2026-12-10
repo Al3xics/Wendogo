@@ -37,9 +37,10 @@ namespace Wendogo
         private readonly TMP_Text _stageCaption;
         private readonly CanvasGroup _stageGroup;
 
-        private readonly List<(GameObject go, float until)> _toasts = new();
-        private readonly Queue<(string text, float seconds)> _pending = new();
-        private readonly List<string> _journal = new();
+        private readonly List<(GameObject go, float until, Txt text)> _toasts = new();
+        private readonly Queue<(Txt text, float seconds)> _pending = new();
+        private readonly List<(Txt text, bool header)> _journal = new();
+        private Txt _caption;
         private GameObject _journalPanel;
         private TMP_Text _journalText;
         private ScrollRect _journalScroll;
@@ -98,7 +99,50 @@ namespace Wendogo
             stage.SetActive(false);
 
             BuildJournalButton();
+            BuildSubtitle();
         }
+
+        #region Subtitles
+
+        private RectTransform _subtitle;
+        private TMP_Text _subtitleText;
+        private Txt _subtitleTxt;
+        private float _subtitleUntil;
+
+        private void BuildSubtitle()
+        {
+            _subtitle = Pill("Subtitle", new Vector2(0.5f, 0.035f), new Vector2(740, 70), out _subtitleText, 28);
+            _subtitle.GetComponent<Image>().color = new Color(0, 0, 0, 0.72f);
+            Object.Destroy(_subtitle.GetComponent<Outline>());
+            _subtitleText.fontStyle = FontStyles.Italic;
+            _subtitleText.color = new Color(1f, 0.95f, 0.8f);
+            _subtitleText.enableAutoSizing = true;
+            _subtitleText.fontSizeMin = 18;
+            _subtitleText.fontSizeMax = 28;
+            _subtitleText.margin = new Vector4(18, 4, 18, 4);
+            _subtitle.gameObject.SetActive(false);
+        }
+
+        /// <summary>Shows what a voice line says, at the bottom of the screen, while it plays.</summary>
+        public void Subtitle(Txt text, float seconds)
+        {
+            if (text.IsEmpty) return;
+            _subtitleTxt = text;
+            _subtitleUntil = Time.unscaledTime + seconds;
+            SetSubtitleText();
+            _subtitle.gameObject.SetActive(true);
+            _subtitle.SetAsLastSibling();
+        }
+
+        private void SetSubtitleText()
+        {
+            string text = _subtitleTxt.ToString();
+            _subtitleText.text = text;
+            float h = Mathf.Clamp(_subtitleText.GetPreferredValues(text, 704, 0).y + 16, 56, 130);
+            _subtitle.sizeDelta = new Vector2(740, h);
+        }
+
+        #endregion
 
         #region Status line
 
@@ -134,9 +178,9 @@ namespace Wendogo
 
         /// <summary>Shows a short message (two at most on screen) and keeps it in the journal.</summary>
         /// <param name="journal">Also write it in the journal (off for lines a journal header already says).</param>
-        public void Toast(string text, float seconds, bool journal = true)
+        public void Toast(Txt text, float seconds, bool journal = true)
         {
-            if (string.IsNullOrWhiteSpace(text)) return;
+            if (text.IsEmpty) return;
             if (journal) AddToJournal(text);
             _pending.Enqueue((text, seconds));
         }
@@ -145,24 +189,36 @@ namespace Wendogo
         public void ClearToasts()
         {
             _pending.Clear();
-            foreach (var (go, _) in _toasts) Fade(go);
+            foreach (var (go, _, _) in _toasts) Fade(go);
             _toasts.Clear();
         }
 
         /// <summary>Only into the journal (the event was already shown another way, by the showcase for instance).</summary>
-        public void Log(string text) => AddToJournal(text);
+        public void Log(Txt text) => AddToJournal(text);
 
         /// <summary>Starts a new section in the journal ("Jour 2", "Nuit 2").</summary>
-        public void Header(string text)
+        public void Header(Txt text)
         {
-            if (_lastHeader == text) return;
-            _lastHeader = text;
-            AddToJournal($"<color=#FFD54D>— {text} —</color>");
+            string id = text.ToString();
+            if (_lastHeader == id) return;
+            _lastHeader = id;
+            AddToJournal(text, header: true);
+        }
+
+        /// <summary>Rewrites what is on screen (messages, showcase caption, journal) in the new language.</summary>
+        public void Relocalize()
+        {
+            foreach (var (go, _, text) in _toasts)
+                if (go != null) SetToastText((RectTransform)go.transform, text.ToString());
+            if (_stage.gameObject.activeSelf) _stageCaption.text = _caption.ToString();
+            if (_subtitle.gameObject.activeSelf) SetSubtitleText();
+            if (_journalPanel != null && _journalPanel.activeSelf) RefreshJournal();
         }
 
         public void Update()
         {
             float now = Time.unscaledTime;
+            if (_subtitle.gameObject.activeSelf && (now > _subtitleUntil || !SubtitleSettings.Enabled)) _subtitle.gameObject.SetActive(false);
             for (int i = _toasts.Count - 1; i >= 0; i--)
             {
                 if (now < _toasts[i].until) continue;
@@ -175,8 +231,8 @@ namespace Wendogo
                 var (text, seconds) = _pending.Dequeue();
                 // When messages pile up, each one stays a shorter time.
                 float duration = _pending.Count > 2 ? Mathf.Min(seconds, 1.2f) : seconds;
-                var go = MakeToast(text);
-                _toasts.Add((go, now + duration));
+                var go = MakeToast(text.ToString());
+                _toasts.Add((go, now + duration, text));
                 Restack();
             }
         }
@@ -185,18 +241,24 @@ namespace Wendogo
         {
             var pill = Pill("Toast", Vector2.zero, new Vector2(700, 46), out var label, 26, _toastArea);
             pill.anchorMin = pill.anchorMax = new Vector2(0.5f, 1f);
-            label.text = text;
             label.enableAutoSizing = true;
             label.fontSizeMin = 18;
             label.fontSizeMax = 26;
-            // Fit the pill to the text.
-            float width = Mathf.Clamp(label.GetPreferredValues(text, 1000, 46).x + 48, 220, 740);
-            pill.sizeDelta = new Vector2(width, 46);
+            SetToastText(pill, text);
             var group = pill.gameObject.AddComponent<CanvasGroup>();
             group.alpha = 0;
             LMotion.Create(0f, 1f, 0.2f).Bind(a => { if (group != null) group.alpha = a; }).AddTo(pill.gameObject);
             LMotion.Create(Vector3.one * 0.85f, Vector3.one, 0.25f).WithEase(Ease.OutBack).BindToLocalScale(pill).AddTo(pill.gameObject);
             return pill.gameObject;
+        }
+
+        // Sets a message's text and fits its pill to it.
+        private static void SetToastText(RectTransform pill, string text)
+        {
+            var label = pill.GetComponentInChildren<TMP_Text>();
+            label.text = text;
+            float width = Mathf.Clamp(label.GetPreferredValues(text, 1000, 46).x + 48, 220, 740);
+            pill.sizeDelta = new Vector2(width, 46);
         }
 
         private void Restack()
@@ -227,15 +289,16 @@ namespace Wendogo
         /// stops in the middle of the camp with a caption, then flies to its target or back to the player.
         /// <paramref name="pace"/> above 1 makes it faster (to catch up when actions pile up).
         /// </summary>
-        public async UniTask Showcase(Texture art, RectTransform from, RectTransform to, string caption, bool hidden, float pace = 1f)
+        public async UniTask Showcase(Texture art, RectTransform from, RectTransform to, Txt caption, bool hidden, float pace = 1f)
         {
             AddToJournal(caption);
+            _caption = caption;
             pace = Mathf.Max(0.25f, pace);
             _stage.gameObject.SetActive(true);
             _stage.SetAsLastSibling();
             _stageCard.texture = art != null && !hidden ? art : _cardBack;
             _stageCard.color = hidden ? NightTint : Color.white;
-            _stageCaption.text = caption;
+            _stageCaption.text = caption.ToString();
             _stageCaption.color = hidden ? NightTint : Color.white;
 
             var card = _stageCard.rectTransform;
@@ -281,9 +344,9 @@ namespace Wendogo
 
         #region Journal
 
-        private void AddToJournal(string text)
+        private void AddToJournal(Txt text, bool header = false)
         {
-            _journal.Add(text);
+            _journal.Add((text, header));
             if (_journal.Count > MaxJournal) _journal.RemoveAt(0);
             if (_journalPanel != null && _journalPanel.activeSelf) RefreshJournal();
         }
@@ -293,12 +356,18 @@ namespace Wendogo
             var pill = Pill("JournalButton", new Vector2(0.5f, 0.965f), new Vector2(110, 52), out var label, 24);
             pill.anchorMin = pill.anchorMax = new Vector2(0f, 0.965f);
             pill.anchoredPosition = new Vector2(148, 0); // right of the settings gear, left of the status line
-            label.text = "Journal";
+            label.gameObject.AddComponent<LocalizedText>().Set(Loc.UI, "ui.journal");
             var image = pill.GetComponent<Image>();
             image.raycastTarget = true;
             var button = pill.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
             button.onClick.AddListener(ToggleJournal);
+        }
+
+        /// <summary>Closes the journal (a picker that needs the player is opening over it).</summary>
+        public void CloseJournal()
+        {
+            if (_journalPanel != null && _journalPanel.activeSelf) _journalPanel.SetActive(false);
         }
 
         private void ToggleJournal()
@@ -315,7 +384,14 @@ namespace Wendogo
 
         private void RefreshJournal()
         {
-            _journalText.text = string.Join("\n", _journal);
+            var lines = new System.Text.StringBuilder();
+            foreach (var (text, header) in _journal)
+            {
+                if (lines.Length > 0) lines.Append('\n');
+                if (header) lines.Append("<color=#FFD54D>— ").Append(text).Append(" —</color>");
+                else lines.Append(text);
+            }
+            _journalText.text = lines.ToString();
             Canvas.ForceUpdateCanvases();
             _journalScroll.verticalNormalizedPosition = 0; // newest at the bottom
         }
@@ -367,7 +443,7 @@ namespace Wendogo
             _journalScroll.movementType = ScrollRect.MovementType.Clamped;
 
             var title = Label(srt, "Title", 34);
-            title.text = "Journal de la partie";
+            title.gameObject.AddComponent<LocalizedText>().Set(Loc.UI, "ui.journal_title");
             title.color = Gold;
             var tt = title.rectTransform;
             tt.anchorMin = new Vector2(0, 1);
@@ -378,7 +454,7 @@ namespace Wendogo
             title.transform.SetParent(rt, true);
 
             var hint = Label(rt, "Hint", 22);
-            hint.text = "(toucher en dehors pour fermer)";
+            hint.gameObject.AddComponent<LocalizedText>().Set(Loc.UI, "ui.tap_outside_to_close");
             hint.color = new Color(1, 1, 1, 0.6f);
             hint.rectTransform.anchorMin = hint.rectTransform.anchorMax = new Vector2(0.5f, 0.17f);
             hint.rectTransform.sizeDelta = new Vector2(600, 40);

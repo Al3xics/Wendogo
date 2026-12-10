@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19400, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: LocalizationSettings
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.LocalizationSettings
+  m_AvailableLocales:
+  - rid: 5749675292040102727
+  - rid: 5749675292040102728
+  m_ProjectLocaleCode: fr
+  m_ResourceDatabase:
+    rid: 5749675292040102723
+  m_StartupSelectors:
+  - rid: 5749675292040102729
+  - rid: 5749675292040102724
+  - rid: 5749675292040102725
+  m_PreferredLoading: 0
+  m_SmartStringsSettings: {fileID: 0}
+  m_PreloadBehavior: 1
+  m_PreloadTables: []
+  m_DeferInitialization: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 5749675292040102723
+      type: {class: ResourceDatabase, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_AssetProvider:
+          m_Providers:
+          - rid: 5749675292040102730
+          m_Selected:
+            rid: -2
+    - rid: 5749675292040102724
+      type: {class: CommandLineLocaleSelector, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_CommandLineArgument: -language=
+    - rid: 5749675292040102725
+      type: {class: SystemLocaleSelector, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data: 
+    - rid: 5749675292040102727
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: fr
+        m_LocaleName: "Fran\xE7ais"
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 5749675292040102728
+      type: {class: Locale, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_Code: en
+        m_LocaleName: English
+        m_FallbackCode: 
+        m_Enabled: 1
+    - rid: 5749675292040102729
+      type: {class: PlayerPrefLocaleSelector, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_PlayerPreferenceKey: selected-locale
+    - rid: 5749675292040102730
+      type: {class: ReferencedAssetProvider, ns: Unity.Localization.Providers, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_ByAddress:
+        - key: 5a3538dafa3f91743a1eb59a75d29ffb_en
+          value: {fileID: 11400000, guid: c5a2def11e1013a4194c2c4df436c5dc, type: 2}
+        - key: 5a3538dafa3f91743a1eb59a75d29ffb_fr
+          value: {fileID: 11400000, guid: 542fa1e31bcef4945b464c0764283308, type: 2}
+        - key: Cards_en
+          value: {fileID: 11400000, guid: 605c1a5cbb7da3f478bf3eb0d88ee440, type: 2}
+        - key: Cards_fr
+          value: {fileID: 11400000, guid: 8e632c9931d387f4fb293d5b5fcf78ca, type: 2}
+        - key: Subtitles_en
+          value: {fileID: 11400000, guid: a2ba8273455873041b39c180868623f0, type: 2}
+        - key: Subtitles_fr
+          value: {fileID: 11400000, guid: f1dd2e844df215243a8354648a32872c, type: 2}
+        - key: UI_en
+          value: {fileID: 11400000, guid: c5a2def11e1013a4194c2c4df436c5dc, type: 2}
+        - key: UI_fr
+          value: {fileID: 11400000, guid: 542fa1e31bcef4945b464c0764283308, type: 2}
+        - key: bd082e0f2372d1641b2ab4d83b75d484_en
+          value: {fileID: 11400000, guid: a2ba8273455873041b39c180868623f0, type: 2}
+        - key: bd082e0f2372d1641b2ab4d83b75d484_fr
+          value: {fileID: 11400000, guid: f1dd2e844df215243a8354648a32872c, type: 2}
+        - key: cda18861f31db484080323ea6c23b656_en
+          value: {fileID: 11400000, guid: 605c1a5cbb7da3f478bf3eb0d88ee440, type: 2}
+        - key: cda18861f31db484080323ea6c23b656_fr
+          value: {fileID: 11400000, guid: 8e632c9931d387f4fb293d5b5fcf78ca, type: 2}
+        m_OwnedAddresses:
+        - 5a3538dafa3f91743a1eb59a75d29ffb_en
+        - 5a3538dafa3f91743a1eb59a75d29ffb_fr
+        - Cards_en
+        - Cards_fr
+        - Subtitles_en
+        - Subtitles_fr
+        - UI_en
+        - UI_fr
+        - bd082e0f2372d1641b2ab4d83b75d484_en
+        - bd082e0f2372d1641b2ab4d83b75d484_fr
+        - cda18861f31db484080323ea6c23b656_en
+        - cda18861f31db484080323ea6c23b656_fr

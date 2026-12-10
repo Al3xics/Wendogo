@@ -5,6 +5,10 @@ using UnityEngine.Serialization;
 
 namespace Wendogo
 {
+    /// <summary>
+    /// No longer read by the game: the turn popup's sentences are in the UI string table
+    /// (<c>popup.your_turn</c>, <c>popup.their_turn</c>, see <see cref="Loc"/>). Kept because team scenes use the prefab.
+    /// </summary>
     public class PopupSentences : MonoBehaviour
     {
         #region Instance

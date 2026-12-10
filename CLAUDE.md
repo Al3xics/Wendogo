@@ -38,6 +38,24 @@ Unity 6.7 (6000.7.0f1), URP 2D, Netcode for GameObjects 3.x, Unity Multiplayer S
 - Build scenes: `Menu_Refonte` (lobby, `SessionManager`, `NetworkManager`, `ServerManager` live here and persist)
   → `Game Martin UI` (the game). The other `Game *` scenes are team members' sandboxes, not shipped.
 
+## Text and languages (French / English)
+
+- Uses Unity 6.7's built-in Localization module (`Unity.Localization`, no package, no Addressables). Settings:
+  `Assets/Localization/LocalizationSettings.asset`; string tables `UI`, `Cards`, `Subtitles` in `Assets/Localization/*`.
+- **Edit the TSV files, not the table assets:** `Assets/Localization/Source/{UI,Cards,Subtitles}.tsv` (columns key, fr, en,
+  comment; `\n` = new line; `{0}` = argument), then run **Tools/Wendigo/Import Localization**. It reports empty cells.
+- Code never writes player-facing literals: `Loc.T("key", args)` (UI table), `Loc.Get(table, key)`, or a `Txt`
+  (`Txt.Of(key, args)`) where the text must re-render when the language changes (toasts, journal, prompts).
+  `Loc.Changed` fires on a switch; `GameClient.OnLanguageChanged` redraws the board.
+- Fixed labels in scenes/prefabs carry a `LocalizedText` (table + key). **Tools/Wendigo/Localize Labels** tags them from their
+  French text (`LocalizationLabels.Keys`); add the mapping there when you add a label. Labels code rewrites (names, counters,
+  timers) must not get one.
+- Keys: `card.{CardKind}` / `card.{CardKind}.effect` (Cards), `voice.{AudioClip name}` and `cutscene.NN` (Subtitles).
+  A new voice clip needs a `voice.` line or it plays without subtitles. Card rules pictures are French: in English,
+  `CardClickHandler` and the menu gallery (`OpenCardUI`) write the rules over the card art instead.
+- Subtitles: `FXEventManager.VoiceLineStarted` → `ActionFeed.Subtitle`; the intro video uses `Menu.CutsceneView` (timed
+  `cutscene.NN` lines + Skip). `SubtitleSettings` and the language buttons live in the `AudioSettings` panel (gear button).
+
 ## Architecture
 
 - Server-authoritative. Clients never change game state: they call `MatchNetwork.Request*`, the host validates in `Match`,
@@ -75,6 +93,16 @@ Unity 6.7 (6000.7.0f1), URP 2D, Netcode for GameObjects 3.x, Unity Multiplayer S
   "modified externally" dialog that blocks every CLI command. Change scenes through an editor script instead.
 - `autoConnect` must be off in the committed game scene (on only for local MPPM tests).
 - Odin Inspector was removed: use plain `[SerializeField]` lists/structs, not dictionaries.
+- **MPPM clones only render with Windows as the active build target.** With Android active, clones cannot load URP/TMP
+  shaders (Unity bug UUM-159931: "Host type is not matching any asset type", magenta/garbled screens). For local
+  4-player tests switch to Windows (`EditorUserBuildSettings.SwitchActiveBuildTarget(Standalone, StandaloneWindows64)`),
+  restart the Editor after switching (URP warns `_AdditionalLightsLayerMasks exceeds previous array size` until then),
+  and switch back to Android only to build. Set each clone's Game view to 1080x1920: clones open with a tiny one.
+- Scenarios: `4Players` starts in `Game Martin UI` (direct connection, needs `autoConnect` on); `4PlayersMenu` starts in
+  `Menu_Refonte` (real flow: names, session code, Relay). The real flow needs Unity Services' WebSocket ("Wire"): HTTPS
+  scanning by an antivirus (e.g. Avast Web Shield) breaks its TLS handshake and session creation never finishes.
+- Four Editors need ~12 GB of commit memory. When Windows runs out, clones stall, NGO drops them and the host counts
+  them as having left (they die, which can end the match): check memory before blaming the rules.
 - MPPM clones (`Library/VP/mppm*`) log a URP "Host type is not matching any asset type" error every frame, which
   can grow each clone's `Editor.log` by gigabytes. `Assets/Editor/MppmCloneLogGuard.cs` drops stack traces in clones
   only; still delete `Library/VP/*/Logs`/Editor logs after long MPPM sessions if the disk fills.

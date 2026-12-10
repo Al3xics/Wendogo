@@ -224,7 +224,7 @@ namespace Wendogo
                 if (label == null) continue;
                 int turns = i < kinds.Length && turnsLeft != null && i < turnsLeft.Length ? turnsLeft[i] : 0;
                 label.gameObject.SetActive(turns > 0);
-                if (turns > 0) label.text = turns == 1 ? "1 tour restant" : $"{turns} tours restants";
+                if (turns > 0) label.text = Loc.T(turns == 1 ? "ui.turns_left_one" : "ui.turns_left_many", turns);
             }
 
             var wanted = kinds.Select(k => (CardKind)k).ToList();

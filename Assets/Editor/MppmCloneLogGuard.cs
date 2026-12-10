@@ -28,12 +28,15 @@ namespace Wendogo.EditorTools
         private sealed class Filter : ILogHandler
         {
             private readonly ILogHandler _inner;
+            private int _kept;
             public Filter(ILogHandler inner) => _inner = inner;
 
             public void LogFormat(LogType logType, Object context, string format, params object[] args)
             {
-                if (format != null && (format.StartsWith(Noise, StringComparison.Ordinal)
+                // The first few are kept: they name the assets the clone cannot load.
+                if ((format != null && (format.StartsWith(Noise, StringComparison.Ordinal)
                     || (args is { Length: > 0 } && args[0] is string s && s.StartsWith(Noise, StringComparison.Ordinal))))
+                    && ++_kept > 5)
                     return;
                 _inner.LogFormat(logType, context, format, args);
             }
