@@ -20,6 +20,13 @@ Unity 6.7 (6000.7.0f1), URP 2D, Netcode for GameObjects 3.x, Unity Multiplayer S
   `PlayerUI`, `HandManager`, the drop zones and pickers are views it drives; none of them changes the game.
   `BoardFeedback` (LitMotion tweens on the panels) and `GameAudio` (day/night music, one SFX list per `EventType`)
   are its feedback views: new event → add a case in `GameClient.Handle` and, if it has a sound, an entry in `GameAudio`.
+- Two more views are built in code at runtime (no prefab): `ActionFeed` (status line at the top, toasts, the "Journal"
+  of the match, and the showcase that flies another player's card across the screen) and `CardActions` (tap a hand
+  card: it is shown big with "Jouer" / "Défausser" buttons). Messages go through `GameClient.Toast` → `ActionFeed`;
+  nothing writes `popupText` except the turn popup (`PlayerTurnLogic`). Snapshots are queued (`PumpSyncs`) so each
+  showcase plays before the board changes.
+- Dropping a card: `CardDropZone.ZoneAt` decides (trash if near the trash, play anywhere above the hand), not the
+  uGUI drop target. `HandManager` keeps each card's layout tweens: stop them (`StopLayout`) before moving a card yourself.
 - Audio mix: `Assets/Resources/Audio/WendigoMixer.mixer` (Master > Music, SFX, Voice, each with an exposed `*Volume`).
   Every AudioSource must set its Output to one of these groups (code-created ones: `GameAudioSettings.Group(channel)`).
   `GameAudioSettings` stores the player's 0-1 volumes (PlayerPrefs) and applies them as dB; the `AudioSettings` prefab
@@ -68,3 +75,7 @@ Unity 6.7 (6000.7.0f1), URP 2D, Netcode for GameObjects 3.x, Unity Multiplayer S
   "modified externally" dialog that blocks every CLI command. Change scenes through an editor script instead.
 - `autoConnect` must be off in the committed game scene (on only for local MPPM tests).
 - Odin Inspector was removed: use plain `[SerializeField]` lists/structs, not dictionaries.
+- MPPM clones (`Library/VP/mppm*`) log a URP "Host type is not matching any asset type" error every frame, which
+  can grow each clone's `Editor.log` by gigabytes. `Assets/Editor/MppmCloneLogGuard.cs` drops stack traces in clones
+  only; still delete `Library/VP/*/Logs`/Editor logs after long MPPM sessions if the disk fills.
+- Card rules images (`Carte Ecriture/*copie*.png`) are the `EffectVisual` of each `CardDataSO`; every card has one.

@@ -91,7 +91,20 @@ namespace Wendogo
         }
 
         public void SetActionPoints(string text) => paCount.text = text;
-        public void SetTimer(int seconds) => timerCount.text = seconds.ToString();
+        private TMP_Text _timerLabel;
+
+        /// <summary>
+        /// The timer row: its words ("Temps restant : ", "Tour de Léa : ") and the seconds, in one text so a long
+        /// name never runs into the number.
+        /// </summary>
+        public void SetTimer(string label, int seconds)
+        {
+            if (_timerLabel == null) _timerLabel = timerCount.transform.parent.GetComponent<TMP_Text>();
+            if (_timerLabel == null) { timerCount.text = seconds.ToString(); return; }
+            if (timerCount.text.Length > 0) timerCount.text = "";
+            string text = label + seconds;
+            if (_timerLabel.text != text) _timerLabel.text = text;
+        }
 
         /// <summary>Shows or hides the "Temps restant" row (the end-turn button takes its place on the player's turn).</summary>
         public void ShowTimer(bool on)
@@ -139,6 +152,14 @@ namespace Wendogo
                 text = resource == Resource.Food ? ui.foodUI : ui.woodUI;
             }
             return text != null ? text.rectTransform : null;
+        }
+
+        /// <summary>The whole panel of a player (slot 0: the local player's frame).</summary>
+        public RectTransform PanelAnchor(int slot)
+        {
+            if (slot == 0) return OwnerPlayer != null ? OwnerPlayer.transform as RectTransform : null;
+            var other = Other(slot);
+            return other != null ? other.transform as RectTransform : null;
         }
 
         public TextMeshProUGUI NameText(int slot)

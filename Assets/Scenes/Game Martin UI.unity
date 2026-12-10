@@ -5676,6 +5676,7 @@ MonoBehaviour:
   - {fileID: 1319538260}
   - {fileID: 1319538259}
   overlayParent: {fileID: 7252649668929050138}
+  cardBack: {fileID: 2800000, guid: 834dbef049e4efd4e80cd958c29f35e3, type: 3}
 --- !u!4 &1792492411
 Transform:
   m_ObjectHideFlags: 0
@@ -19435,6 +19436,7 @@ MonoBehaviour:
   _cardPrefab: {fileID: 4051878365438008969, guid: c099762f3219e78429819e9a61fe60db, type: 3}
   _maxHandSize: 5
   _splineContainer: {fileID: 8888664856750092523}
+  _handLift: 40
   _spawnPoint: {fileID: 2986559554064196849}
   _handTransform: {fileID: 7994960062925395443}
   _cardsHandler: {fileID: 6986411393814446320}

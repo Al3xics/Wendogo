@@ -40,6 +40,7 @@ namespace Wendogo
 
         public void OnBeginDrag(PointerEventData eventData)
         {
+            if (_click != null && _click.IsPinned) { eventData.pointerDrag = null; return; }
             _click?.SetDragging(true);
 
             // Store initial transform state
@@ -62,6 +63,7 @@ namespace Wendogo
             // Move in local (anchored) space by the pointer delta, compensating for canvas scale
             _rectTransform.anchoredPosition += eventData.delta / (_canvas ? _canvas.scaleFactor : 1f);
             _rectTransform.rotation = Quaternion.identity;
+            CardDropZone.Hover(eventData);
         }
 
         public void OnEndDrag(PointerEventData eventData)
@@ -69,10 +71,15 @@ namespace Wendogo
             _canvasGroup.blocksRaycasts = true;
             _click?.SetDragging(false);
 
-            // A drop on an active zone is handled by the game client (it plays or discards the card).
-            var target = eventData.pointerEnter;
-            if (target != null && target.TryGetComponent(out CardDropZone zone) && zone.enabled)
+            CardDropZone.EndHover();
+
+            // Released on a zone (generously measured): the game client plays or discards the card.
+            var zone = CardDropZone.ZoneAt(eventData);
+            if (zone != null)
+            {
+                CardDropZone.Report(_cardObjectData, zone);
                 return;
+            }
             RevertPosition();
         }
 

@@ -24,6 +24,9 @@ namespace Wendogo
         private readonly Dictionary<Transform, MotionHandle> _scale = new();
         private readonly Dictionary<Transform, MotionHandle> _shake = new();
         private readonly Dictionary<TMP_Text, Color> _nameColors = new();
+        private MotionHandle _turnBob;
+        private Transform _turnPanel;
+        private Vector3 _turnPanelScale;
 
         public BoardFeedback(PlayerUI board)
         {
@@ -79,6 +82,15 @@ namespace Wendogo
                 name.color = s == slot ? TurnColor : _nameColors[name];
                 if (s == slot) Pulse(name.rectTransform, 0.3f);
             }
+
+            // The panel of another player whose turn it is breathes gently until the turn passes.
+            if (_turnBob.IsActive()) _turnBob.Cancel();
+            if (_turnPanel != null) _turnPanel.localScale = _turnPanelScale;
+            _turnPanel = slot >= 1 ? _board.PanelAnchor(slot) : null;
+            if (_turnPanel == null) return;
+            _turnPanelScale = _turnPanel.localScale;
+            _turnBob = LMotion.Create(_turnPanelScale, _turnPanelScale * 1.1f, 0.55f).WithEase(Ease.InOutSine)
+                .WithLoops(-1, LoopType.Yoyo).BindToLocalScale(_turnPanel).AddTo(_turnPanel);
         }
 
         private void Pulse(Transform t, float strength)

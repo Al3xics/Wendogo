@@ -49,3 +49,18 @@ Much was left unfinished. The biggest complaint was that the game didn't give th
 - You may change how existing assets are used, and fix any that are used badly.
 
 **Done when:** every player action and game event the GDD describes gives the player clear visual feedback, and no unfinished asset is left in use.
+
+## Phase 5: Professional UX and English localization
+
+Added by the project owner during Phase 4.
+
+- **UX:** reach a professional level of UX and game feel. Playing a card must be easy and forgiving, and a player
+  must always understand what is happening, on other players' turns as much as on their own.
+- **English localization:** the game must be fully playable in English as well as French.
+  - Every text in the UI that can be edited in Unity is in English when English is selected.
+  - Every French voice line has English subtitles.
+  - Cards: at the minimum, every card's effect has an English translation.
+  - The player switches between English and French with an option in the menu, and the change is instant.
+
+**Done when:** a match can be played start to finish in English and in French, switching language changes every
+text at once, and the UX goals above are met.

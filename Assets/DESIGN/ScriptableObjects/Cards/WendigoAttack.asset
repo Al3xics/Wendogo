@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WendigoAttack
   m_EditorClassIdentifier: 
   CardVisual: {fileID: 2800000, guid: de41bbd63afa7644eaf61027e1229c71, type: 3}
-  EffectVisual: {fileID: 0}
+  EffectVisual: {fileID: 2800000, guid: d4d0917cec119ee46ab2a7438d53d5ea, type: 3}
   Name: WendigoAttack
   Kind: 24
   isPassive: 0

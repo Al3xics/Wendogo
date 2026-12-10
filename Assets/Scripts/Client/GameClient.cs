@@ -41,6 +41,8 @@ namespace Wendogo
         [Tooltip("Texts that show the Wendigo's name on the end screens.")]
         [SerializeField] private List<TMP_Text> wendigoNameTexts = new();
         [SerializeField] private Transform overlayParent;
+        [Tooltip("Back of an action card: what the others see of a hidden action.")]
+        [SerializeField] private Texture2D cardBack;
 
         private const int RitualGoal = 6;
 
@@ -53,10 +55,12 @@ namespace Wendogo
         private ResourcesSelectionUI _resources;
         private int _lastBlocking;
 
-        private readonly Queue<(string text, float seconds)> _toasts = new();
         private string _prompt;
         private TMP_Text _pickerPrompt; // the question shown on top of the open picker
-        private float _toastUntil;
+        private ActionFeed _feed;
+        private CardActions _actions;
+        private readonly Queue<(NetSnapshot snapshot, NetEvent[] events, float at)> _syncs = new();
+        private bool _pumping;
 
         private GameObject _revealPanel;
         private TMP_Text _revealTitle;
@@ -72,6 +76,10 @@ namespace Wendogo
         private void Awake()
         {
             Instance = this;
+            var canvasRoot = board.GetComponentInParent<Canvas>(true).rootCanvas.transform;
+            _feed = new ActionFeed(canvasRoot, board.Font, cardBack);
+            _actions = new CardActions(canvasRoot, board.Font,
+                card => OnCardDropped(card, false), card => OnCardDropped(card, true), SelectionStates);
             if (targetCanvas != null) targetCanvas.SetActive(false);
             if (decksCanvas != null) decksCanvas.SetActive(false);
             if (endTurnButton != null)
@@ -86,12 +94,14 @@ namespace Wendogo
         {
             CardDropZone.OnCardDropped += OnCardDropped;
             DeckClickHandler.OnDeckClicked += OnDeckClicked;
+            CardClickHandler.OnCardClicked += OnCardTapped;
         }
 
         private void OnDisable()
         {
             CardDropZone.OnCardDropped -= OnCardDropped;
             DeckClickHandler.OnDeckClicked -= OnDeckClicked;
+            CardClickHandler.OnCardClicked -= OnCardTapped;
             if (MatchNetwork.Instance != null)
             {
                 MatchNetwork.Instance.Synced -= OnSynced;
@@ -149,7 +159,6 @@ namespace Wendogo
                 float elapsed = Time.realtimeSinceStartup - _snapshotTime;
                 float left = _s.Stage == Stage.Vote ? _s.VoteSecondsLeft : _s.TurnSecondsLeft;
                 int seconds = Mathf.Max(0, Mathf.CeilToInt(left - elapsed));
-                board.SetTimer(seconds);
                 // On the player's turn the end-turn button stands in the timer row and carries the countdown.
                 if (_endTurnLabel != null && endTurnButton.gameObject.activeSelf) _endTurnLabel.text = $"Fin du tour  ·  {seconds}";
                 if (_pickerPrompt != null && _pickerPrompt.gameObject.activeInHierarchy)
@@ -159,8 +168,31 @@ namespace Wendogo
                     _lastBlocking = FXEventManager.BlockingCount;
                     UpdateInteractivity();
                 }
+                UpdateStatus(seconds);
             }
-            UpdateToasts();
+            _feed.Update();
+        }
+
+        /// <summary>The status line and the board's timer say whose turn it is and how long is left.</summary>
+        private void UpdateStatus(int seconds)
+        {
+            string phase = $"{(_s.Phase == Phase.Night ? "Nuit" : "Jour")} {_s.Day}";
+            string label = "Temps restant : ";
+            string status;
+            if (_s.Stage == Stage.Over) status = "Partie terminée";
+            else if (_s.Stage == Stage.Vote)
+            {
+                status = $"Vote : {(_s.VoteKind == CardKind.GroupHeal ? "soin de groupe" : "attaque groupée")} · {seconds} s";
+                label = "Vote : ";
+            }
+            else if (_s.Stage == Stage.Turn && _s.CurrentSeat >= 0)
+            {
+                status = _s.IsMyTurn ? $"{phase} · À vous de jouer · {seconds} s" : $"{phase} · Tour de {Name(_s.CurrentSeat)} · {seconds} s";
+                if (!_s.IsMyTurn) label = $"Tour de {Name(_s.CurrentSeat)} : ";
+            }
+            else status = phase;
+            _feed.SetStatus(status, urgent: _s.Stage == Stage.Turn && _s.IsMyTurn && seconds <= 5);
+            board.SetTimer(label, seconds);
         }
 
         #endregion
@@ -177,9 +209,71 @@ namespace Wendogo
 
         private void OnSynced(NetSnapshot snapshot, NetEvent[] events)
         {
+            // Snapshots are shown in order. Another player's action is first shown on its own (the card comes to
+            // the middle of the camp), then its consequences and the new state.
+            _syncs.Enqueue((snapshot, events, Time.realtimeSinceStartup));
+            if (!_pumping) PumpSyncs().Forget();
+        }
+
+        private async UniTaskVoid PumpSyncs()
+        {
+            _pumping = true;
+            try
+            {
+                while (_syncs.Count > 0 && this != null)
+                {
+                    var (snapshot, events, at) = _syncs.Dequeue();
+                    if (_started)
+                        foreach (var e in events)
+                        {
+                            if (this == null) return;
+                            // Catch up when actions pile up: faster, and nothing at all past a few.
+                            if (_syncs.Count > 3) break;
+                            try { await ShowcaseOf(e, _syncs.Count > 0 ? 1.8f : 1f); }
+                            catch (Exception ex) { Debug.LogException(ex); }
+                        }
+                    if (this == null) return;
+                    Apply(snapshot, events, at);
+                }
+            }
+            finally
+            {
+                _pumping = false;
+            }
+        }
+
+        /// <summary>The showcase of another player's action, if this event is one.</summary>
+        private UniTask ShowcaseOf(NetEvent e, float pace)
+        {
+            if (e.Actor < 0 || IsMe(e.Actor)) return UniTask.CompletedTask;
+            var from = board.PanelAnchor(Slot(e.Actor));
+            switch (e.Type)
+            {
+                case EventType.CardPlayed when e.Card != CardKind.None:
+                {
+                    var to = e.Target >= 0 && e.Target != e.Actor ? board.PanelAnchor(Slot(e.Target)) : null;
+                    string what = CardNames.Of(e.Card);
+                    string caption = e.Target >= 0 && e.Target != e.Actor
+                        ? $"{Name(e.Actor)} joue <color=#FFD54D>{what}</color> sur {(IsMe(e.Target) ? "vous" : Name(e.Target))}"
+                        : $"{Name(e.Actor)} joue <color=#FFD54D>{what}</color>";
+                    return _feed.Showcase(hand.Data(e.Card)?.CardVisual, from, to, caption, hidden: false, pace);
+                }
+                case EventType.PlayerActed:
+                    return _feed.Showcase(null, from, null, $"{Name(e.Actor)} agit dans l'ombre…", hidden: true, pace * 1.3f);
+                case EventType.FaceDownPlaced:
+                    return _feed.Showcase(null, from, null, $"{Name(e.Actor)} pose une carte face cachée", hidden: true, pace * 1.2f);
+                case EventType.CardDiscarded:
+                    return _feed.Showcase(null, from, null, $"{Name(e.Actor)} défausse une carte", hidden: true, pace * 1.6f);
+                default:
+                    return UniTask.CompletedTask;
+            }
+        }
+
+        private void Apply(NetSnapshot snapshot, NetEvent[] events, float receivedAt)
+        {
             var previous = _s;
             _s = snapshot;
-            _snapshotTime = Time.realtimeSinceStartup;
+            _snapshotTime = receivedAt;
 
             if (!_started)
             {
@@ -241,6 +335,7 @@ namespace Wendogo
                 MatchNetwork.Instance.RequestEndTurn();
             }
 
+            hand.SetDimmed(!(_s.IsMyTurn && me.Alive) && _s.Stage != Stage.Over);
             UpdateInteractivity();
             if (_s.Stage == Stage.Over) ShowGameOver();
         }
@@ -268,6 +363,33 @@ namespace Wendogo
             bool needDraw = _s.IsMyTurn && _s.Me.Alive && _busy == 0 && _s.HandUids.Length < 5
                             && (_s.ActionPoints == 0 || _drawThenEnd) && _s.ActionDeck + _s.ResourceDeck > 0;
             if (decksCanvas != null && decksCanvas.activeSelf != needDraw) decksCanvas.SetActive(needDraw);
+            _actions.Refresh();
+        }
+
+        /// <summary>A tap on a card: shows it big, with Play / Discard for a hand card.</summary>
+        private void OnCardTapped(CardObjectData card)
+        {
+            if (card == null || _s == null || _busy > 0) return;
+            _actions.Toggle(card, withButtons: card.Uid != 0);
+            UpdateInteractivity();
+        }
+
+        private (CardActions.ButtonState play, CardActions.ButtonState discard) SelectionStates(CardObjectData card)
+        {
+            var kind = card.Card != null ? card.Card.Kind : CardKind.None;
+            int cost = CardRules.Cost(kind);
+            string wait = !_s.IsMyTurn ? "Pas votre tour" : !_s.Me.Alive ? "Vous êtes mort" : !CanAct ? "Patientez…" : null;
+            var play = new CardActions.ButtonState
+            {
+                Enabled = wait == null && _s.ActionPoints >= cost,
+                Detail = wait ?? (_s.ActionPoints < cost ? "Plus de points d'action" : cost == 0 ? "Gratuit" : $"{cost} point d'action"),
+            };
+            var discard = new CardActions.ButtonState
+            {
+                Enabled = wait == null && _s.DiscardsLeft > 0,
+                Detail = wait ?? (_s.DiscardsLeft > 0 ? $"{_s.DiscardsLeft} restante{(_s.DiscardsLeft > 1 ? "s" : "")}" : "Plus de défausse"),
+            };
+            return (play, discard);
         }
 
         #endregion
@@ -283,7 +405,7 @@ namespace Wendogo
             }
             if (trash)
             {
-                hand.MarkPending(card);
+                hand.MarkPending(card, trashZone.transform);
                 MatchNetwork.Instance.RequestDiscard(card.Uid);
                 return;
             }
@@ -305,7 +427,7 @@ namespace Wendogo
                 if (card != null) hand.Cancel(card);
                 return;
             }
-            hand.MarkPending(card);
+            hand.MarkPending(card, playZone.transform);
             MatchNetwork.Instance.RequestPlay(card.Uid, args.Value);
             Record(card.Card);
         }
@@ -422,6 +544,7 @@ namespace Wendogo
 
         private CancellationToken BeginPicker()
         {
+            _actions.Clear();
             _pickerCts?.Cancel();
             _pickerCts = new CancellationTokenSource();
             _busy++;
@@ -634,29 +757,29 @@ namespace Wendogo
                 case EventType.PhaseStarted:
                     bool night = (Phase)e.A == Phase.Night;
                     FX(night ? FXEventType.OnTransitionToNight : FXEventType.OnTransitionToDay);
-                    Toast(night ? $"La nuit {e.B} tombe. Vos actions resteront secrètes jusqu'à l'aube." : $"Jour {e.B}", 3f);
+                    _feed.Header(night ? $"Nuit {e.B}" : $"Jour {e.B}");
+                    _feed.Toast(night ? $"La nuit {e.B} tombe. Vos actions resteront secrètes jusqu'à l'aube." : $"Jour {e.B}", 3f, journal: false);
                     break;
                 case EventType.TurnStarted:
                     FX(FXEventType.OnPlayerTurn, e.Actor);
                     Feedback.Turn(Slot(e.Actor));
                     break;
+                // Another player's plays were shown by the showcase (which also writes them in the journal).
                 case EventType.CardPlayed:
                     Feedback.Acted(Slot(e.Actor));
-                    if (!IsMe(e.Actor))
-                        Toast(e.Target >= 0 ? $"{Name(e.Actor)} joue {CardNames.Of(e.Card)} sur {Name(e.Target)}" : $"{Name(e.Actor)} joue {CardNames.Of(e.Card)}");
-                    else if (e.Card == CardKind.WendigoAttack) Toast($"Vous attaquez {Name(e.Target)}.");
+                    if (IsMe(e.Actor))
+                        _feed.Log(e.Card == CardKind.WendigoAttack ? $"Vous attaquez {Name(e.Target)}."
+                            : e.Target >= 0 ? $"Vous jouez {CardNames.Of(e.Card)} sur {Name(e.Target)}." : $"Vous jouez {CardNames.Of(e.Card)}.");
                     break;
                 case EventType.PlayerActed:
                     Feedback.Acted(Slot(e.Actor));
-                    Toast($"{Name(e.Actor)} agit dans l'ombre...");
                     break;
                 case EventType.FaceDownPlaced:
                     Feedback.Acted(Slot(e.Actor));
                     if (IsMe(e.Actor)) Toast($"{CardNames.Of(e.Card)} posée face cachée.");
-                    else Toast($"{Name(e.Actor)} pose une carte face cachée.");
                     break;
                 case EventType.CardDiscarded:
-                    if (!IsMe(e.Actor)) { Feedback.Acted(Slot(e.Actor)); Toast($"{Name(e.Actor)} défausse une carte."); }
+                    if (!IsMe(e.Actor)) Feedback.Acted(Slot(e.Actor));
                     break;
                 case EventType.Harvested:
                     if (IsMe(e.Target)) FX(e.Resource == Resource.Food ? FXEventType.OnFarmFood : FXEventType.OnFarmWood, e.Target);
@@ -818,30 +941,10 @@ namespace Wendogo
         public void Toast(string text, float seconds = 2.5f)
         {
             Debug.Log("[Game] " + text);
-            _toasts.Enqueue((text, seconds));
+            _feed?.Toast(text, seconds);
         }
 
-        private void ClearToasts()
-        {
-            _toasts.Clear();
-            _toastUntil = 0;
-        }
-
-        private void UpdateToasts()
-        {
-            if (popupText == null) return;
-            if (Time.unscaledTime < _toastUntil) return;
-            if (_toasts.Count > 0)
-            {
-                var (text, seconds) = _toasts.Dequeue();
-                // Keep the queue short: skip ahead when messages pile up.
-                float duration = _toasts.Count > 3 ? Mathf.Min(seconds, 1f) : seconds;
-                popupText.text = text;
-                _toastUntil = Time.unscaledTime + duration;
-                return;
-            }
-            popupText.text = _prompt ?? "";
-        }
+        private void ClearToasts() => _feed?.ClearToasts();
 
         private void AddReveal(string title, string label, byte[] cards, string emptyText = null)
         {

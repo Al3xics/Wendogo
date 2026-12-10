@@ -17,6 +17,8 @@ namespace Wendogo
         [SerializeField] private GameObject _cardPrefab;
         [SerializeField] public int _maxHandSize = 5;
         [SerializeField] private SplineContainer _splineContainer;
+        [Tooltip("Raises the whole hand above its spline, in canvas units, so more of each card shows.")]
+        [SerializeField] private float _handLift = 40f;
         public Transform _spawnPoint;
         public Transform _handTransform;
         [SerializeField] private CardsHandler _cardsHandler;
@@ -27,6 +29,8 @@ namespace Wendogo
         private readonly List<int> _order = new();
         private readonly List<GameObject> _passives = new();
         private readonly HashSet<int> _pending = new();
+        // The layout tweens running on each card (position, rotation, scale), so they can be stopped.
+        private readonly Dictionary<Transform, MotionHandle[]> _layout = new();
         private bool _interactable;
 
         public IReadOnlyList<int> HandOrder => _order;
@@ -59,6 +63,7 @@ namespace Wendogo
                 go.transform.localScale = Vector3.zero;
                 _cardsHandler.ApplyCardData(go, Data((CardKind)kinds[i]));
                 go.GetComponent<CardObjectData>().Uid = uids[i];
+                if (_dimmed) { var img = go.GetComponentInChildren<UnityEngine.UI.RawImage>(true); if (img != null) img.color = DimColor; }
                 _cards[uids[i]] = go;
                 _order.Add(uids[i]);
             }
@@ -74,12 +79,29 @@ namespace Wendogo
             UpdateCardPositions();
         }
 
-        /// <summary>Hides a card the player just played until the host confirms or refuses it.</summary>
-        public void MarkPending(CardObjectData card)
+        /// <summary>
+        /// Hides a card the player just played until the host confirms or refuses it. With a destination (the play
+        /// zone or the trash) the card first flies there.
+        /// </summary>
+        public void MarkPending(CardObjectData card, Transform destination = null)
         {
             _pending.Add(card.Uid);
             var t = card.transform;
-            LMotion.Create(t.localScale, Vector3.zero, 0.25f).WithEase(Ease.InBack).BindToLocalScale(t);
+            StopLayout(t);
+            if (destination == null)
+            {
+                LMotion.Create(t.localScale, Vector3.zero, 0.25f).WithEase(Ease.InBack).BindToLocalScale(t);
+                return;
+            }
+            var rt = destination as RectTransform;
+            var end = rt != null ? rt.TransformPoint(rt.rect.center) : destination.position;
+            t.SetAsLastSibling();
+            _layout[t] = new[]
+            {
+                LMotion.Create(t.position, end, 0.3f).WithEase(Ease.OutCubic).BindToPosition(t).AddTo(t),
+                LMotion.Create(t.localRotation, Quaternion.identity, 0.2f).BindToLocalRotation(t).AddTo(t),
+                LMotion.Create(t.localScale, Vector3.zero, 0.25f).WithDelay(0.2f).WithEase(Ease.InBack).BindToLocalScale(t).AddTo(t),
+            };
         }
 
         /// <summary>Puts back a card the player gave up playing (a cancelled target choice, for instance).</summary>
@@ -92,6 +114,7 @@ namespace Wendogo
 
         private void Restore(GameObject go)
         {
+            StopLayout(go.transform);
             var drag = go.GetComponent<CardDragHandler>();
             drag._canvasGroup.blocksRaycasts = true;
             go.GetComponent<CardObjectData>().auraSelect.SetActive(false);
@@ -108,9 +131,10 @@ namespace Wendogo
         private void Vanish(GameObject go)
         {
             var t = go.transform;
+            StopLayout(t); // a flight to the play zone may still be running
             LMotion.Create(t.localScale, Vector3.zero, 0.3f).WithEase(Ease.InBack)
                 .WithOnComplete(() => { if (go != null) Destroy(go); })
-                .BindToLocalScale(t);
+                .BindToLocalScale(t).AddTo(go);
         }
 
         public void SetInteractable(bool on)
@@ -121,8 +145,42 @@ namespace Wendogo
                 if (go == null) continue;
                 var drag = go.GetComponent<CardDragHandler>();
                 if (!on && drag._canvasGroup != null && !drag._canvasGroup.blocksRaycasts) drag.RevertPosition();
-                drag.enabled = on;
+                // A card shown big by a selection is not dragged (its buttons play it).
+                drag.enabled = on && !(go.TryGetComponent<CardClickHandler>(out var click) && click.IsPinned);
             }
+        }
+
+        private bool _dimmed;
+
+        /// <summary>Greys the hand while it is not the player's turn (the cards can still be read).</summary>
+        public void SetDimmed(bool dimmed)
+        {
+            if (_dimmed == dimmed) return;
+            _dimmed = dimmed;
+            foreach (var go in _cards.Values) Tint(go, dimmed);
+        }
+
+        private static readonly Color DimColor = new(0.62f, 0.62f, 0.66f);
+
+        private static void Tint(GameObject go, bool dimmed)
+        {
+            if (go == null) return;
+            var image = go.GetComponentInChildren<UnityEngine.UI.RawImage>(true);
+            if (image == null) return;
+            var from = image.color;
+            var to = dimmed ? DimColor : Color.white;
+            LMotion.Create(from, to, 0.25f).Bind(c => { if (image != null) image.color = c; }).AddTo(go);
+        }
+
+        /// <summary>
+        /// Stops the layout tweens of a card. A card shown big leaves the hand: a tween still running would keep
+        /// tilting and moving it.
+        /// </summary>
+        public void StopLayout(Transform card)
+        {
+            if (!_layout.TryGetValue(card, out var motions)) return;
+            foreach (var m in motions) if (m.IsActive()) m.Cancel();
+            _layout.Remove(card);
         }
 
         /// <summary>Puts every hand card back in its place (after a card preview, for instance).</summary>
@@ -134,20 +192,25 @@ namespace Wendogo
             float cardSpacing = 1f / _maxHandSize;
             float first = 0.5f - (_order.Count - 1) * cardSpacing / 2;
             Spline spline = _splineContainer.Spline;
+            Vector3 lift = _handTransform.TransformVector(new Vector3(0, _handLift, 0));
             for (int i = 0; i < _order.Count; i++)
             {
                 var card = _cards[_order[i]];
                 if (card == null || _pending.Contains(_order[i])) continue;
                 if (card.TryGetComponent<CardClickHandler>(out var click) && click.IsPreviewing) continue;
                 float p = first + i * cardSpacing;
-                Vector3 pos = spline.EvaluatePosition(p);
+                Vector3 pos = (Vector3)spline.EvaluatePosition(p) + lift;
                 Vector3 forward = spline.EvaluateTangent(p);
                 Vector3 up = spline.EvaluateUpVector(p);
                 Quaternion rotation = Quaternion.LookRotation(up, Vector3.Cross(up, forward).normalized);
                 card.transform.SetSiblingIndex(i);
-                LMotion.Create(card.transform.position, pos, 0.25f).WithEase(Ease.OutQuad).BindToPosition(card.transform);
-                LMotion.Create(card.transform.localRotation, rotation, 0.25f).BindToLocalRotation(card.transform);
-                LMotion.Create(card.transform.localScale, Vector3.one * _cardScale, 0.2f).BindToLocalScale(card.transform);
+                StopLayout(card.transform);
+                _layout[card.transform] = new[]
+                {
+                    LMotion.Create(card.transform.position, pos, 0.25f).WithEase(Ease.OutQuad).BindToPosition(card.transform).AddTo(card.transform),
+                    LMotion.Create(card.transform.localRotation, rotation, 0.25f).BindToLocalRotation(card.transform).AddTo(card.transform),
+                    LMotion.Create(card.transform.localScale, Vector3.one * _cardScale, 0.2f).BindToLocalScale(card.transform).AddTo(card.transform),
+                };
             }
         }
 

@@ -33,10 +33,12 @@ namespace Wendogo
 
         // Coordination flags
         private bool _isDragging;                   // Set from CardDragHandler
-        private bool _isPreviewing;                 // True while long-press preview is active
+        private bool _isPreviewing;                 // True while the card is shown big (long press or selection)
+        private bool _pinned;                       // Shown big by a selection: stays until HideLarge
+        private bool _suppressClick;                // The release that ends a long press is not a tap
 
         [Header("Long-Press Settings")]
-        [SerializeField] private float _longPressSeconds = 1f;
+        [SerializeField] private float _longPressSeconds = 0.45f;
         [Tooltip("Height of the previewed card, as a share of the screen height.")]
         [SerializeField, Range(0.2f, 0.9f)] private float _previewHeight = 0.55f;
         [SerializeField] private float _previewTween = 0.12f;
@@ -49,6 +51,9 @@ namespace Wendogo
 
         /// <summary>True while the card is shown big; the hand layout leaves it alone meanwhile.</summary>
         public bool IsPreviewing => _isPreviewing;
+
+        /// <summary>True while a selection keeps the card shown big.</summary>
+        public bool IsPinned => _pinned;
 
         private void Awake()
         {
@@ -77,8 +82,9 @@ namespace Wendogo
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            // Ignore click/hold logic if a drag is in progress (or about to)
-            if (_isDragging) return;
+            // Ignore click/hold logic if a drag is in progress (or about to), or while a selection shows the card
+            if (_isDragging || _pinned) return;
+            _suppressClick = false;
 
             // Only allow preview when raycasts are enabled (i.e., NOT dragging)
             if (_canvasGroup != null && !_canvasGroup.blocksRaycasts)
@@ -96,6 +102,7 @@ namespace Wendogo
 
         public void OnPointerUp(PointerEventData eventData)
         {
+            if (_pinned) return;
             // If user actually dragged, do not fight the drag handler.
             if (eventData.dragging || _isDragging)
             {
@@ -109,14 +116,19 @@ namespace Wendogo
             CancelPreviewToken();
             if (_isPreviewing)
             {
+                _suppressClick = true;
                 ResetPreviewVisuals();
             }
         }
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            // Only fire click if there was no preview and no drag
-            if (_isDragging || _isPreviewing) return;
+            // A tap (not the end of a long press or a drag). A tap on a selected card reaches the client too: it unselects.
+            if (_isDragging || _suppressClick || (_isPreviewing && !_pinned))
+            {
+                _suppressClick = false;
+                return;
+            }
 
             OnCardClicked?.Invoke(_cardObjectData);
         }
@@ -126,47 +138,66 @@ namespace Wendogo
             try
             {
                 await UniTask.WaitForSeconds(_longPressSeconds, cancellationToken: token);
-
-                // Activate preview: the card leaves the hand for the top of the screen canvas, upright and
-                // centred, big enough to read, above every other card.
-                _isPreviewing = true;
-                var canvas = GetComponentInParent<Canvas>().rootCanvas;
-                var canvasRt = (RectTransform)canvas.transform;
-                var rt = (RectTransform)transform;
-                _homeParent = transform.parent;
-                _homeSibling = transform.GetSiblingIndex();
-                transform.SetParent(canvasRt, true);
-                transform.SetAsLastSibling();
-                transform.localRotation = Quaternion.identity;
-                if (!TryGetComponent(out _previewCanvas))
-                {
-                    _previewCanvas = gameObject.AddComponent<Canvas>();
-                    _previewCanvas.overrideSorting = true;
-                    _previewCanvas.sortingLayerID = canvas.sortingLayerID;
-                    _previewCanvas.sortingOrder = PreviewSortingOrder;
-                }
-                else _previewCanvas = null; // the card has a canvas of its own: leave it alone
-
-                float scale = canvasRt.rect.height * _previewHeight / Mathf.Max(1f, rt.rect.height);
-                var centre = canvasRt.TransformPoint(canvasRt.rect.center);
-                _ = LMotion.Create(transform.position, centre, _previewTween).WithEase(Ease.OutQuad)
-                       .BindToPosition(transform);
-                _ = LMotion.Create(transform.localScale, Vector3.one * scale, _previewTween).WithEase(Ease.OutBack)
-                       .BindToLocalScale(transform);
-
-                if (_cardObjectData != null && _cardImage != null && _cardObjectData.Card != null)
-                {
-                    // The written version of the card carries its rules. Cards without a correct one show their
-                    // picture with the rules text from the card data instead.
-                    var card = _cardObjectData.Card;
-                    if (card.EffectVisual != null) _cardImage.texture = card.EffectVisual;
-                    else if (!string.IsNullOrWhiteSpace(card.effectDescription)) ShowRulesText(card.effectDescription);
-                }
+                var root = (RectTransform)GetComponentInParent<Canvas>().rootCanvas.transform;
+                ShowLarge(root.TransformPoint(root.rect.center), _previewHeight, pinned: false);
             }
             catch (OperationCanceledException)
             {
                 // Swallow: user lifted or started drag
             }
+        }
+
+        /// <summary>
+        /// Shows the card big and upright at a point of the screen, above everything else, with its rules.
+        /// A pinned card (a selection) stays until <see cref="HideLarge"/>; a long-press preview ends on release.
+        /// </summary>
+        public void ShowLarge(Vector3 worldCentre, float heightShare, bool pinned)
+        {
+            if (_isPreviewing) { _pinned = pinned; return; }
+            if (pinned) CacheOriginalState();
+            CancelPreviewToken();
+            FindAnyObjectByType<HandManager>()?.StopLayout(transform); // a running hand tween would tilt it
+            _isPreviewing = true;
+            _pinned = pinned;
+            var canvas = GetComponentInParent<Canvas>().rootCanvas;
+            var canvasRt = (RectTransform)canvas.transform;
+            var rt = (RectTransform)transform;
+            _homeParent = transform.parent;
+            _homeSibling = transform.GetSiblingIndex();
+            transform.SetParent(canvasRt, true);
+            transform.SetAsLastSibling();
+            transform.localRotation = Quaternion.identity;
+            if (!TryGetComponent(out _previewCanvas))
+            {
+                _previewCanvas = gameObject.AddComponent<Canvas>();
+                _previewCanvas.overrideSorting = true;
+                _previewCanvas.sortingLayerID = canvas.sortingLayerID;
+                _previewCanvas.sortingOrder = PreviewSortingOrder;
+                gameObject.AddComponent<GraphicRaycaster>(); // a nested canvas needs its own raycaster to stay tappable
+            }
+            else _previewCanvas = null; // the card has a canvas of its own: leave it alone
+
+            float scale = canvasRt.rect.height * heightShare / Mathf.Max(1f, rt.rect.height);
+            _ = LMotion.Create(transform.position, worldCentre, _previewTween).WithEase(Ease.OutQuad)
+                   .BindToPosition(transform);
+            _ = LMotion.Create(transform.localScale, Vector3.one * scale, _previewTween).WithEase(Ease.OutBack)
+                   .BindToLocalScale(transform);
+
+            if (_cardObjectData != null && _cardImage != null && _cardObjectData.Card != null)
+            {
+                // The written version of the card carries its rules. Cards without a correct one show their
+                // picture with the rules text from the card data instead.
+                var card = _cardObjectData.Card;
+                if (card.EffectVisual != null) _cardImage.texture = card.EffectVisual;
+                else if (!string.IsNullOrWhiteSpace(card.effectDescription)) ShowRulesText(card.effectDescription);
+            }
+        }
+
+        /// <summary>Puts a card shown big back where it was.</summary>
+        public void HideLarge()
+        {
+            if (!_isPreviewing) return;
+            ResetPreviewVisuals();
         }
 
         private GameObject _rulesTextRoot;
@@ -231,6 +262,7 @@ namespace Wendogo
             }
             if (_previewCanvas != null)
             {
+                if (TryGetComponent<GraphicRaycaster>(out var raycaster)) Destroy(raycaster);
                 Destroy(_previewCanvas);
                 _previewCanvas = null;
             }
@@ -245,6 +277,7 @@ namespace Wendogo
             if (_rulesText != null) _rulesText.gameObject.SetActive(false);
 
             _isPreviewing = false;
+            _pinned = false;
             FindAnyObjectByType<HandManager>()?.Relayout();
         }
 
