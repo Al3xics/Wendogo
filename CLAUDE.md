@@ -103,7 +103,10 @@ Unity 6.7 (6000.7.0f1), URP 2D, Netcode for GameObjects 3.x, Unity Multiplayer S
   ARM64, target API 36 = Google Play's minimum since Aug 2026), "Build Signed AAB" (Play Store), "Build Signed APK"
   (itch.io/sideloading; adds `WENDIGO_ENGLISH_FIRST`: first launch in English). Output in `Builds/Android` (ignored).
   Raise `AndroidBundleVersionCode` before every upload. The upload keystore (`WendogoKeystore.keystore`, project root)
-  and its passwords are not in git. An IL2CPP build needs ~10 GB free on C: (it failed once with the disk full).
+  and its passwords are not in git (a new key was made on 2026-12-11; its backup and passwords are in
+  `../Wendigo-keystore/`, outside the repo). An IL2CPP build needs ~10 GB free on C: (it failed once with the disk full).
+  Avast's HTTPS scanning also breaks Gradle ("Plugin com.android.application was not found"): Unity's Java does not
+  trust Avast's root. `~/.gradle/gradle.properties` holds `systemProp.javax.net.ssl.trustStoreType=Windows-ROOT` for that.
   Scenes come from Build Settings.
 
 ## Gotchas
