@@ -173,3 +173,22 @@ Go back over Phases 1 to 9, one at a time, and check each "Done when" again agai
 evidence (test output, captures, match logs). Fix whatever no longer holds, and commit each phase's fixes separately.
 
 **Done when:** every phase's checklist is ticked in the final report.
+
+**Status (done, 2026-12-11):** each phase checked again against the current project; fixes committed per phase.
+- [x] Phase 1: `CLAUDE.md` at the root, updated with the netplay findings (traffic, packet queue, lag tests, memory).
+- [x] Phase 2: full recompile clean (0 errors); the game starts from `Menu_Refonte` and three full matches were
+  played today (Phases 7 and 8).
+- [x] Phase 3: console 0 errors / 0 warnings after a full recompile and a play session. Fixed: the Vivox
+  "Logout failed on quit" warning (our logout raced the SDK's own shutdown). Project Auditor: no Critical issue
+  anywhere; no Critical or Major in project code (the 17 Major are TextMesh Pro's own built-in shaders, which render
+  in URP); project code has only Moderate/Info performance hints and statics hints (domain reload is on). Online
+  matches: four clients, every GDD rule checked off (Phase 7 list). Known left, outside project code: leaving Play
+  mode while hosting a session logs the Multiplayer Services warning "NetworkManagerSession.StopAsync: Called after
+  dispose" (the package's own quit handler, after NGO shut down); the old NGO exceptions on that exit are gone.
+- [x] Phase 4: all 41 match event types give feedback. Fixed: another player's draw had none (now their panel reacts
+  and the Journal says which deck; the card stays secret).
+- [x] Phase 5: the UI, Cards and Subtitles tables have no empty French/English cell (220 + 50 + 80 keys); English
+  captures of the game scene. Fixed: French placeholders ("Temps restant", "2 tours restant") showed in English
+  before the first snapshot.
+- [x] Phase 6: **Tools/Wendigo/Responsive UI** reports "nothing to change"; captures at 1080x2340 and 1536x2048.
+- [x] Phases 7, 8, 9: match logs and measurements above.
