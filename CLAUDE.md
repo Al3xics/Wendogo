@@ -78,6 +78,9 @@ Unity 6.7 (6000.7.0f1), URP 2D, Netcode for GameObjects 3.x, Unity Multiplayer S
   except through `BuildSnapshot` / `MatchEvent.Audience`.
 - Seats: the host sorts ready client ids; seat i = i-th. `GameClient` maps seats to screen slots (0 = me, then clockwise).
 - `ServerManager` only moves everybody between menu and game scenes.
+- Traffic: reliable RPCs only. The host sends a snapshot on every event, and when idle every `idleRefreshSeconds` (3 s;
+  clients count timers down themselves). Unity Transport's `MaxPacketQueueSize` is 512 in both scenes: a lagged client
+  receives bursts, and at 128 it dropped packets.
 
 ## Conventions
 
@@ -114,8 +117,14 @@ Unity 6.7 (6000.7.0f1), URP 2D, Netcode for GameObjects 3.x, Unity Multiplayer S
 - Scenarios: `4Players` starts in `Game Martin UI` (direct connection, needs `autoConnect` on); `4PlayersMenu` starts in
   `Menu_Refonte` (real flow: names, session code, Relay). The real flow needs Unity Services' WebSocket ("Wire"): HTTPS
   scanning by an antivirus (e.g. Avast Web Shield) breaks its TLS handshake and session creation never finishes.
-- Four Editors need ~12 GB of commit memory. When Windows runs out, clones stall, NGO drops them and the host counts
-  them as having left (they die, which can end the match): check memory before blaming the rules.
+- Four Editors need ~14 GB of RAM. When Windows runs out, clones stall, NGO drops them and the host counts
+  them as having left (they die, which can end the match): check memory before blaming the rules. With Rider open
+  about 1 GB stays free and Claude Code stops background shells under memory pressure: drive long tests in the foreground.
+- Lag tests: NGO 3 ignores `UnityTransport.SetDebugSimulatorParameters`. Add the Multiplayer Tools `NetworkSimulator`
+  component to the NetworkManager at runtime, before the session starts, and set its `ConnectionPreset`
+  (`NetworkSimulatorPreset.Create(name, desc, delayMs, jitterMs, 0, lossPercent)`) on every instance.
+- Stopping a scenario leaves its clone Editors open; killing them makes the main Editor show a modal "Player N
+  unexpectedly stopped" for each one, which blocks the CLI until answered.
 - MPPM clones (`Library/VP/mppm*`) log a URP "Host type is not matching any asset type" error every frame, which
   can grow each clone's `Editor.log` by gigabytes. `Assets/Editor/MppmCloneLogGuard.cs` drops stack traces in clones
   only; still delete `Library/VP/*/Logs`/Editor logs after long MPPM sessions if the disk fills.
