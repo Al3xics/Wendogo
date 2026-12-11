@@ -160,6 +160,10 @@ namespace Wendogo
             hand.SetInteractable(false);
             playZone.enabled = false;
             trashZone.enabled = false;
+            // Until the first snapshot there is no timer and no passive card: hide the scene's placeholder texts
+            // (French, whatever the language) rather than show them.
+            board.ShowTimer(false);
+            hand.SyncPassives(new byte[0], new byte[0]);
             Toast(Txt.Of("msg.waiting_players"), 30f);
 
             await UniTask.WaitUntil(() => this == null || (MatchNetwork.Instance != null && MatchNetwork.Instance.IsSpawned
