@@ -159,6 +159,14 @@ Only if it costs nothing but tokens: once Phase 8 passes, test on a local server
 
 **Done when:** that test passed, or the report explains why it could not be run at no cost.
 
+**Status (done, 2026-12-11):** the game has no dedicated server: the host is a player and everybody connects through
+Unity Relay. Every Phase 7 and 8 match already carried all its traffic over the internet through Unity's Relay servers
+(free tier), so they ran under real online conditions, plus the emulated loss of Phase 8. Measured without emulation
+in a four-player lobby (session "Ciel", `UnityTransport.GetCurrentRtt`, 10 samples per client): 82-189 ms round trip,
+median ~140 ms, including frame-time jitter from four Editors on one PC. Phase 8 passed at about three times that
+(360-550 ms plus 7-10% loss). Not run, because not free: a hosted dedicated server (Multiplay is paid, and the game
+would need a server-only mode), and phones on separate networks (needs people and devices: the owner's time).
+
 ## Phase 10: Verify every phase
 
 Go back over Phases 1 to 9, one at a time, and check each "Done when" again against the current project, with
