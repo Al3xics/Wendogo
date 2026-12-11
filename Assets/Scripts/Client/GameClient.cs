@@ -837,6 +837,15 @@ namespace Wendogo
                 case EventType.PlayerActed:
                     Feedback.Acted(Slot(e.Actor));
                     break;
+                // Your own new card flies into the hand; another player's draw shows only its deck (the card is secret).
+                case EventType.CardDrawn:
+                    if (IsMe(e.Actor)) _feed.Log(Txt.Of("log.you_draw", CardNames.Of(e.Card)));
+                    else
+                    {
+                        Feedback.Acted(Slot(e.Actor));
+                        _feed.Log(Txt.Of(e.A == (int)DeckType.Resource ? "log.draws_resource" : "log.draws_action", N(e.Actor)));
+                    }
+                    break;
                 case EventType.FaceDownPlaced:
                     Feedback.Acted(Slot(e.Actor));
                     if (IsMe(e.Actor)) Toast(Txt.Of("msg.facedown_placed", CardNames.Of(e.Card)));

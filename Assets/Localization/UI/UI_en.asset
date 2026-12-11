@@ -234,6 +234,9 @@ MonoBehaviour:
   - rid: 5749675297204077056
   - rid: 5749675297204077058
   - rid: 5749675297204077060
+  - rid: 5749675322197672376
+  - rid: 5749675322197672378
+  - rid: 5749675322197672380
   references:
     version: 2
     RefIds:
@@ -1756,3 +1759,24 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: Skip
+    - rid: 5749675322197672376
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 431033567096832
+        m_Metadata:
+          m_Items: []
+        m_Value: You draw {0}.
+    - rid: 5749675322197672378
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 431036721213440
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} draws an Action card.'
+    - rid: 5749675322197672380
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 431039275544576
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} draws a Resource card.'

@@ -1102,6 +1102,21 @@ MonoBehaviour:
     m_Flags: 0
     m_Metadata:
       m_Items: []
+  - m_Id: 431033567096832
+    m_Key: log.you_draw
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 431036721213440
+    m_Key: log.draws_action
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 431039275544576
+    m_Key: log.draws_resource
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   references:

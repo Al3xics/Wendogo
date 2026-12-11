@@ -234,6 +234,9 @@ MonoBehaviour:
   - rid: 5749675297204077055
   - rid: 5749675297204077057
   - rid: 5749675297204077059
+  - rid: 5749675322197672375
+  - rid: 5749675322197672377
+  - rid: 5749675322197672379
   references:
     version: 2
     RefIds:
@@ -1756,3 +1759,24 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: Passer
+    - rid: 5749675322197672375
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 431033567096832
+        m_Metadata:
+          m_Items: []
+        m_Value: Vous piochez {0}.
+    - rid: 5749675322197672377
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 431036721213440
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} pioche une carte Action.'
+    - rid: 5749675322197672379
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 431039275544576
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} pioche une carte Ressource.'

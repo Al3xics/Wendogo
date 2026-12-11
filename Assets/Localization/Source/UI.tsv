@@ -53,6 +53,9 @@ show.discards	{0} défausse une carte	{0} discards a card
 log.you_attack	Vous attaquez {0}.	You attack {0}.	
 log.you_play	Vous jouez {0}.	You play {0}.	
 log.you_play_on	Vous jouez {0} sur {1}.	You play {0} on {1}.	
+log.you_draw	Vous piochez {0}.	You draw {0}.	journal: your own draw, {0} = card name
+log.draws_action	{0} pioche une carte Action.	{0} draws an Action card.	journal: another player draws (card stays secret)
+log.draws_resource	{0} pioche une carte Ressource.	{0} draws a Resource card.	journal: another player draws (card stays secret)
 pick.steal_which	Voler quelle ressource à {0} ?	Steal which resource from {0}?	
 pick.sabotage	Quelle ressource saboter ?	Which resource do you sabotage?	
 pick.unsabotage	Quelle ressource libérer du sabotage ?	Which resource do you free from sabotage?	
