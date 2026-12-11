@@ -90,6 +90,9 @@ namespace Wendogo
             if (_instance != null) return;
             _instance = this;
             DontDestroyOnLoad(gameObject);
+            _quitting = false; // statics outlive a Play session when domain reload is off
+            Application.quitting -= OnQuitting;
+            Application.quitting += OnQuitting;
             _ = SessionEventDispatcher.Instance;
         }
         
@@ -374,6 +377,9 @@ namespace Wendogo
 
         private async Task LeaveVoiceChannel()
         {
+            // Quitting: the Vivox SDK shuts itself down on Application.quitting and drops its connections; a leave
+            // request now would race that teardown.
+            if (_quitting) return;
             try
             {
                 if (VivoxService is { IsLoggedIn: true } && VivoxService.ActiveChannels.ContainsKey(ActiveSession.Name))
@@ -390,26 +396,11 @@ namespace Wendogo
             }
         }
 
-        private async void OnApplicationQuit()
-        {
-            try
-            {
-                if (VivoxService is { IsLoggedIn: true })
-                {
-                    foreach (var kvp in VivoxService.ActiveChannels)
-                    {
-                        await VivoxService.LeaveChannelAsync(kvp.Key);
-                        Debug.Log($"[Vivox] Left voice channel '{kvp.Key}' on application quit.");
-                    }
-                    
-                    await VivoxService.LogoutAsync();
-                    Debug.Log("[Vivox] Disconnected at application quit.");
-                }
-            }
-            catch (Exception e)
-            {
-                Debug.LogWarning($"[Vivox] Logout failed on quit: {e.Message}");
-            }
-        }
+        private static bool _quitting;
+
+        // No logout here: Vivox shuts itself down when the application quits (VxUnityInterop) and drops its
+        // connections. Logging out as well raced that teardown ("The Vivox SDK was uninitialized before this
+        // operation completed").
+        private static void OnQuitting() => _quitting = true;
     }
 }
