@@ -99,7 +99,12 @@ Unity 6.7 (6000.7.0f1), URP 2D, Netcode for GameObjects 3.x, Unity Multiplayer S
   skipping the lobby. For the real flow, start from `Menu_Refonte` (needs Unity Services sign-in + Relay).
 - Tests: `unity command --project-path . test run --mode editor --filter MatchTests` (rules, ~0.1 s).
 - After `script recompile`, poll `script recompile_status` until `status: completed` before running tests or evals.
-- Android build: Build Profiles → Android. Scenes come from Build Settings.
+- Android build: **Tools/Wendigo/Android Release** (`Assets/Editor/AndroidRelease.cs`). "Apply Store Settings" (IL2CPP,
+  ARM64, target API 36 = Google Play's minimum since Aug 2026), "Build Signed AAB" (Play Store), "Build Signed APK"
+  (itch.io/sideloading; adds `WENDIGO_ENGLISH_FIRST`: first launch in English). Output in `Builds/Android` (ignored).
+  Raise `AndroidBundleVersionCode` before every upload. The upload keystore (`WendogoKeystore.keystore`, project root)
+  and its passwords are not in git. An IL2CPP build needs ~10 GB free on C: (it failed once with the disk full).
+  Scenes come from Build Settings.
 
 ## Gotchas
 

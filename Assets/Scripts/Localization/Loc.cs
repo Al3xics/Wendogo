@@ -27,11 +27,25 @@ namespace Wendogo
 
         private static bool _hooked;
 
+        /// <summary>The PlayerPrefs key of the saved language (LocalizationSettings' PlayerPrefLocaleSelector).</summary>
+        private const string LocaleKey = "selected-locale";
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Init()
         {
             _hooked = false;
             Hook();
+#if WENDIGO_ENGLISH_FIRST
+            // International builds (itch.io APK): the first launch is in English whatever the phone's language.
+            // The PlayerPrefLocaleSelector reads this key first; once the player picks a language, their choice is kept.
+            if (!PlayerPrefs.HasKey(LocaleKey))
+            {
+                PlayerPrefs.SetString(LocaleKey, "en");
+                PlayerPrefs.Save();
+                // Already initialized (from the phone's language) before this ran: switch now.
+                if (LocalizationSettings.Instance != null && LocalizationSettings.Instance.IsInitialized) SetLanguage("en");
+            }
+#endif
             if (LocalizationSettings.Instance != null && !LocalizationSettings.Instance.IsInitialized)
                 _ = LocalizationSettings.InitializeAsync();
         }
