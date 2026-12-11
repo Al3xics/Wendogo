@@ -163,13 +163,16 @@ namespace Wendogo
         }
 
         private float _lastFlush;
+        [Tooltip("When nothing happens, the host re-sends each client its snapshot this often (timer drift).")]
+        [SerializeField] private float idleRefreshSeconds = 3f;
 
         /// <summary>Sends every client its snapshot and the events it may see, when something happened.</summary>
         private void Flush(bool force = false)
         {
             var events = _match.DrainEvents();
-            // Refresh timers once per second even when nothing happens, for late UI.
-            if (events.Count == 0 && !force && Time.unscaledTime - _lastFlush < 1f) return;
+            // Nothing happened: clients count the timers down themselves, so only correct their drift now and then.
+            // Fewer idle packets is less to resend on a lossy mobile connection.
+            if (events.Count == 0 && !force && Time.unscaledTime - _lastFlush < idleRefreshSeconds) return;
             _lastFlush = Time.unscaledTime;
             foreach (var id in _clientOf)
                 if (NetworkManager.ConnectedClientsIds.Contains(id)) SendSnapshot(id, events);

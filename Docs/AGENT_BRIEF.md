@@ -125,7 +125,7 @@ a false "copyCodeButton is missing" error in the joiners' lobby. GDD rules seen 
       Fuite ou Combat (both roles), Bagarre, Double Ration, Bois Bonus, Motivation, Piège Détruit: each played live
       without error; exact effects asserted by `MatchTests` (35/35)
 - [x] End screen and return to the menu (p.18)
-- [ ] Leurre (decoy) live and a survivors' win: not reached in this match (rules pass in `MatchTests`); played in Phase 8.
+- [x] Leurre (decoy) live and a survivors' win: played in both Phase 8 matches (see below).
 
 ## Phase 8: Netplay under bad network conditions
 
@@ -135,6 +135,23 @@ a false "copyCodeButton is missing" error in the joiners' lobby. GDD rules seen 
 
 **Done when:** full matches under emulated lag and packet loss end normally in every client, with no disconnection,
 broken mechanic or crash.
+
+**Status (done, 2026-12-11):** real menu flow over Relay (MPPM `4PlayersMenu`), with the Multiplayer Tools
+`NetworkSimulator` added at runtime to each instance's NetworkManager before the session (both directions, all four).
+- Match "Rafale": Mobile 3G, 360 ms ±30 ms, 7% loss. Lobby, join by code, scene change and every turn went through.
+  Ended Day 5 by the ritual (6 food + 6 wood): "Le rituel est accompli. Le Wendigo était Dune." Leurre played
+  on Night 2 (one fake food), removed when the ritual was checked ("Le rituel était truqué ! 1 ressource(s) du Leurre
+  disparaissent."). Group-attack votes, night attacks, hunger, a death by vote, silence and sabotage all resolved.
+- Found: one client logged Unity Transport's "Receive queue is full, some packets could be dropped (128)": a lagged
+  client gets packets in bursts. Fixed: `MaxPacketQueueSize` 128 -> 512 on the NetworkManager of `Menu_Refonte` and
+  `Game Martin UI`. Optimized: when nothing happens the host re-sends snapshots every 3 s instead of every second
+  (`MatchNetwork.idleRefreshSeconds`; clients count timers down themselves), a third of the idle traffic to resend.
+- Match "Orage", after the fix, harsher: 500 ms ±50 ms, 10% loss. Ended Day 5 by the ritual again; Leurre added
+  1 fake wood. No queue warning.
+- Both matches: no player left (`[Match] ... left the match` never logged), all four returned to the lobby together,
+  every instance's console 0 errors / 0 warnings at the end. Host rejections were only the test bots' invalid plays.
+  The clones' "Scene file not found: ''" lines come from MPPM restoring their window layout at launch (no stack, before
+  any project code). Four Editors need ~14 GB of RAM: run the bots in the foreground, background shells get reaped.
 
 ## Phase 9: Real online conditions (only if free)
 
