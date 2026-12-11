@@ -19,7 +19,7 @@ namespace Wendogo
         [Tooltip("Text component displaying the session code.")]
         public TMP_Text codeText;
         
-        [Tooltip("Button that copies the session code to clipboard.")]
+        [Tooltip("Optional: button that copies the session code to clipboard (the joiners' list has none).")]
         public Button copyCodeButton;
         
         [Tooltip("Text component displaying the number of player currently in the session.")]
@@ -74,8 +74,6 @@ namespace Wendogo
                 Debug.LogError($"{nameof(sessionNameText)} is missing !");
             if (codeText == null)
                 Debug.LogError($"{nameof(codeText)} is missing !");
-            if (copyCodeButton == null)
-                Debug.LogError($"{nameof(copyCodeButton)} is missing !");
             if (numberOfPlayerText == null)
                 Debug.LogError($"{nameof(numberOfPlayerText)} is missing !");
         }

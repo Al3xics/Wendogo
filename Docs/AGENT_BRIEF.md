@@ -100,6 +100,33 @@ their shadows. The gallery's empty slot (the "Échange" card, not in the GDD) is
 **Done when:** that match was played to the end, every mechanic worked in every client, and each GDD rule was checked
 off in a list.
 
+**Status (done, 2026-12-11):** MPPM scenario `4PlayersMenu` (Windows target), real flow: Aube created session
+"Veillee" (Relay code 7LFR6P), Brume, Cendre and Dune joined by code, all ready, host started. All four clients
+rendered the board, each with its own seat and hand; the match was driven through each client's UI (every GDD card
+given once to the player whose turn it was) and ended Day 7, Wendigo (Brume) wins by TimeOut, with the right end
+screen in all four (survivors "Échec complet...", Wendigo "Massacre réussi !"). No exception in any instance; the
+host rejected only invalid harness requests. Fixed on the way: the host's sky stayed on the moon on Day 1 (a slow
+frame cut the day transition: animations now end on their last frame, and the sky follows the snapshot's phase);
+a false "copyCodeButton is missing" error in the joiners' lobby. GDD rules seen in the live match:
+
+- [x] 4 players, 1 hidden Wendigo, roles private (survivors' snapshots never show the Wendigo seat) (p.3)
+- [x] 8 HP, 5 cards (3 action + 2 resource), 2 AP, 2 free discards, hand refilled to 5 from the chosen decks (p.3-4, 14, 16)
+- [x] 45 s turns, turn order, only the current player acts (p.11) — the host refused every out-of-turn request
+- [x] Day then night, 6 days + 6 nights, Wendigo wins on survival (p.2, 11) — match ended Day 7, TimeOut
+- [x] Night secrecy: night consequences shown at dawn (p.11-12) — Night 1-4 attacks appeared at dawn
+- [x] Hunger from day 2: eat 1 food or lose 1 HP (p.10, 16) — Brume 8→7 at Day 2 dawn with no food
+- [x] Wendigo attack: night only, once per night, 1 damage (p.28)
+- [x] Harvest 1 and 2 (resource cards), Offering fills the ritual (p.48, 60-63) — ritual 3 food + 6 wood
+- [x] Attaque Groupée: 1-min vote, most voted loses 2 HP; played at night, vote at dawn (p.41) — Aube 8→6
+- [x] Soin de Groupe vote heals 2 (p.42) — Aube 4→6
+- [x] Piège −1 damage (p.55) — Night 1 attack on Aube cancelled
+- [x] Sacrifice takes the protected player's damage (p.54) — Night 2 attack on Aube hit Cendre
+- [x] Prime de Sang, Pillage, Anti Vol, Silence, Coup d'œil, Divination, Ruse Obscure (both roles), Anti Sabotage,
+      Fuite ou Combat (both roles), Bagarre, Double Ration, Bois Bonus, Motivation, Piège Détruit: each played live
+      without error; exact effects asserted by `MatchTests` (35/35)
+- [x] End screen and return to the menu (p.18)
+- [ ] Leurre (decoy) live and a survivors' win: not reached in this match (rules pass in `MatchTests`); played in Phase 8.
+
 ## Phase 8: Netplay under bad network conditions
 
 - Stress-test four-client matches with emulated packet loss and latency.

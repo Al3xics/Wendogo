@@ -162,16 +162,29 @@ namespace Wendogo
                 // Real-time fallback: a playable that never advances (no audio device, paused app) must not lock input.
                 float giveUpAt = Time.unscaledTime + duration + 0.5f;
                 await UniTask.WaitUntil(() => !clipPlayable.IsValid() || clipPlayable.GetTime() >= duration || Time.unscaledTime >= giveUpAt);
-                if (graph.IsValid()) graph.Destroy();
+                Finish(graph, clipPlayable, duration);
             }
             else
             {
                 // Do not wait, but do not destroy immediately either
-                _ = UniTask.Delay(TimeSpan.FromSeconds(fx.animation.length)).ContinueWith(() =>
-                {
-                    if (graph.IsValid()) graph.Destroy();
-                });
+                _ = UniTask.Delay(TimeSpan.FromSeconds(fx.animation.length), ignoreTimeScale: true)
+                    .ContinueWith(() => Finish(graph, clipPlayable, fx.animation.length));
             }
+        }
+
+        /// <summary>
+        /// Ends an animation on its last frame. A slow device can be stopped before the clip's end
+        /// (the real-time fallback): without this the scene keeps a half-played state, e.g. the moon in daytime.
+        /// </summary>
+        private static void Finish(PlayableGraph graph, AnimationClipPlayable clip, float duration)
+        {
+            if (!graph.IsValid()) return;
+            if (clip.IsValid() && clip.GetTime() < duration)
+            {
+                clip.SetTime(duration);
+                graph.Evaluate();
+            }
+            graph.Destroy();
         }
 
         // FX sounds are voice lines. They never overlap: each one waits for the previous one to finish,

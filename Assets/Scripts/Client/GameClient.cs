@@ -47,6 +47,8 @@ namespace Wendogo
         private const int RitualGoal = 6;
 
         private NetSnapshot _s;
+        /// <summary>The phase the sky shows (sun or moon), or null before the first transition.</summary>
+        private Phase? _sky;
         private string[] _names = Array.Empty<string>();
         private float _snapshotTime;
         private bool _started, _wendigoSkinApplied, _gameOverShown, _drawThenEnd, _voting;
@@ -327,6 +329,9 @@ namespace Wendogo
         private void ApplySnapshot()
         {
             var me = _s.Me;
+            // The sky follows the state, not only the phase event: a snapshot that arrives without it
+            // (lost, merged or late) still turns the sun or moon.
+            if (_s.Stage == Stage.Turn || _s.Stage == Stage.Vote) ShowSky(_s.Phase);
             if (gameAudio != null)
             {
                 if (_s.Stage == Stage.Over) gameAudio.StopMusic();
@@ -770,6 +775,13 @@ namespace Wendogo
         private BoardFeedback Feedback => _feedback ??= new BoardFeedback(board);
         private int Slot(int seat) => SlotOfSeat(seat);
 
+        private void ShowSky(Phase phase)
+        {
+            if (_sky == phase) return;
+            _sky = phase;
+            FX(phase == Phase.Night ? FXEventType.OnTransitionToNight : FXEventType.OnTransitionToDay);
+        }
+
         private void FX(FXEventType type, int seat = -1)
         {
             GameEvents.RaiseLocalFX(new FXEventContext
@@ -807,7 +819,7 @@ namespace Wendogo
                     break;
                 case EventType.PhaseStarted:
                     bool night = (Phase)e.A == Phase.Night;
-                    FX(night ? FXEventType.OnTransitionToNight : FXEventType.OnTransitionToDay);
+                    ShowSky((Phase)e.A);
                     _feed.Header(Txt.Of(night ? "ui.night_n" : "ui.day_n", e.B));
                     _feed.Toast(Txt.Of(night ? "msg.night_falls" : "ui.day_n", e.B), 3f, journal: false);
                     break;
