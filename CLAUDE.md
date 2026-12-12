@@ -5,10 +5,15 @@ Unity 6.7 (6000.7.0f1), URP 2D, Netcode for GameObjects 3.x, Unity Multiplayer S
 
 ## Source of truth
 
-- **Game rules: `Docs/GDD_Wendigo.pdf`** (French, 63 pages, image-heavy). Read it in page ranges, or extract
-  text with `pypdf`. Card rules are on pp. 41–63, core loop on pp. 3–18. If the game disagrees with the GDD,
-  the game is wrong. If the GDD is silent, keep the current behaviour.
-- `Docs/AGENT_BRIEF.md` holds the current work plan.
+- **Game rules: `Docs/GDD_Wendigo.pdf`** (French, 63 pages, image-heavy). Its text, page by page, is in
+  `Docs/GDD_Wendigo_FR.md`: search that first, then look at the PDF pages for pictures. Card rules are on pp. 41–63,
+  core loop on pp. 3–18. If the game disagrees with the GDD, the game is wrong. If the GDD is silent, keep the current behaviour.
+- `Docs/GDD_Wendigo_EN.pdf` is the English translation, plus the March 2027 – March 2028 roadmap (pp. 64–71). Its text is
+  in `Docs/GDD_Wendigo_EN.md`. When it disagrees with the French, the French wins.
+- **`Docs/ROADMAP.md` is the working roadmap**: priorities, phases with checkboxes and where each item lands in the code.
+  Tick items there as they ship. Change the PDF pages through `Tools/Agent/gdd/roadmap.py`.
+- `Docs/AGENT_BRIEF.md` holds the December 2026 work plan (Phases 1–10, all done). `Docs/QA/` holds the owner's
+  fixed bug screenshots, kept as regression checks.
 
 ## Layout (what is not obvious from the tree)
 
@@ -84,6 +89,8 @@ Unity 6.7 (6000.7.0f1), URP 2D, Netcode for GameObjects 3.x, Unity Multiplayer S
 
 ## Conventions
 
+- **Keep every asset** (owner rule): never delete "unused" assets, scenes, scripts or folders, even when nothing references
+  them. The owner reverted such a cleanup.
 - Use `[Rpc(SendTo.X)]` RPCs (the old `ClientRpc`/`ServerRpc` attributes are not used). Target one client with `RpcTarget.Single(id, RpcTargetUse.Temp)`.
 - Async code uses UniTask; tweens use LitMotion (`LMotion.Create(...).Bind...`). Don't add DOTween.
 - UI is uGUI + TextMeshPro. Don't mix in UI Toolkit for game UI.
@@ -94,6 +101,12 @@ Unity 6.7 (6000.7.0f1), URP 2D, Netcode for GameObjects 3.x, Unity Multiplayer S
 
 - The Unity CLI drives the open Editor through `com.unity.pipeline`:
   `unity command --project-path . <group> <cmd>` (e.g. `script recompile`, `console status`, `editor.playmode start`).
+- **Command-line tools for agents: `Tools/Agent`** (see its README). They cover:
+  - bots that play a full 4-Editor match through the real UI (`play-match.sh`, `act.sh`, `host.sh`);
+  - lobby driving, network emulation, Game view captures;
+  - footage recording and the trailer cut;
+  - the GDD translation and roadmap pages.
+  Use them for netplay and regression tests.
 - **Online match locally:** Multiplayer Play Mode (MPPM) with player tags `Host`/`Client`. In `Game Martin UI` the
   `AutoSessionBootstrapper` prefab (`autoConnect`, `expectedPlayersCount`) starts host/clients over direct UTP 127.0.0.1:7777,
   skipping the lobby. For the real flow, start from `Menu_Refonte` (needs Unity Services sign-in + Relay).

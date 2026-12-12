@@ -1,0 +1,10 @@
+using System.Linq;
+using Wendogo;
+using Wendogo.Rules;
+var net = MatchNetwork.Instance;
+if (net == null) return "no MatchNetwork";
+var s = net.Latest;
+if (s == null) return "no snapshot yet; names=" + string.Join(",", net.Names);
+var players = string.Join(" | ", s.Players.Select((p, i) => $"{i}:{(p.Alive ? "" : "DEAD ")}hp{p.Hp} f{p.Food} w{p.Wood} fd{p.FaceDown}{(p.Silenced ? " silenced" : "")}"));
+var hand = string.Join(",", s.HandKinds.Select((k, i) => $"{(CardKind)k}#{s.HandUids[i]}"));
+return $"seat {s.Seat} {s.Role} | {s.Stage} {s.Phase} day {s.Day} | current {s.CurrentSeat} AP {s.ActionPoints} disc {s.DiscardsLeft} turn {s.TurnSecondsLeft:0} vote {s.VoteKind}/{s.VoteSecondsLeft:0} voted {s.HasVoted}\n  ritual f{s.RitualFood} w{s.RitualWood} sab f{s.SabotageFood} w{s.SabotageWood} decks a{s.ActionDeck} r{s.ResourceDeck} | wendigo {s.WendigoSeat} winner {s.Winner} {s.EndReason}\n  players {players}\n  hand {hand} | facedown {string.Join(",", s.FaceDown.Select(k => (CardKind)k))}\n  names {string.Join(",", net.Names)} | busy {GameClient.Instance?.IsBusy}";

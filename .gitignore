@@ -80,4 +80,7 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 
-# End of https://www.toptal.com/developers/gitignore/api/unity/AgentScripts/
+# End of https://www.toptal.com/developers/gitignore/api/unity
+
+# Claude Code scratch scripts (the reusable ones are in Tools/Agent)
+AgentScripts/

@@ -1,0 +1,10 @@
+using UnityEditor;
+using UnityEditor.SceneManagement;
+var b = UnityEngine.Object.FindAnyObjectByType<Wendogo.AutoSessionBootstrapper>(UnityEngine.FindObjectsInactive.Include);
+if (b == null) return "no bootstrapper in " + EditorSceneManager.GetActiveScene().path;
+var so = new SerializedObject(b);
+so.FindProperty("autoConnect").boolValue = VALUE;
+so.ApplyModifiedPropertiesWithoutUndo();
+EditorSceneManager.MarkSceneDirty(b.gameObject.scene);
+EditorSceneManager.SaveScene(b.gameObject.scene);
+return "autoConnect=" + so.FindProperty("autoConnect").boolValue + " expected=" + so.FindProperty("expectedPlayersCount").intValue + " in " + b.gameObject.scene.path;
